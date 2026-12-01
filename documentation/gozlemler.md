@@ -75,6 +75,11 @@ Yorum:
 
 ## Acik kontroller
 
-- API 5 (searchProduct, `search_product=top`): HTTP 200 goruldu; body'deki `responseCode` degeri kayda gecirilmedi, kontrol edilecek.
-- Restful Booker PATCH ve DELETE sayfalarindaki yetki header'lari henuz dokumandan teyit edilmedi.
-- Restful Booker GetBookingIds query parametreleri ve CreateToken ayrintilari henuz dokumandan teyit edilmedi.
+- Restful Booker GetBookingIds query parametreleri henuz dokumandan teyit edilmedi.
+- Restful Booker PartialUpdateBooking basari kodu (200) henuz dokumandan teyit edilmedi.
+
+## Kapatilan kontroller (Gun 2)
+
+- API 5 (searchProduct, `search_product=top`): HTTP 200, body'deki `responseCode` 200. Dokumanla uyumlu.
+- Restful Booker PartialUpdateBooking ve DeleteBooking sayfalarinda `Cookie` ve `Authorization` header'lari var (dokumandan teyit edildi).
+- Restful Booker CreateToken: POST `/auth`, body `username` ve `password` (String), basari 200 ve `token` (String) (dokumandan teyit edildi).

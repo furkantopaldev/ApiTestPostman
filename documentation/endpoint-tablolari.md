@@ -50,13 +50,13 @@ Dokumanda belirtilmeyen konular (varsayim yapilmayacak):
 
 | Grup | Ad | Endpoint | Metot | Parametre / body | Yetki | Beklenen basari | Teyit |
 |---|---|---|---|---|---|---|---|
-| Auth | CreateToken | /auth | POST | username, password (JSON) | - | 200, `token` | Teyit edilmedi |
+| Auth | CreateToken | /auth | POST | username, password (JSON); header: Content-Type | - | 200, `token` (String) | Dokuman |
 | Booking | GetBookingIds | /booking | GET | query: firstname, lastname, checkin, checkout (opsiyonel) | - | 200, `bookingid` nesnelerinden olusan dizi | Istek (query parametreleri teyit edilmedi) |
 | Booking | GetBooking | /booking/:id | GET | path: id; header: Accept | - | 200, rezervasyon nesnesi | Dokuman |
 | Booking | CreateBooking | /booking | POST | firstname, lastname, totalprice, depositpaid, bookingdates{checkin, checkout}, additionalneeds | - | 200, `bookingid` + `booking` | Dokuman |
 | Booking | UpdateBooking | /booking/:id | PUT | tum alanlar | Cookie `token=<token>` veya `Authorization: Basic ...` | 200 | Dokuman |
-| Booking | PartialUpdateBooking | /booking/:id | PATCH | degisen alanlar | Cookie veya Basic (header'lar teyit edilmedi) | 200 | Teyit edilmedi |
-| Booking | DeleteBooking | /booking/:id | DELETE | path: id | Cookie veya Basic (header'lar teyit edilmedi) | 201 | Dokuman (basari kodu) |
+| Booking | PartialUpdateBooking | /booking/:id | PATCH | degisen alanlar | Cookie `token=<token>` veya `Authorization: Basic ...` | 200 (basari kodu teyit edilmedi) | Dokuman (header'lar) |
+| Booking | DeleteBooking | /booking/:id | DELETE | path: id | Cookie `token=<token>` veya `Authorization: Basic ...` | 201 | Dokuman |
 | Ping | HealthCheck | /ping | GET | - | - | 201 | Dokuman + Istek |
 
 ### 2.1 CreateBooking alan tipleri (dokumandaki "Success 200" bolumu)
@@ -80,5 +80,6 @@ JSON Schema ve request-response karsilastirmasi icin kullanilacak.
 
 - `Content-Type`: application/json veya text/xml (varsayilan application/json).
 - `Accept`: application/json veya application/xml (varsayilan application/json). Projede JSON kullanilacak.
-- UpdateBooking icin `Cookie` ve `Authorization` header'lari birbirinin alternatifidir; en az biri gonderilmelidir.
+- UpdateBooking, PartialUpdateBooking ve DeleteBooking icin `Cookie` ve `Authorization` header'lari birbirinin alternatifidir; en az biri gonderilmelidir.
+- CreateToken icin dokumandaki varsayilan kullanici bilgileri herkese acik demo bilgileridir. Yine de request'e yazilmayacak; environment degiskeninin yalnizca current value alaninda tutulacak.
 - `Authorization` degeri dokumanda `Basic` + Base64 kodlanmis kullanici adi:sifre olarak verilir. Bu deger request'e elle yazilmayacak; Postman Authorization sekmesinde Basic Auth ve degiskenlerle uretilecek.

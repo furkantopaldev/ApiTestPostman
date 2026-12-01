@@ -1,0 +1,222 @@
+{
+  "info": {
+    "_postman_id": "cb29fc37-c82f-4bbc-a5c8-5366cfd649b5",
+    "name": "Automation Exercise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60651134"
+  },
+  "item": [
+    {
+      "name": "01 - Bagimsiz Testler",
+      "item": [
+        {
+          "name": "API 1-GET All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "API 1-GET All Products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/productsList",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productsList"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 01 Dec 2026 07:19:06 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "text/html; charset=utf-8"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept,Cookie,Accept-Encoding"
+                },
+                {
+                  "key": "referrer-policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "allow",
+                  "value": "DELETE, OPTIONS, GET, POST, PUT"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Phusion Passenger(R) 6.2.2"
+                },
+                {
+                  "key": "status",
+                  "value": "200 OK"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=C9WNS0t9%2FGCO4DWTEymxMBOxHIlbKrEolg4csI0VYK2FjwzNvzmGtSWrLHifPWlYvhpZ0%2FLPPXihgXhRj2%2FbFw9aoYYvJ89YlzAnjLpJZF%2Fc0zuonmkMl7qxlcGJ6ATqIxlbbC1xE%2F3a\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6305255bd1c75e7-FRA"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"responseCode\": 200,\n  \"products\": [\n    {\n      \"id\": 1,\n      \"name\": \"Blue Top\",\n      \"price\": \"Rs. 500\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Men Tshirt\",\n      \"price\": \"Rs. 400\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Sleeveless Dress\",\n      \"price\": \"Rs. 1000\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Stylish Dress\",\n      \"price\": \"Rs. 1500\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 5,\n      \"name\": \"Winter Top\",\n      \"price\": \"Rs. 600\",\n      \"brand\": \"Mast & Harbour\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Summer White Top\",\n      \"price\": \"Rs. 400\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Madame Top For Women\",\n      \"price\": \"Rs. 1000\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Fancy Green Top\",\n      \"price\": \"Rs. 700\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Sleeves Printed Top - White\",\n      \"price\": \"Rs. 499\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Half Sleeves Top Schiffli Detailing - Pink\",\n      \"price\": \"Rs. 359\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Frozen Tops For Kids\",\n      \"price\": \"Rs. 278\",\n      \"brand\": \"Allen Solly Junior\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Full Sleeves Top Cherry - Pink\",\n      \"price\": \"Rs. 679\",\n      \"brand\": \"Kookie Kids\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Printed Off Shoulder Top - White\",\n      \"price\": \"Rs. 315\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 16,\n      \"name\": \"Sleeves Top and Short - Blue & Pink\",\n      \"price\": \"Rs. 478\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Little Girls Mr. Panda Shirt\",\n      \"price\": \"Rs. 1200\",\n      \"brand\": \"Kookie Kids\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Sleeveless Unicorn Patch Gown - Pink\",\n      \"price\": \"Rs. 1050\",\n      \"brand\": \"Allen Solly Junior\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Cotton Mull Embroidered Dress\",\n      \"price\": \"Rs. 1190\",\n      \"brand\": \"Kookie Kids\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Blue Cotton Indie Mickey Dress\",\n      \"price\": \"Rs. 1530\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Long Maxi Tulle Fancy Dress Up Outfits -Pink\",\n      \"price\": \"Rs. 1600\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 23,\n      \"name\": \"Sleeveless Unicorn Print Fit & Flare Net Dress - Multi\",\n      \"price\": \"Rs. 1100\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 24,\n      \"name\": \"Colour Blocked Shirt – Sky Blue\",\n      \"price\": \"Rs. 849\",\n      \"brand\": \"Allen Solly Junior\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Pure Cotton V-Neck T-Shirt\",\n      \"price\": \"Rs. 1299\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Green Side Placket Detail T-Shirt\",\n      \"price\": \"Rs. 1000\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 30,\n      \"name\": \"Premium Polo T-Shirts\",\n      \"price\": \"Rs. 1500\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Pure Cotton Neon Green Tshirt\",\n      \"price\": \"Rs. 850\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 33,\n      \"name\": \"Soft Stretch Jeans\",\n      \"price\": \"Rs. 799\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Jeans\"\n      }\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Regular Fit Straight Jeans\",\n      \"price\": \"Rs. 1200\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Jeans\"\n      }\n    },\n    {\n      \"id\": 37,\n      \"name\": \"Grunt Blue Slim Fit Jeans\",\n      \"price\": \"Rs. 1400\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Jeans\"\n      }\n    },\n    {\n      \"id\": 38,\n      \"name\": \"Rose Pink Embroidered Maxi Dress\",\n      \"price\": \"Rs. 2300\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 39,\n      \"name\": \"Cotton Silk Hand Block Print Saree\",\n      \"price\": \"Rs. 3000\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Saree\"\n      }\n    },\n    {\n      \"id\": 40,\n      \"name\": \"Rust Red Linen Saree\",\n      \"price\": \"Rs. 3500\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Saree\"\n      }\n    },\n    {\n      \"id\": 41,\n      \"name\": \"Beautiful Peacock Blue Cotton Linen Saree\",\n      \"price\": \"Rs. 5000\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Saree\"\n      }\n    },\n    {\n      \"id\": 42,\n      \"name\": \"Lace Top For Women\",\n      \"price\": \"Rs. 1400\",\n      \"brand\": \"Mast & Harbour\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 43,\n      \"name\": \"GRAPHIC DESIGN MEN T SHIRT - BLUE\",\n      \"price\": \"Rs. 1389\",\n      \"brand\": \"Mast & Harbour\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST to All Products List",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API 5 - POST To Search Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "top",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - E2E Akis",
+      "item": []
+    },
+    {
+      "name": "03-Kapsam Denemesi",
+      "item": [
+        {
+          "name": "Kapsam Onceligi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"oncelikTest =\", pm.variables.get(\"oncelikTest\"));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"oncelikTest\", \"local\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "oncelikTest",
+      "value": ""
+    }
+  ]
+}
