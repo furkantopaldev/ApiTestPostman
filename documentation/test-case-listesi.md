@@ -1,0 +1,123 @@
+# API Test Case Listesi
+
+Hazirlanma tarihi: 1 Aralik 2026 (Gun 2)
+Durum: Taslak. "Gercek sonuc" ve "Durum" sutunlari testler calistirildikca (Gun 3-5) doldurulacak.
+
+Kaynaklar: `endpoint-tablolari.md`, `api-uygunluk-analizi.md`, `Test_Case_Son_Surum.pdf`
+
+## Kurallar
+
+- Her test icin HTTP durum kodu + amaca uygun en az bir dogrulama yazilacak.
+- Automation Exercise'te sonuc body'deki `responseCode` alaninda doner; HTTP status her durumda ayrica kaydedilecek (bkz. `gozlemler.md`, G-01).
+- Restful Booker'da yalnizca kendi olusturdugum kayitlar degistirilir veya silinir.
+- Test verisi her kosuda benzersiz uretilir (pre-request script); test sonunda olusturulan kayit silinir.
+- Durum degerleri: Pass / Fail / Blocked. Ortam sorunu (servis erisilemez vb.) Blocked olarak kaydedilir; beklenen sonuc degistirilmez.
+
+## Beklenen sonuc kaynagi
+
+| Kod | Anlami |
+|---|---|
+| DOK | Resmi API dokumaninda acikca tanimli. |
+| CIK | Dokumandan cikarim (dokumandaki ifade veya alan tanimlarindan turetildi). Gercek istekle teyit edilecek. |
+| MAN | 2. haftadaki manuel case'in beklenen sonucundan alindi; API dokumaninda tanimli degil. |
+| VAR | Test varsayimi. Dokumanda tanimli degil; yalnizca "islem gerceklesmemeli" beklenir. Donen kod ve mesaj gozlenip kaydedilir. Resmi gereksinim olarak sunulmaz. |
+
+---
+
+## 1. Automation Exercise (20 case)
+
+Base URL: `{{baseUrl}}` = `https://automationexercise.com/api`
+
+### 1.1 Pozitif (10)
+
+| ID | Manuel case | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
+|---|---|---|---|---|---|---|---|---|---|
+| AE-P01 | PROD-001 | /productsList | GET | - | - | responseCode 200; `products` bos olmayan bir dizi; her urunde id, name, price, brand, category alanlari var | DOK | - | - |
+| AE-P02 | - | /brandsList | GET | - | - | responseCode 200; `brands` bos olmayan bir dizi | DOK | - | - |
+| AE-P03 | PROD-003 | /searchProduct | POST | - | search_product=jeans | responseCode 200; listede Soft Stretch Jeans, Regular Fit Straight Jeans ve Grunt Blue Slim Fit Jeans var | DOK + MAN | - | - |
+| AE-P04 | PROD-004 | /searchProduct | POST | - | search_product=JEANS ve JeAnS | responseCode 200; donen urun listesi AE-P03 (jeans) ile ayni | MAN | - | - |
+| AE-P05 | PROD-005 | /searchProduct | POST | - | search_product=top | responseCode 200; donen her urunun adinda "top" geciyor (buyuk/kucuk harf duyarsiz) | MAN | - | - |
+| AE-P06 | AUTH-001 | /createAccount | POST | E-posta daha once kayitli degil | Dinamik benzersiz e-posta ve kullanici bilgileri | responseCode 201; mesaj "User created!" | DOK | - | - |
+| AE-P07 | AUTH-013 | /verifyLogin | POST | Kullanici olusturulmus (AE-P06 ile ayni yontem) | Olusturulan e-posta ve sifre | responseCode 200; mesaj "User exists!" | DOK | - | - |
+| AE-P08 | - | /getUserDetailByEmail | GET | Kullanici olusturulmus | query: email=olusturulan e-posta | responseCode 200; donen kullanicinin e-posta, ad ve diger bilgileri gonderilenle ayni | DOK + CIK | - | - |
+| AE-P09 | - | /updateAccount | PUT | Kullanici olusturulmus | Ayni e-posta ve sifre, degistirilmis ad/adres bilgileri | responseCode 200; mesaj "User updated!" | DOK | - | - |
+| AE-P10 | - | /deleteAccount | DELETE | Kullanici olusturulmus | Olusturulan e-posta ve sifre | responseCode 200; mesaj "Account deleted!" | DOK | - | - |
+
+### 1.2 Negatif (10)
+
+| ID | Manuel case | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
+|---|---|---|---|---|---|---|---|---|---|
+| AE-N01 | - | /productsList | POST | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | Gun 1: HTTP 200, responseCode 405, mesaj dokumanla ayni | - |
+| AE-N02 | - | /brandsList | PUT | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | - | - |
+| AE-N03 | PROD-007 (kismen) | /searchProduct | POST | - | search_product parametresi gonderilmez | responseCode 400; mesaj "Bad request, search_product parameter is missing in POST request." | DOK | - | - |
+| AE-N04 | PROD-006 | /searchProduct | POST | - | search_product=asdasd | responseCode 200; `products` bos dizi | MAN | - | - |
+| AE-N05 | AUTH-018 (kismen) | /verifyLogin | POST | - | Yalnizca password gonderilir | responseCode 400; mesaj "Bad request, email or password parameter is missing in POST request." | DOK | - | - |
+| AE-N06 | AUTH-017 (kismen) | /verifyLogin | POST | - | Yalnizca email gonderilir | responseCode 400; ayni mesaj | CIK (dokumandaki mesaj "email or password" diyor) | - | - |
+| AE-N07 | - | /verifyLogin | DELETE | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | - | - |
+| AE-N08 | AUTH-015 | /verifyLogin | POST | E-posta kayitli degil | Dinamik, kayitli olmayan e-posta ve herhangi bir sifre | responseCode 404; mesaj "User not found!" | DOK | - | - |
+| AE-N09 | AUTH-014 | /verifyLogin | POST | Kullanici olusturulmus | Olusturulan e-posta, yanlis sifre | responseCode 404; mesaj "User not found!" | CIK (dokumandaki "invalid details" senaryosu) | - | - |
+| AE-N10 | AUTH-002 | /createAccount | POST | Kullanici olusturulmus | Ayni e-postayla ikinci kayit istegi | responseCode 201 degil; mesaj "User created!" degil. Donen kod ve mesaj kaydedilecek | VAR | - | - |
+
+---
+
+## 2. Restful Booker (20 case)
+
+Base URL: `{{baseUrl}}` = `https://restful-booker.herokuapp.com`
+Restful Booker icin 2. haftada manuel case yok; case'ler yalnizca API dokumanindan tasarlandi.
+
+### 2.1 Pozitif (10)
+
+| ID | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
+|---|---|---|---|---|---|---|---|---|
+| RB-P01 | /ping | GET | - | - | HTTP 201 | DOK | Gun 1: HTTP 201, body "Created" | - |
+| RB-P02 | /auth | POST | - | Gecerli username ve password (environment degiskeninden) | HTTP 200; `token` alani bos olmayan bir string | DOK | - | - |
+| RB-P03 | /booking | GET | - | - | HTTP 200; her elemaninda Number tipinde `bookingid` olan bir dizi | DOK | Gun 1: HTTP 200, bookingid dizisi | - |
+| RB-P04 | /booking?firstname=...&lastname=... | GET | Kendi rezervasyonum olusturulmus | Olusturdugum kaydin dinamik ad ve soyadi | HTTP 200; donen dizide kendi `bookingid` degerim var | DOK | - | - |
+| RB-P05 | /booking | POST | - | Dinamik ad, soyad, fiyat, tarihler | HTTP 200; `bookingid` Number; `booking` icindeki her alan gonderilenle ayni | DOK | - | - |
+| RB-P06 | /booking/:id | GET | Kendi rezervasyonum olusturulmus | Path: kendi bookingId | HTTP 200; donen alanlar olusturma sirasinda gonderilenle ayni | DOK | - | - |
+| RB-P07 | /booking/:id | PUT | Kendi rezervasyonum ve token mevcut | Header: Cookie token; tum alanlar yeni degerlerle | HTTP 200; donen tum alanlar gonderilen yeni degerlerle ayni | DOK | - | - |
+| RB-P08 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Basic Auth (environment degiskenlerinden); tum alanlar yeni degerlerle | HTTP 200; donen alanlar gonderilenle ayni (Cookie yerine Authorization header'i ile) | DOK | - | - |
+| RB-P09 | /booking/:id | PATCH | Kendi rezervasyonum ve token mevcut | Yalnizca firstname ve totalprice | HTTP 200; degisen alanlar yeni degerde, digerleri onceki degerinde | DOK | - | - |
+| RB-P10 | /booking/:id | DELETE | Kendi rezervasyonum ve token mevcut | Path: kendi bookingId | HTTP 201 | DOK | - | - |
+
+### 2.2 Negatif (10)
+
+| ID | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
+|---|---|---|---|---|---|---|---|---|
+| RB-N01 | /auth | POST | - | Gecerli username, yanlis password | Yanitta `token` alani yok. Donen kod ve mesaj kaydedilecek | VAR | - | - |
+| RB-N02 | /auth | GET | - | - | Token uretilmiyor. Donen kod ve mesaj kaydedilecek (yanlis HTTP metodu) | VAR | - | - |
+| RB-N03 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie ve Authorization header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); ardindan GET ile kaydin degismedigi dogrulaniyor | DOK (header'lardan en az biri gerekli) + VAR (donen kod) | - | - |
+| RB-N04 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie: token=gecersiz-bir-deger | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | VAR | - | - |
+| RB-N05 | /booking/:id | PATCH | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | DOK + VAR | - | - |
+| RB-N06 | /booking/:id | DELETE | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); GET ile kaydin hala var oldugu dogrulaniyor | DOK + VAR | - | - |
+| RB-N07 | /booking/:id | GET | Kendi olusturup sildigim bir rezervasyon | Path: silinmis kendi bookingId | Kayit donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR (PDF E2E adim 8 ile ayni beklenti) | - | - |
+| RB-N08 | /booking/:id | GET | - | Path: abc (sayi olmayan ID) | Rezervasyon donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR | - | - |
+| RB-N09 | /booking | POST | - | `firstname` alani gonderilmez, diger alanlar gecerli | Rezervasyon olusturulmuyor (yanitta `bookingid` yok). Donen kod kaydedilecek | CIK (dokumanda alan "opsiyonel" isaretli degil) + VAR (donen kod) | - | - |
+| RB-N10 | /booking | POST | - | totalprice = "abc" (Number yerine String) | Rezervasyon olusturulmuyor ya da totalprice Number olarak kaydedilmiyor. Donen kod ve kayit kaydedilecek | CIK (dokumanda totalprice tipi Number) + VAR | - | - |
+
+---
+
+## Ozet
+
+| Uygulama | Pozitif | Negatif | Toplam |
+|---|---|---|---|
+| Automation Exercise | 10 | 10 | 20 |
+| Restful Booker | 10 | 10 | 20 |
+| Toplam | 20 | 20 | 40 |
+
+| Kaynak | AE | RB | Toplam |
+|---|---|---|---|
+| Yalnizca DOK | 12 | 10 | 22 |
+| DOK ile birlikte CIK/MAN/VAR | 2 | 3 | 5 |
+| CIK, MAN veya VAR (DOK yok) | 6 | 7 | 13 |
+
+## PDF'teki hata turlerinin karsilanmasi
+
+| Hata turu | Case'ler |
+|---|---|
+| Eksik parametre | AE-N03, AE-N05, AE-N06, RB-N09 |
+| Bos deger | Data driven calismasinda (Gun 3) giris dogrulama icin |
+| Gecersiz veri tipi | RB-N08, RB-N10 |
+| Gecersiz ID | RB-N07, RB-N08 |
+| Yanlis HTTP metodu | AE-N01, AE-N02, AE-N07, RB-N02 |
+| Yetkilendirme hatalari | RB-N03, RB-N04, RB-N05, RB-N06 |

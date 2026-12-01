@@ -75,11 +75,12 @@ Yorum:
 
 ## Acik kontroller
 
-- Restful Booker GetBookingIds query parametreleri henuz dokumandan teyit edilmedi.
-- Restful Booker PartialUpdateBooking basari kodu (200) henuz dokumandan teyit edilmedi.
+- Su an acik kontrol yok.
 
 ## Kapatilan kontroller (Gun 2)
 
 - API 5 (searchProduct, `search_product=top`): HTTP 200, body'deki `responseCode` 200. Dokumanla uyumlu.
 - Restful Booker PartialUpdateBooking ve DeleteBooking sayfalarinda `Cookie` ve `Authorization` header'lari var (dokumandan teyit edildi).
+- Restful Booker GetBookingIds query parametreleri: firstname, lastname (String), checkin, checkout (Date, CCYY-MM-DD); hepsi opsiyonel (dokumandan teyit edildi).
+- Restful Booker PartialUpdateBooking basari kodu: 200 (dokumandan teyit edildi).
 - Restful Booker CreateToken: POST `/auth`, body `username` ve `password` (String), basari 200 ve `token` (String) (dokumandan teyit edildi).

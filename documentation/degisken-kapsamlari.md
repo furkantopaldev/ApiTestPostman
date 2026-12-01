@@ -73,7 +73,7 @@ Durum sutunu: **Uygulandi** = Postman'de tanimli ve kullanildi; **Planlandi** = 
 | password | RB | Environment (yerel Value) | username ile ayni gerekce. | Uygulandi |
 | accessToken | RB | Environment | `/auth` cevabindan script ile yazilacak. Token o sunucuya ait oldugu icin environment'ta tutuluyor; request'e elle yazilmaz. | Planlandi (Gun 4) |
 | bookingId | RB | Environment | Olusturulan rezervasyonun ID'si o sunucuda var oldugu icin environment'a bagli. Script ile yazilir, temizlik adiminda silinir. | Planlandi (Gun 4) |
-| email | AE | Collection | Her kosuda pre-request script ile benzersiz uretilecek. Ayni akistaki birden fazla request'te kullanilacagi icin tek request'lik Local kapsam yetmez. Ortama bagli bir deger degil. | Planlandi (Gun 3) |
+| email | AE | Collection (Gun 2'de onaylandi) | Her kosuda pre-request script ile benzersiz uretilecek. Ayni akistaki birden fazla request'te kullanilacagi icin tek request'lik Local kapsam yetmez. Ortama bagli bir deger degil. | Planlandi (Gun 3) |
 | productId | AE | Collection | Urun listesinden alinip sonraki dogrulamalarda kullanilacak test verisi; ortama bagli degil. Kullanilacagi yer Gun 3'te kesinlesecek. | Planlandi (Gun 3) |
 | responseTimeLimit | AE, RB | Collection | Yanit suresi icin koydugum test esigi. Resmi bir performans gereksinimi degil, test varsayimi. Collection'daki tum testler ayni esigi kullansin diye collection'da. | Planlandi (Gun 3) |
 | oncelikTest | AE | Global, Collection, Environment, Local | Yalnizca oncelik denemesi icin. | Uygulandi (deneme) |
@@ -84,4 +84,5 @@ Durum sutunu: **Uygulandi** = Postman'de tanimli ve kullanildi; **Planlandi** = 
 
 ### 3.2 Acik konular
 
-- Collection Variables'taki `baseUrl` Gun 1'de gecici olarak tanimlanmisti. Artik Environment'ta da var ve Environment onceligi kazandigi icin kullanilmiyor. Karisiklik olmamasi icin silinip silinmeyecegine karar verilecek.
+- (Kapandi, Gun 2) Collection Variables'taki `baseUrl` Gun 1'de gecici olarak tanimlanmisti. Environment onceligi kazandigi icin kullanilmiyordu; karisiklik olmasin diye iki collection'dan da sildim. Sonrasinda AE -Test seciliyken API 1 `https://automationexercise.com/api/productsList` adresine, RB-Test seciliyken Ping `https://restful-booker.herokuapp.com/ping` adresine gitti.
+- Gozlem: Yanlis environment seciliyken istek yanlis sunucuya gider. RB-Test seciliyken API 1 gonderildiginde istek `https://restful-booker.herokuapp.com/productsList` adresine gitti ve 404 dondu. Collection calistirilirken dogru environment'in secili oldugu kontrol edilmeli.

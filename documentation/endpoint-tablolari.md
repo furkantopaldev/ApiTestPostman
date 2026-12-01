@@ -51,11 +51,11 @@ Dokumanda belirtilmeyen konular (varsayim yapilmayacak):
 | Grup | Ad | Endpoint | Metot | Parametre / body | Yetki | Beklenen basari | Teyit |
 |---|---|---|---|---|---|---|---|
 | Auth | CreateToken | /auth | POST | username, password (JSON); header: Content-Type | - | 200, `token` (String) | Dokuman |
-| Booking | GetBookingIds | /booking | GET | query: firstname, lastname, checkin, checkout (opsiyonel) | - | 200, `bookingid` nesnelerinden olusan dizi | Istek (query parametreleri teyit edilmedi) |
+| Booking | GetBookingIds | /booking | GET | query (hepsi opsiyonel): firstname, lastname, checkin, checkout | - | 200, `bookingid` nesnelerinden olusan dizi | Dokuman + Istek |
 | Booking | GetBooking | /booking/:id | GET | path: id; header: Accept | - | 200, rezervasyon nesnesi | Dokuman |
 | Booking | CreateBooking | /booking | POST | firstname, lastname, totalprice, depositpaid, bookingdates{checkin, checkout}, additionalneeds | - | 200, `bookingid` + `booking` | Dokuman |
 | Booking | UpdateBooking | /booking/:id | PUT | tum alanlar | Cookie `token=<token>` veya `Authorization: Basic ...` | 200 | Dokuman |
-| Booking | PartialUpdateBooking | /booking/:id | PATCH | degisen alanlar | Cookie `token=<token>` veya `Authorization: Basic ...` | 200 (basari kodu teyit edilmedi) | Dokuman (header'lar) |
+| Booking | PartialUpdateBooking | /booking/:id | PATCH | degisen alanlar | Cookie `token=<token>` veya `Authorization: Basic ...` | 200 | Dokuman |
 | Booking | DeleteBooking | /booking/:id | DELETE | path: id | Cookie `token=<token>` veya `Authorization: Basic ...` | 201 | Dokuman |
 | Ping | HealthCheck | /ping | GET | - | - | 201 | Dokuman + Istek |
 
@@ -76,7 +76,16 @@ JSON Schema ve request-response karsilastirmasi icin kullanilacak.
 | booking.bookingdates.checkout | Date (ornek: "2019-01-01") |
 | booking.additionalneeds | String |
 
-### 2.2 Header notlari
+### 2.2 GetBookingIds query parametreleri (dokumandan)
+
+| Parametre | Tip | Dokumandaki aciklama |
+|---|---|---|
+| firstname | String | Belirli bir ada sahip rezervasyonlari dondurur. |
+| lastname | String | Belirli bir soyada sahip rezervasyonlari dondurur. |
+| checkin | Date (CCYY-MM-DD) | Checkin tarihi verilen tarihe esit veya ondan sonra olan rezervasyonlari dondurur. |
+| checkout | Date (CCYY-MM-DD) | Checkout tarihi verilen tarihe esit veya ondan sonra olan rezervasyonlari dondurur. |
+
+### 2.3 Header notlari
 
 - `Content-Type`: application/json veya text/xml (varsayilan application/json).
 - `Accept`: application/json veya application/xml (varsayilan application/json). Projede JSON kullanilacak.
