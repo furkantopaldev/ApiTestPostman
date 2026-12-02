@@ -32,9 +32,9 @@ Base URL: `{{baseUrl}}` = `https://automationexercise.com/api`
 
 | ID | Manuel case | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
 |---|---|---|---|---|---|---|---|---|---|
-| AE-P01 | PROD-001 | /productsList | GET | - | - | responseCode 200; `products` bos olmayan bir dizi; her urunde id, name, price, brand, category alanlari var | DOK | Gun 3: HTTP 200, responseCode 200, products dizisi dolu, alan tipleri beklenenle ayni | Pass |
+| AE-P01 | PROD-001 | /productsList | GET | - | - | responseCode 200; `products` bos olmayan bir dizi; her urunde id, name, price, brand, category alanlari var | DOK | Gun 3: HTTP 200, responseCode 200, products dizisi dolu, alan tipleri beklenenle ayni ; JSON Schema dogrulamasi gecti | Pass |
 | AE-P02 | - | /brandsList | GET | - | - | responseCode 200; `brands` bos olmayan bir dizi | DOK | Gun 3: HTTP 200, responseCode 200, brands dizisi dolu | Pass |
-| AE-P03 | PROD-003 | /searchProduct | POST | - | search_product=jeans | responseCode 200; listede Soft Stretch Jeans, Regular Fit Straight Jeans ve Grunt Blue Slim Fit Jeans var | DOK + MAN | Gun 3: HTTP 200, responseCode 200, uc jeans urunu listede (ilk denemede body'de eski deger kaldigi icin yanlis veriyle gonderildi; duzeltilip tekrar calistirildi) | Pass |
+| AE-P03 | PROD-003 | /searchProduct | POST | - | search_product=jeans | responseCode 200; listede Soft Stretch Jeans, Regular Fit Straight Jeans ve Grunt Blue Slim Fit Jeans var | DOK + MAN | Gun 3: HTTP 200, responseCode 200, uc jeans urunu listede (ilk denemede body'de eski deger kaldigi icin yanlis veriyle gonderildi; duzeltilip tekrar calistirildi) ; JSON Schema dogrulamasi gecti | Pass |
 | AE-P04 | PROD-004 | /searchProduct | POST | - | search_product=JEANS ve JeAnS | responseCode 200; donen urun listesi AE-P03 (jeans) ile ayni | MAN | Gun 3: JEANS, jeans ve JeAnS ayni urun ID'lerini dondurdu; liste bos degil | Pass |
 | AE-P05 | PROD-005 | /searchProduct | POST | - | search_product=top | responseCode 200; donen her urunun adinda "top" geciyor (buyuk/kucuk harf duyarsiz) | MAN | Gun 3: HTTP 200, responseCode 200; adinda "top" gecmeyen 2 urun dondu (ID 18 ve 24). Bkz. gozlemler.md G-05 | Fail |
 | AE-P06 | AUTH-001 | /createAccount | POST | E-posta daha once kayitli degil | Dinamik benzersiz e-posta ve kullanici bilgileri | responseCode 201; mesaj "User created!" | DOK | Gun 3: HTTP 200, responseCode 201, "User created!"; temizlik adiminda kullanici silindi (responseCode 200) | Pass |
@@ -69,31 +69,31 @@ Restful Booker icin 2. haftada manuel case yok; case'ler yalnizca API dokumanind
 
 | ID | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
 |---|---|---|---|---|---|---|---|---|
-| RB-P01 | /ping | GET | - | - | HTTP 201 | DOK | Gun 1: HTTP 201, body "Created" | - |
-| RB-P02 | /auth | POST | - | Gecerli username ve password (environment degiskeninden) | HTTP 200; `token` alani bos olmayan bir string | DOK | - | - |
-| RB-P03 | /booking | GET | - | - | HTTP 200; her elemaninda Number tipinde `bookingid` olan bir dizi | DOK | Gun 1: HTTP 200, bookingid dizisi | - |
-| RB-P04 | /booking?firstname=...&lastname=... | GET | Kendi rezervasyonum olusturulmus | Olusturdugum kaydin dinamik ad ve soyadi | HTTP 200; donen dizide kendi `bookingid` degerim var | DOK | - | - |
-| RB-P05 | /booking | POST | - | Dinamik ad, soyad, fiyat, tarihler | HTTP 200; `bookingid` Number; `booking` icindeki her alan gonderilenle ayni | DOK | - | - |
-| RB-P06 | /booking/:id | GET | Kendi rezervasyonum olusturulmus | Path: kendi bookingId | HTTP 200; donen alanlar olusturma sirasinda gonderilenle ayni | DOK | - | - |
-| RB-P07 | /booking/:id | PUT | Kendi rezervasyonum ve token mevcut | Header: Cookie token; tum alanlar yeni degerlerle | HTTP 200; donen tum alanlar gonderilen yeni degerlerle ayni | DOK | - | - |
-| RB-P08 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Basic Auth (environment degiskenlerinden); tum alanlar yeni degerlerle | HTTP 200; donen alanlar gonderilenle ayni (Cookie yerine Authorization header'i ile) | DOK | - | - |
-| RB-P09 | /booking/:id | PATCH | Kendi rezervasyonum ve token mevcut | Yalnizca firstname ve totalprice | HTTP 200; degisen alanlar yeni degerde, digerleri onceki degerinde | DOK | - | - |
-| RB-P10 | /booking/:id | DELETE | Kendi rezervasyonum ve token mevcut | Path: kendi bookingId | HTTP 201 | DOK | - | - |
+| RB-P01 | /ping | GET | - | - | HTTP 201 | DOK | Gun 4: HTTP 201, body "Created" | Pass |
+| RB-P02 | /auth | POST | - | Gecerli username ve password (environment degiskeninden) | HTTP 200; `token` alani bos olmayan bir string | DOK | Gun 4: HTTP 200, token bos olmayan string; accessToken environment'a yazildi | Pass |
+| RB-P03 | /booking | GET | - | - | HTTP 200; her elemaninda Number tipinde `bookingid` olan bir dizi | DOK | Gun 4: HTTP 200; JSON Schema dogrulamasi gecti (her eleman integer tipinde bookingid). Ilk denemede AE -Test environment'i secili kaldigi icin istek AE sunucusuna gitti (404, HTML); RB-Test secilip tekrar calistirildi | Pass |
+| RB-P04 | /booking?firstname=...&lastname=... | GET | Kendi rezervasyonum olusturulmus | Olusturdugum kaydin dinamik ad ve soyadi | HTTP 200; donen dizide kendi `bookingid` degerim var | DOK | Gun 4: HTTP 200; ad-soyad filtresi sonucunda kendi bookingId'im var | Pass |
+| RB-P05 | /booking | POST | - | Dinamik ad, soyad, fiyat, tarihler | HTTP 200; `bookingid` Number; `booking` icindeki her alan gonderilenle ayni | DOK | Gun 4: HTTP 200, bookingid number, donen booking gonderilenle ayni; olusturulan kayit test sonunda silindi (201) | Pass |
+| RB-P06 | /booking/:id | GET | Kendi rezervasyonum olusturulmus | Path: kendi bookingId | HTTP 200; donen alanlar olusturma sirasinda gonderilenle ayni | DOK | Gun 4: HTTP 200; donen rezervasyon gonderilenle birebir ayni (ilk denemede RB 503 dondu, bkz. G-09) | Pass |
+| RB-P07 | /booking/:id | PUT | Kendi rezervasyonum ve token mevcut | Header: Cookie token; tum alanlar yeni degerlerle | HTTP 200; donen tum alanlar gonderilen yeni degerlerle ayni | DOK | Gun 4: HTTP 200; donen alanlar gonderilenle ayni (ilk denemelerde header adi `Cookie` yerine `token` girildigi icin 403, body bos gittigi icin 400 alindi; kurulum hatasi duzeltildi) | Pass |
+| RB-P08 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Basic Auth (environment degiskenlerinden); tum alanlar yeni degerlerle | HTTP 200; donen alanlar gonderilenle ayni (Cookie yerine Authorization header'i ile) | DOK | Gun 4: HTTP 200; donen alanlar gonderilenle ayni | Pass |
+| RB-P09 | /booking/:id | PATCH | Kendi rezervasyonum ve token mevcut | Yalnizca firstname ve totalprice | HTTP 200; degisen alanlar yeni degerde, digerleri onceki degerinde | DOK | Gun 4: HTTP 200; firstname ve totalprice degisti, diger alanlar korundu. Ayni kismi body PUT ile gonderildiginde 400 dondu (PUT/PATCH farki) | Pass |
+| RB-P10 | /booking/:id | DELETE | Kendi rezervasyonum ve token mevcut | Path: kendi bookingId | HTTP 201 | DOK | Gun 4: HTTP 201 | Pass |
 
 ### 2.2 Negatif (10)
 
 | ID | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
 |---|---|---|---|---|---|---|---|---|
-| RB-N01 | /auth | POST | - | Gecerli username, yanlis password | Yanitta `token` alani yok. Donen kod ve mesaj kaydedilecek | VAR | - | - |
-| RB-N02 | /auth | GET | - | - | Token uretilmiyor. Donen kod ve mesaj kaydedilecek (yanlis HTTP metodu) | VAR | - | - |
-| RB-N03 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie ve Authorization header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); ardindan GET ile kaydin degismedigi dogrulaniyor | DOK (header'lardan en az biri gerekli) + VAR (donen kod) | - | - |
-| RB-N04 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie: token=gecersiz-bir-deger | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | VAR | - | - |
-| RB-N05 | /booking/:id | PATCH | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | DOK + VAR | - | - |
-| RB-N06 | /booking/:id | DELETE | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); GET ile kaydin hala var oldugu dogrulaniyor | DOK + VAR | - | - |
-| RB-N07 | /booking/:id | GET | Kendi olusturup sildigim bir rezervasyon | Path: silinmis kendi bookingId | Kayit donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR (PDF E2E adim 8 ile ayni beklenti) | - | - |
-| RB-N08 | /booking/:id | GET | - | Path: abc (sayi olmayan ID) | Rezervasyon donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR | - | - |
-| RB-N09 | /booking | POST | - | `firstname` alani gonderilmez, diger alanlar gecerli | Rezervasyon olusturulmuyor (yanitta `bookingid` yok). Donen kod kaydedilecek | CIK (dokumanda alan "opsiyonel" isaretli degil) + VAR (donen kod) | - | - |
-| RB-N10 | /booking | POST | - | totalprice = "abc" (Number yerine String) | Rezervasyon olusturulmuyor ya da totalprice Number olarak kaydedilmiyor. Donen kod ve kayit kaydedilecek | CIK (dokumanda totalprice tipi Number) + VAR | - | - |
+| RB-N01 | /auth | POST | - | Gecerli username, yanlis password | Yanitta `token` alani yok. Donen kod ve mesaj kaydedilecek | VAR | Gun 4: HTTP 200, body {"reason":"Bad credentials"}; token uretilmedi (bkz. G-13) | Pass |
+| RB-N02 | /auth | GET | - | - | Token uretilmiyor. Donen kod ve mesaj kaydedilecek (yanlis HTTP metodu) | VAR | Gun 4: HTTP 404; token uretilmedi | Pass |
+| RB-N03 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie ve Authorization header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); ardindan GET ile kaydin degismedigi dogrulaniyor | DOK (header'lardan en az biri gerekli) + VAR (donen kod) | Gun 4: HTTP 403, body "Forbidden"; GET ile kaydin degismedigi dogrulandi; temizlik 201 (ilk denemelerde body Text olarak ve kopyalanan gecerli Cookie header'i ile gitti; kurulum hatasi duzeltildi) | Pass |
+| RB-N04 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie: token=gecersiz-bir-deger | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | VAR | Gun 4: HTTP 403, body "Forbidden"; kayit degismedi; temizlik 201 | Pass |
+| RB-N05 | /booking/:id | PATCH | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | DOK + VAR | Gun 4: HTTP 403, body "Forbidden"; kayit degismedi; temizlik 201 (ilk denemelerde yanlis body degiskeni ve kopyalanan gecerli Cookie header'i ile gitti; duzeltildi) | Pass |
+| RB-N06 | /booking/:id | DELETE | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); GET ile kaydin hala var oldugu dogrulaniyor | DOK + VAR | Gun 4: HTTP 403, body "Forbidden"; GET ile kaydin hala var ve degismemis oldugu dogrulandi; temizlik 201 | Pass |
+| RB-N07 | /booking/:id | GET | Kendi olusturup sildigim bir rezervasyon | Path: silinmis kendi bookingId | Kayit donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR (PDF E2E adim 8 ile ayni beklenti) | Gun 4: HTTP 404; silinen kendi rezervasyonum donmedi | Pass |
+| RB-N08 | /booking/:id | GET | - | Path: abc (sayi olmayan ID) | Rezervasyon donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR | Gun 4: HTTP 404; rezervasyon donmedi | Pass |
+| RB-N09 | /booking | POST | - | `firstname` alani gonderilmez, diger alanlar gecerli | Rezervasyon olusturulmuyor (yanitta `bookingid` yok). Donen kod kaydedilecek | CIK (dokumanda alan "opsiyonel" isaretli degil) + VAR (donen kod) | Gun 4: HTTP 500; rezervasyon olusturulmadi (bkz. G-11) | Pass |
+| RB-N10 | /booking | POST | - | totalprice = "abc" (Number yerine String) | Rezervasyon olusturulmuyor ya da totalprice Number olarak kaydedilmiyor. Donen kod ve kayit kaydedilecek | CIK (dokumanda totalprice tipi Number) + VAR | Gun 4: HTTP 200; rezervasyon OLUSTURULDU, totalprice null olarak kaydedildi (bkz. G-12). Olusan kayit test icinde silindi (201) | Fail |
 
 ---
 

@@ -94,6 +94,123 @@ Yorum:
 - AE-P05 sonucu manuel case'teki beklenen sonuca gore Fail olarak kaydedildi; beklenen sonuc degistirilmedi.
 - Bunun bir hata mi yoksa kategoriyi de kapsayan bilincli bir arama tasarimi mi oldugu belirsiz. Gereksinim tanimli olmadigi icin bug olarak raporlanmadi; mentor ile degerlendirilecek.
 
+## G-06: Data driven kosusunda bir iterasyonda JSON yerine HTML sayfasi dondu
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026 |
+| Kosu | Newman, `04-Data Driven / DD-01`, `dd-login.csv`, 3. iterasyon ("gecersiz e-posta formati") |
+| Gercek sonuc | HTTP 200, body `<html>...` ile baslayan bir HTML sayfasi; test script'i JSON okuyamadi (JSONError) |
+| Tekrar | Ayni komut hemen ardindan 3 kez daha calistirildi; hata tekrarlanmadi, tum iterasyonlar JSON dondu |
+
+Yorum:
+
+- Ayni istek once ve sonra normal JSON (responseCode 404) dondurdu; istekte bir degisiklik yoktu.
+- Automation Exercise sitesinin yogunluk aninda donduruldugu bilinen "heavy load" sayfasi olmasi muhtemel, ancak HTML'in icerigi kaydedilmedigi icin bu kanitlanmadi.
+- Gecici ortam sorunu olarak kaydedildi; o iterasyon Blocked sayildi, beklenen sonuc degistirilmedi.
+
+## G-07: Postman ucretsiz planinda Collection Runner veri dosyasi kabul etmiyor
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026 |
+| Durum | Collection Runner'da "Iteration data" icin dosya secilince ucretli plana yukseltme penceresi acildi |
+| Cozum | Data driven calisma Newman ile yapildi (`newman run ... -d test-data/<dosya>`) |
+
+Yorum:
+
+- PDF data driven testin Collection Runner ile yapilmasini istiyor; ucretsiz planda bu mumkun olmadigi icin Newman kullanildi. Mentora bildirilecek.
+- Export edilen collection ve environment dosyalarinda degisken degerleri bos geliyor (Postman 12'de degerler yerel saklaniyor). Newman'da `baseUrl` ve `responseTimeLimit` komut satirindan `--env-var` ile verildi; vermeden calistirildiginda yanit suresi testi "responseTimeLimit tanimli degil" diye kaldi.
+
+## G-08: Data driven (JSON) kosusunda yavas yanit ve 503 Service Unavailable
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026, yaklasik 11:25 |
+| Kosu | Newman, `05-Data Driven JSON / DD-02`, `dd-search.json` |
+| Iterasyon 1 (jeans) | HTTP 200, dogru sonuc (3 urun), ancak yanit suresi 7636 ms; 3000 ms test esigi asildi |
+| Iterasyon 5 (asdasd) | HTTP 503 Service Unavailable, body HTML sayfasi; test script'i JSON okuyamadi |
+| Tekrar | Birkac dakika sonra ayni komut 2 kez calistirildi; iki kosuda da hata yok |
+
+Yorum:
+
+- 503, sunucunun o an hizmet veremedigini bildiren bir HTTP kodudur; ayni dakikalarda yavas yanit da goruldu. Sitenin o sirada yogun oldugu dusunuluyor; kok nedeni bilinmiyor.
+- G-06'daki HTML yanitinin da ayni turden olmasi muhtemel, ancak orada HTTP durum kodu kaydedilmedi.
+- Iterasyon 5 Blocked olarak kaydedildi. Yanit suresi esigi degistirilmedi; esik asimi not edildi.
+
+## G-09: Restful Booker gecici olarak 503 Service Unavailable dondu
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026, yaklasik 12:09 |
+| Istek | RB klasor on kosulu POST `/auth` ve ardindan RB-P06 GET `/booking/` |
+| Gercek sonuc | Iki istek de HTTP 503 ve HTML sayfa dondu (yaklasik 4.4 s); token alinamadi, on kosul basarisiz oldu |
+| Tekrar | Birkac dakika sonra Ping 201 dondu; RB-P06 tekrar calistirildiginda gecti |
+
+Yorum:
+
+- Bir onceki /auth istegi 200 donmustu; istekte degisiklik yoktu. Gecici servis sorunu olarak kaydedildi, nedeni bilinmiyor.
+- On kosul basarisiz oldugunda test, bos bookingId ile calisti. Bagimli adimlarin bu durumda atlanmasi E2E akisinda setNextRequest ile ele alinacak.
+
+## G-10: Restful Booker yetkisiz istege 401 degil 403 donduruyor
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026 |
+| Istekler | RB-N03 (PUT, yetki yok), RB-N04 (PUT, gecersiz token), RB-N05 (PATCH, yetki yok), RB-N06 (DELETE, yetki yok) |
+| Gercek sonuc | Dordunde de HTTP 403, body duz metin "Forbidden" |
+| Dokuman | Yetki hatasinda donecek kod tanimli degil |
+
+Yorum:
+
+- Yetki bilgisi hic gonderilmediginde de, gecersiz token gonderildiginde de ayni kod (403) donuyor; 401 hic gorulmedi.
+- Yaygin kullanimda 401 "kimlik dogrulanamadi (yetki bilgisi yok ya da gecersiz)", 403 "kimlik biliniyor ama bu isleme izin yok" anlamina gelir. RB bu ayrimi yapmiyor. Dokumanda kural tanimli olmadigi icin bunu bug olarak raporlamiyorum; testler kod beklemeden "2xx degil ve kayit degismedi" kontrolu yapiyor.
+- Bu gozlem hafta sonu ozetindeki "401 ile 403 farki" sorusu icin kullanilacak.
+
+## G-11: Restful Booker zorunlu alan eksik oldugunda 500 donduruyor
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026 |
+| Istek | RB-N09 - POST `/booking`, `firstname` alani gonderilmedi, diger alanlar gecerli |
+| Gercek sonuc | HTTP 500; rezervasyon olusturulmadi (bookingid yok) |
+| Dokuman | `firstname` alani "opsiyonel" olarak isaretli degil; hata durumunda donecek kod tanimli degil |
+
+Yorum:
+
+- Islem beklendigi gibi gerceklesmedi, test Pass.
+- Ancak eksik girdi icin "sunucu hatasi" (5xx) donmesi dikkat cekici; yaygin kullanimda istemci kaynakli hatalar 4xx ile bildirilir. Dokumanda kural olmadigi icin bug olarak raporlamiyorum.
+
+## G-12: Restful Booker gecersiz tipteki totalprice ile rezervasyon olusturuyor ve degeri null kaydediyor (dokumanla celisiyor)
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026 |
+| Istek | RB-N10 - POST `/booking`, `"totalprice": "abc"` (Number yerine String), diger alanlar gecerli |
+| Dokuman | CreateBooking'de `totalprice` tipi Number |
+| Gercek sonuc | HTTP 200; rezervasyon olusturuldu (iki calistirmada bookingid 2643 ve 4505); donen kayitta `"totalprice": null` |
+| Tekrar | 2 calistirmada da ayni davranis |
+| Temizlik | Iki kayit da test icinde silindi (2643 ve 4505 icin DELETE yaniti 201 / "Created"). |
+
+Yorum:
+
+- Sunucu gecersiz degeri reddetmek yerine kabul ediyor ve sessizce null'a ceviriyor; istemciye hata bildirilmiyor, fiyat bilgisi kayboluyor.
+- Dokumanda tipi Number olarak tanimlanan bir alana uymayan veri kabul edildigi icin bu, dokumanla celisen bir davranis. Teslim icin "dogrulanmis bug adayi" olarak raporlanacak; mentor ile degerlendirilecek.
+- RB-N10 Fail olarak kaydedildi; beklenen sonuc degistirilmedi.
+
+## G-13: Restful Booker hatali giriste de HTTP 200 donuyor
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 2 Aralik 2026 |
+| Istek | RB-N01 - POST `/auth`, gecerli kullanici adi, yanlis sifre |
+| Gercek sonuc | HTTP 200, body `{"reason":"Bad credentials"}`, token yok |
+
+Yorum:
+
+- Automation Exercise'teki G-01'e benzer sekilde hata sonucu HTTP kodunda degil body'de bildiriliyor.
+- Yalnizca HTTP 200 kontrol eden bir test burada yanlislikla gecerdi; RB-N01 bu yuzden token alaninin yoklugunu da kontrol ediyor.
+
 ---
 
 ## Acik kontroller
