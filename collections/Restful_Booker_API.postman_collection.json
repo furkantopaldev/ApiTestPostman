@@ -1,0 +1,1804 @@
+{
+  "info": {
+    "_postman_id": "7dfb6d25-5fe3-4fc8-a48d-7c28d0f6a32e",
+    "name": "Restful Booker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60651134"
+  },
+  "item": [
+    {
+      "name": "01 - Bagimsiz Testler",
+      "item": [
+        {
+          "name": "Rezervasyon Gerektiren Testler",
+          "item": [
+            {
+              "name": "RB-P06-Get Booking By Id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const gonderilen = JSON.parse(pm.collectionVariables.get(\"rbGonderilen\"));",
+                      "const body = pm.response.json();",
+                      "",
+                      "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Donen rezervasyon olusturma sirasinda gonderilenle birebir ayni\", () => {",
+                      "    pm.expect(body).to.eql(gonderilen);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-P04 - Filter Booking By Name",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const g = JSON.parse(pm.collectionVariables.get(\"rbGonderilen\"));",
+                      "pm.variables.set(\"rbFirstname\", g.firstname);",
+                      "pm.variables.set(\"rbLastname\", g.lastname);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "const idler = body.map(x => x.bookingid);",
+                      "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Ad-soyad filtresi sonucunda kendi bookingId'im var\", () => {",
+                      "    pm.expect(idler).to.include(Number(pm.environment.get(\"bookingId\")));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/booking?firstname={{rbFirstname}}&lastname={{rbLastname}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking"
+                  ],
+                  "query": [
+                    {
+                      "key": "firstname",
+                      "value": "{{rbFirstname}}"
+                    },
+                    {
+                      "key": "lastname",
+                      "value": "{{rbLastname}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-P05 - Create Booking",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const zaman = Date.now();",
+                      "const yeni = {",
+                      "    firstname: \"Yeni\" + Math.random().toString(36).substring(2, 6),",
+                      "    lastname: \"Test\" + zaman,",
+                      "    totalprice: 250,",
+                      "    depositpaid: false,",
+                      "    bookingdates: { checkin: \"2027-02-01\", checkout: \"2027-02-05\" },",
+                      "    additionalneeds: \"Late checkout\"",
+                      "};",
+                      "pm.variables.set(\"rbYeniRezervasyon\", JSON.stringify(yeni));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const gonderilen = JSON.parse(pm.variables.get(\"rbYeniRezervasyon\"));",
+                      "const body = pm.response.json();",
+                      "",
+                      "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"bookingid number tipinde\", () => pm.expect(body.bookingid).to.be.a(\"number\"));",
+                      "pm.test(\"Donen booking gonderilenle birebir ayni\", () => pm.expect(body.booking).to.eql(gonderilen));",
+                      "",
+                      "// Temizlik: bu testin olusturdugu ikinci rezervasyonu sil",
+                      "if (body.bookingid) {",
+                      "    pm.sendRequest({",
+                      "        url: pm.variables.get(\"baseUrl\") + \"/booking/\" + body.bookingid,",
+                      "        method: \"DELETE\",",
+                      "        header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
+                      "    }, (err, res) => {",
+                      "        pm.test(\"Temizlik: RB-P05'in olusturdugu rezervasyon silindi (201)\", () => {",
+                      "            pm.expect(err).to.be.null;",
+                      "            pm.expect(res.code).to.eql(201);",
+                      "        });",
+                      "    });",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{rbYeniRezervasyon}}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-P07- Update Booking (Cookie Token)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const guncel = {",
+                      "    firstname: \"Guncel\" + Math.random().toString(36).substring(2, 6),",
+                      "    lastname: \"Test\" + Date.now(),",
+                      "    totalprice: 555,",
+                      "    depositpaid: false,",
+                      "    bookingdates: { checkin: \"2027-01-10\", checkout: \"2027-01-15\" },",
+                      "    additionalneeds: \"Dinner\"",
+                      "};",
+                      "pm.variables.set(\"rbGuncelBody\", JSON.stringify(guncel));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const gonderilen = JSON.parse(pm.variables.get(\"rbGuncelBody\"));",
+                      "const body = pm.response.json();",
+                      "",
+                      "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"PUT sonrasi donen tum alanlar gonderilen yeni degerlerle ayni\", () => {",
+                      "    pm.expect(body).to.eql(gonderilen);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "protocolVersion": "http1"
+              },
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "",
+                      "type": "string"
+                    },
+                    {
+                      "key": "password",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Cookie",
+                    "value": "token={{accessToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{rbGuncelBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-P08 - Update Booking (Basic Auth)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const guncel = {",
+                      "    firstname: \"Guncel\" + Math.random().toString(36).substring(2, 6),",
+                      "    lastname: \"Test\" + Date.now(),",
+                      "    totalprice: 555,",
+                      "    depositpaid: false,",
+                      "    bookingdates: { checkin: \"2027-01-10\", checkout: \"2027-01-15\" },",
+                      "    additionalneeds: \"Dinner\"",
+                      "};",
+                      "pm.variables.set(\"rbGuncelBody\", JSON.stringify(guncel));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const gonderilen = JSON.parse(pm.variables.get(\"rbGuncelBody\"));",
+                      "const body = pm.response.json();",
+                      "",
+                      "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"PUT sonrasi donen tum alanlar gonderilen yeni degerlerle ayni\", () => {",
+                      "    pm.expect(body).to.eql(gonderilen);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "protocolVersion": "http1"
+              },
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "{{username}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{password}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{rbGuncelBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-P09 Partial Update Booking (PATCH)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const patch = {",
+                      "    firstname: \"Patch\" + Math.random().toString(36).substring(2, 6),",
+                      "    totalprice: 999",
+                      "};",
+                      "pm.variables.set(\"rbPatchBody\", JSON.stringify(patch));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const once = JSON.parse(pm.collectionVariables.get(\"rbGonderilen\"));",
+                      "const patch = JSON.parse(pm.variables.get(\"rbPatchBody\"));",
+                      "const body = pm.response.json();",
+                      "",
+                      "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"PATCH ile gonderilen alanlar degisti (firstname, totalprice)\", () => {",
+                      "    pm.expect(body.firstname).to.eql(patch.firstname);",
+                      "    pm.expect(body.totalprice).to.eql(patch.totalprice);",
+                      "});",
+                      "pm.test(\"Gonderilmeyen alanlar korundu (lastname, depositpaid, bookingdates, additionalneeds)\", () => {",
+                      "    pm.expect(body.lastname).to.eql(once.lastname);",
+                      "    pm.expect(body.depositpaid).to.eql(once.depositpaid);",
+                      "    pm.expect(body.bookingdates).to.eql(once.bookingdates);",
+                      "    pm.expect(body.additionalneeds).to.eql(once.additionalneeds);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Cookie",
+                    "value": "token={{accessToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{rbPatchBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-P10 Delete Booking",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Bu test rezervasyonu kendisi siliyor; klasorun temizlik adimi atlansin",
+                      "pm.collectionVariables.set(\"testRezervasyonuSiliyor\", \"evet\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP durum kodu 201 (dokumana gore)\", () => pm.response.to.have.status(201));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Cookie",
+                    "value": "token={{accessToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-N03 PUT Without Auth",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const testAdi = \"RB-N03\";",
+                      "const kod = pm.response.code;",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
+                      "",
+                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
+                      "    pm.expect(kod).to.be.at.least(300);",
+                      "});",
+                      "",
+                      "const baseUrl = pm.variables.get(\"baseUrl\");",
+                      "const id = pm.environment.get(\"bookingId\");",
+                      "const token = pm.environment.get(\"accessToken\");",
+                      "const ilkHali = JSON.parse(pm.collectionVariables.get(\"rbGonderilen\"));",
+                      "",
+                      "pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"GET\", header: { \"Accept\": \"application/json\" } }, (err, res) => {",
+                      "    pm.test(testAdi + \": kayit hala var ve degismedi\", () => {",
+                      "        pm.expect(err).to.be.null;",
+                      "        pm.expect(res.code).to.eql(200);",
+                      "        pm.expect(res.json()).to.eql(ilkHali);",
+                      "    });",
+                      "    // Temizlik: dogrulamadan sonra kendi rezervasyonumu sil",
+                      "    pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"DELETE\", header: { \"Cookie\": \"token=\" + token } }, (err2, res2) => {",
+                      "        pm.test(testAdi + \": temizlik - kendi rezervasyonum silindi (201)\", () => {",
+                      "            pm.expect(err2).to.be.null;",
+                      "            pm.expect(res2.code).to.eql(201);",
+                      "        });",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const guncel = {",
+                      "    firstname: \"Guncel\" + Math.random().toString(36).substring(2, 6),",
+                      "    lastname: \"Test\" + Date.now(),",
+                      "    totalprice: 555,",
+                      "    depositpaid: false,",
+                      "    bookingdates: { checkin: \"2027-01-10\", checkout: \"2027-01-15\" },",
+                      "    additionalneeds: \"Dinner\"",
+                      "};",
+                      "pm.variables.set(\"rbGuncelBody\", JSON.stringify(guncel));",
+                      "pm.collectionVariables.set(\"testRezervasyonuSiliyor\", \"evet\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{rbGuncelBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-N04 - PUT Invalid Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const testAdi = \"RB-N04\";",
+                      "const kod = pm.response.code;",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
+                      "",
+                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
+                      "    pm.expect(kod).to.be.at.least(300);",
+                      "});",
+                      "",
+                      "const baseUrl = pm.variables.get(\"baseUrl\");",
+                      "const id = pm.environment.get(\"bookingId\");",
+                      "const token = pm.environment.get(\"accessToken\");",
+                      "const ilkHali = JSON.parse(pm.collectionVariables.get(\"rbGonderilen\"));",
+                      "",
+                      "pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"GET\", header: { \"Accept\": \"application/json\" } }, (err, res) => {",
+                      "    pm.test(testAdi + \": kayit hala var ve degismedi\", () => {",
+                      "        pm.expect(err).to.be.null;",
+                      "        pm.expect(res.code).to.eql(200);",
+                      "        pm.expect(res.json()).to.eql(ilkHali);",
+                      "    });",
+                      "    // Temizlik: dogrulamadan sonra kendi rezervasyonumu sil",
+                      "    pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"DELETE\", header: { \"Cookie\": \"token=\" + token } }, (err2, res2) => {",
+                      "        pm.test(testAdi + \": temizlik - kendi rezervasyonum silindi (201)\", () => {",
+                      "            pm.expect(err2).to.be.null;",
+                      "            pm.expect(res2.code).to.eql(201);",
+                      "        });",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const guncel = {",
+                      "    firstname: \"Guncel\" + Math.random().toString(36).substring(2, 6),",
+                      "    lastname: \"Test\" + Date.now(),",
+                      "    totalprice: 555,",
+                      "    depositpaid: false,",
+                      "    bookingdates: { checkin: \"2027-01-10\", checkout: \"2027-01-15\" },",
+                      "    additionalneeds: \"Dinner\"",
+                      "};",
+                      "pm.variables.set(\"rbGuncelBody\", JSON.stringify(guncel));",
+                      "pm.collectionVariables.set(\"testRezervasyonuSiliyor\", \"evet\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Cookie",
+                    "value": "token=gecersiz-token-123"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{rbGuncelBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-05- PATCH Without Auth",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const testAdi = \"RB-N05\";",
+                      "const kod = pm.response.code;",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
+                      "",
+                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
+                      "    pm.expect(kod).to.be.at.least(300);",
+                      "});",
+                      "",
+                      "const baseUrl = pm.variables.get(\"baseUrl\");",
+                      "const id = pm.environment.get(\"bookingId\");",
+                      "const token = pm.environment.get(\"accessToken\");",
+                      "const ilkHali = JSON.parse(pm.collectionVariables.get(\"rbGonderilen\"));",
+                      "",
+                      "pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"GET\", header: { \"Accept\": \"application/json\" } }, (err, res) => {",
+                      "    pm.test(testAdi + \": kayit hala var ve degismedi\", () => {",
+                      "        pm.expect(err).to.be.null;",
+                      "        pm.expect(res.code).to.eql(200);",
+                      "        pm.expect(res.json()).to.eql(ilkHali);",
+                      "    });",
+                      "    // Temizlik: dogrulamadan sonra kendi rezervasyonumu sil",
+                      "    pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"DELETE\", header: { \"Cookie\": \"token=\" + token } }, (err2, res2) => {",
+                      "        pm.test(testAdi + \": temizlik - kendi rezervasyonum silindi (201)\", () => {",
+                      "            pm.expect(err2).to.be.null;",
+                      "            pm.expect(res2.code).to.eql(201);",
+                      "        });",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const patch = {",
+                      "    firstname: \"Patch\" + Math.random().toString(36).substring(2, 6),",
+                      "    totalprice: 999",
+                      "};",
+                      "pm.variables.set(\"rbPatchBody\", JSON.stringify(patch));",
+                      "pm.collectionVariables.set(\"testRezervasyonuSiliyor\", \"evet\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{rbPatchBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-N06- DELETE Wİthout Auth",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const testAdi = \"RB-N06\";",
+                      "const kod = pm.response.code;",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
+                      "",
+                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
+                      "    pm.expect(kod).to.be.at.least(300);",
+                      "});",
+                      "",
+                      "const baseUrl = pm.variables.get(\"baseUrl\");",
+                      "const id = pm.environment.get(\"bookingId\");",
+                      "const token = pm.environment.get(\"accessToken\");",
+                      "const ilkHali = JSON.parse(pm.collectionVariables.get(\"rbGonderilen\"));",
+                      "",
+                      "pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"GET\", header: { \"Accept\": \"application/json\" } }, (err, res) => {",
+                      "    pm.test(testAdi + \": kayit hala var ve degismedi\", () => {",
+                      "        pm.expect(err).to.be.null;",
+                      "        pm.expect(res.code).to.eql(200);",
+                      "        pm.expect(res.json()).to.eql(ilkHali);",
+                      "    });",
+                      "    // Temizlik: dogrulamadan sonra kendi rezervasyonumu sil",
+                      "    pm.sendRequest({ url: baseUrl + \"/booking/\" + id, method: \"DELETE\", header: { \"Cookie\": \"token=\" + token } }, (err2, res2) => {",
+                      "        pm.test(testAdi + \": temizlik - kendi rezervasyonum silindi (201)\", () => {",
+                      "            pm.expect(err2).to.be.null;",
+                      "            pm.expect(res2.code).to.eql(201);",
+                      "        });",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"testRezervasyonuSiliyor\", \"evet\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "email",
+                      "value": "{{loginEmail}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{loginPassword}}",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-N07- Get Deleted Booking",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"testRezervasyonuSiliyor\", \"evet\");",
+                      "pm.sendRequest({",
+                      "    url: pm.variables.get(\"baseUrl\") + \"/booking/\" + pm.environment.get(\"bookingId\"),",
+                      "    method: \"DELETE\",",
+                      "    header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
+                      "}, (err, res) => console.log(\"RB-N07 on adim - kendi rezervasyonumu sildim, HTTP:\", err ? \"hata\" : res.code));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "console.log(\"RB-N07 gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                      "pm.test(\"RB-N07: silinen kendi rezervasyonum artik donmuyor (HTTP 200 degil)\", () => {",
+                      "    pm.expect(pm.response.code).to.not.eql(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/booking/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking",
+                    "{{bookingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-N09-Create Booking Missing Firstname",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const testAdi = \"RB-N09\";",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                      "let body = {};",
+                      "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
+                      "",
+                      "pm.test(testAdi + \": gecersiz veriyle rezervasyon olusturulmadi (bookingid yok)\", () => {",
+                      "    pm.expect(body).to.not.have.property(\"bookingid\");",
+                      "});",
+                      "",
+                      "// Beklenmedik sekilde olusturulduysa: kendi kaydimi temizle",
+                      "if (body.bookingid) {",
+                      "    pm.sendRequest({",
+                      "        url: pm.variables.get(\"baseUrl\") + \"/booking/\" + body.bookingid,",
+                      "        method: \"DELETE\",",
+                      "        header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
+                      "    }, (err, res) => console.log(testAdi, \"olusan kayit silindi, HTTP:\", err ? \"hata\" : res.code));",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"lastname\": \"Test\", \"totalprice\": 100, \"depositpaid\": true, \"bookingdates\": { \"checkin\": \"2027-03-01\", \"checkout\": \"2027-03-03\" }, \"additionalneeds\": \"Breakfast\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RB-N10 - Create Booking Invalid Totalprice",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const testAdi = \"RB-N10\";",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                      "let body = {};",
+                      "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
+                      "",
+                      "pm.test(testAdi + \": gecersiz veriyle rezervasyon olusturulmadi (bookingid yok)\", () => {",
+                      "    pm.expect(body).to.not.have.property(\"bookingid\");",
+                      "});",
+                      "",
+                      "// Beklenmedik sekilde olusturulduysa: kendi kaydimi temizle",
+                      "if (body.bookingid) {",
+                      "    pm.sendRequest({",
+                      "        url: pm.variables.get(\"baseUrl\") + \"/booking/\" + body.bookingid,",
+                      "        method: \"DELETE\",",
+                      "        header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
+                      "    }, (err, res) => console.log(testAdi, \"olusan kayit silindi, HTTP:\", err ? \"hata\" : res.code));",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"firstname\": \"Furkan\", \"lastname\": \"Test\", \"totalprice\": \"abc\", \"depositpaid\": true, \"bookingdates\": { \"checkin\": \"2027-03-01\", \"checkout\": \"2027-03-03\" }, \"additionalneeds\": \"Breakfast\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/booking",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "booking"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// On kosul: token al, ardindan kendi rezervasyonunu olustur",
+                  "pm.collectionVariables.set(\"testRezervasyonuSiliyor\", \"hayir\");",
+                  "pm.collectionVariables.set(\"rbOnKosul\", \"bekleniyor\");",
+                  "",
+                  "function tarih(gunEkle) {",
+                  "    const d = new Date();",
+                  "    d.setDate(d.getDate() + gunEkle);",
+                  "    return d.toISOString().substring(0, 10);",
+                  "}",
+                  "const zaman = Date.now();",
+                  "const rezervasyon = {",
+                  "    firstname: \"Furkan\" + Math.random().toString(36).substring(2, 6),",
+                  "    lastname: \"Test\" + zaman,",
+                  "    totalprice: Math.floor(Math.random() * 900) + 100,",
+                  "    depositpaid: true,",
+                  "    bookingdates: { checkin: tarih(1), checkout: tarih(3) },",
+                  "    additionalneeds: \"Breakfast\"",
+                  "};",
+                  "pm.collectionVariables.set(\"rbGonderilen\", JSON.stringify(rezervasyon));",
+                  "",
+                  "pm.sendRequest({",
+                  "    url: pm.variables.get(\"baseUrl\") + \"/auth\",",
+                  "    method: \"POST\",",
+                  "    header: { \"Content-Type\": \"application/json\" },",
+                  "    body: { mode: \"raw\", raw: JSON.stringify({",
+                  "        username: pm.variables.get(\"username\"),",
+                  "        password: pm.variables.get(\"password\")",
+                  "    })}",
+                  "}, (err, res) => {",
+                  "    const token = (!err && res.code === 200) ? res.json().token : undefined;",
+                  "    console.log(\"On kosul - auth HTTP:\", err ? \"istek hatasi\" : res.code);",
+                  "    if (!token) {",
+                  "        console.log(\"On kosul - token alinamadi\");",
+                  "        pm.collectionVariables.set(\"rbOnKosul\", \"basarisiz\");",
+                  "        return;",
+                  "    }",
+                  "    pm.environment.set(\"accessToken\", token);",
+                  "",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/booking\",",
+                  "        method: \"POST\",",
+                  "        header: { \"Content-Type\": \"application/json\", \"Accept\": \"application/json\" },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify(rezervasyon) }",
+                  "    }, (err2, res2) => {",
+                  "        const id = (!err2 && res2.code === 200) ? res2.json().bookingid : undefined;",
+                  "        console.log(\"On kosul - createBooking bookingid:\", id);",
+                  "        if (id) {",
+                  "            pm.environment.set(\"bookingId\", id);",
+                  "            pm.collectionVariables.set(\"rbOnKosul\", \"hazir\");",
+                  "        } else {",
+                  "            pm.collectionVariables.set(\"rbOnKosul\", \"basarisiz\");",
+                  "        }",
+                  "    });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"On kosul: token alindi ve kendi rezervasyonum olusturuldu\", () => {",
+                  "    pm.expect(pm.collectionVariables.get(\"rbOnKosul\")).to.eql(\"hazir\");",
+                  "});",
+                  "",
+                  "// Temizlik: yalnizca kendi olusturdugum rezervasyonu sil",
+                  "if (pm.collectionVariables.get(\"testRezervasyonuSiliyor\") === \"evet\") {",
+                  "    console.log(\"Temizlik atlandi: rezervasyon test tarafindan silindi\");",
+                  "} else if (pm.collectionVariables.get(\"rbOnKosul\") === \"hazir\") {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/booking/\" + pm.environment.get(\"bookingId\"),",
+                  "        method: \"DELETE\",",
+                  "        header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
+                  "    }, (err, res) => {",
+                  "        pm.test(\"Temizlik: kendi rezervasyonum silindi (201)\", () => {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res.code).to.eql(201);",
+                  "        });",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "RB-P01 - Ping Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP durum kodu 201 (dokumana gore)\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Body 'Created'\", () => pm.expect(pm.response.text()).to.eql(\"Created\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ping",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ping"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-P03- Get Booking Ids",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const bookingIdSemasi = {",
+                  "    type: \"array\",",
+                  "    items: {",
+                  "        type: \"object\",",
+                  "        required: [\"bookingid\"],",
+                  "        properties: { bookingid: { type: \"integer\" } }",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"JSON Schema: her eleman integer tipinde bookingid iceriyor\", () => {",
+                  "    pm.response.to.have.jsonSchema(bookingIdSemasi);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-P02-Create Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"token bos olmayan bir string\", () => {",
+                  "    pm.expect(body.token).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Sonraki isteklerde kullanilmak uzere environment'a kaydet",
+                  "pm.environment.set(\"accessToken\", body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-N01-Auth Wrong Password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const testAdi = \"RB-N01\";",
+                  "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
+                  "",
+                  "pm.test(testAdi + \": sunucu hatasi yok (HTTP 5xx degil) - test varsayimi\", () => {",
+                  "    pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test(testAdi + \": token uretilmedi\", () => pm.expect(body).to.not.have.property(\"token\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"username\": \"{{username}}\", \"password\": \"yanlis-sifre-123\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-N02-Auth Wrong Method",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const testAdi = \"RB-N02\";",
+                  "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
+                  "",
+                  "pm.test(testAdi + \": sunucu hatasi yok (HTTP 5xx degil) - test varsayimi\", () => {",
+                  "    pm.expect(pm.response.code).to.be.below(500);",
+                  "});",
+                  "pm.test(testAdi + \": token uretilmedi\", () => pm.expect(body).to.not.have.property(\"token\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-N08-Get Booking Non Numeric Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"RB-N08 gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                  "pm.test(\"RB-N08: sayi olmayan ID ile rezervasyon donmedi (HTTP 200 degil)\", () => {",
+                  "    pm.expect(pm.response.code).to.not.eql(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - E2E Akis",
+      "item": [
+        {
+          "name": "RB-E2E-01 - Create Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"01: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"01: token alindi\", () => pm.expect(body.token).to.be.a(\"string\").and.not.empty);",
+                  "if (body.token) {",
+                  "    pm.environment.set(\"accessToken\", body.token);",
+                  "} else {",
+                  "    console.log(\"E2E durdu: token alinamadi, sonraki adimlar calistirilmayacak\");",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"username\": \"{{username}}\", \"password\": \"{{password}}\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-E2E-02 - Create Booking",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function tarih(gunEkle) {",
+                  "    const d = new Date(); d.setDate(d.getDate() + gunEkle);",
+                  "    return d.toISOString().substring(0, 10);",
+                  "}",
+                  "pm.collectionVariables.set(\"e2eGonderilen\", JSON.stringify({",
+                  "    firstname: \"E2E\" + Math.random().toString(36).substring(2, 6),",
+                  "    lastname: \"Test\" + Date.now(),",
+                  "    totalprice: Math.floor(Math.random() * 900) + 100,",
+                  "    depositpaid: true,",
+                  "    bookingdates: { checkin: tarih(1), checkout: tarih(3) },",
+                  "    additionalneeds: \"Breakfast\"",
+                  "}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const gonderilen = JSON.parse(pm.collectionVariables.get(\"e2eGonderilen\"));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"02: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"02: bookingid number\", () => pm.expect(body.bookingid).to.be.a(\"number\"));",
+                  "pm.test(\"02: donen booking gonderilenle ayni\", () => pm.expect(body.booking).to.eql(gonderilen));",
+                  "if (body.bookingid) {",
+                  "    pm.environment.set(\"bookingId\", body.bookingid);",
+                  "} else {",
+                  "    console.log(\"E2E durdu: rezervasyon olusturulamadi\");",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{e2eGonderilen}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-E2E-03 - Get Created Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const gonderilen = JSON.parse(pm.collectionVariables.get(\"e2eGonderilen\"));",
+                  "pm.test(\"03: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"03: kayit olusturulurken gonderilen verilerle ayni\", () => pm.expect(pm.response.json()).to.eql(gonderilen));",
+                  "if (pm.response.code !== 200) pm.execution.setNextRequest(\"RB-E2E-07 - Delete Booking\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-E2E-04 - Update Booking (PUT)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"e2eGuncel\", JSON.stringify({",
+                  "    firstname: \"Guncel\" + Math.random().toString(36).substring(2, 6),",
+                  "    lastname: \"Guncel\" + Date.now(),",
+                  "    totalprice: 555,",
+                  "    depositpaid: false,",
+                  "    bookingdates: { checkin: \"2027-01-10\", checkout: \"2027-01-15\" },",
+                  "    additionalneeds: \"Dinner\"",
+                  "}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guncel = JSON.parse(pm.collectionVariables.get(\"e2eGuncel\"));",
+                  "pm.test(\"04: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"04: tum alanlar yeni degerlerle guncellendi\", () => pm.expect(pm.response.json()).to.eql(guncel));",
+                  "if (pm.response.code !== 200) pm.execution.setNextRequest(\"RB-E2E-07 - Delete Booking\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{e2eGuncel}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-E2E-05 - Partial Update (PATCH)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"e2ePatch\", JSON.stringify({",
+                  "    firstname: \"Patch\" + Math.random().toString(36).substring(2, 6),",
+                  "    totalprice: 999",
+                  "}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const patch = JSON.parse(pm.collectionVariables.get(\"e2ePatch\"));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"05: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"05: PATCH ile gonderilen alanlar degisti\", () => {",
+                  "    pm.expect(body.firstname).to.eql(patch.firstname);",
+                  "    pm.expect(body.totalprice).to.eql(patch.totalprice);",
+                  "});",
+                  "if (pm.response.code !== 200) pm.execution.setNextRequest(\"RB-E2E-07 - Delete Booking\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{e2ePatch}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-E2E-06 - Verify Changed And Preserved Fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guncel = JSON.parse(pm.collectionVariables.get(\"e2eGuncel\"));",
+                  "const patch = JSON.parse(pm.collectionVariables.get(\"e2ePatch\"));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"06: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"06: PATCH ile degisen alanlar kalici\", () => {",
+                  "    pm.expect(body.firstname).to.eql(patch.firstname);",
+                  "    pm.expect(body.totalprice).to.eql(patch.totalprice);",
+                  "});",
+                  "pm.test(\"06: PATCH'e dahil olmayan alanlar PUT'taki degerlerini korudu\", () => {",
+                  "    pm.expect(body.lastname).to.eql(guncel.lastname);",
+                  "    pm.expect(body.depositpaid).to.eql(guncel.depositpaid);",
+                  "    pm.expect(body.bookingdates).to.eql(guncel.bookingdates);",
+                  "    pm.expect(body.additionalneeds).to.eql(guncel.additionalneeds);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-E2E-07 - Delete Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"07: kendi rezervasyonum silindi (HTTP 201)\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RB-E2E-08 - Verify Deleted Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"08 gercek sonuc | HTTP:\", pm.response.code);",
+                  "pm.test(\"08: silinen kayda erisilemiyor (HTTP 200 degil)\", () => pm.expect(pm.response.code).to.not.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "const limit = Number(pm.variables.get(\"responseTimeLimit\"));\r",
+          "\r",
+          "pm.test(\"Yanit suresi responseTimeLimit (\" + limit + \" ms) altinda\", function () {\r",
+          "    pm.expect(limit, \"responseTimeLimit tanimli degil\").to.be.above(0);\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(limit);\r",
+          "});"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "responseTimeLimit",
+      "value": ""
+    },
+    {
+      "key": "testRezervasyonuSiliyor",
+      "value": ""
+    },
+    {
+      "key": "rbOnKosul",
+      "value": ""
+    },
+    {
+      "key": "rbGonderilen",
+      "value": ""
+    }
+  ]
+}

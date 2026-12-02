@@ -1294,6 +1294,10 @@
           "request": {
             "method": "POST",
             "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
             "url": {
               "raw": "{{baseUrl}}/verifyLogin",
               "host": [
@@ -1480,7 +1484,503 @@
     },
     {
       "name": "02 - E2E Akis",
-      "item": []
+      "item": [
+        {
+          "name": "AE-E2E-01 - Create Account",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const zaman = Date.now();",
+                  "pm.collectionVariables.set(\"e2eEmail\", \"furkan.e2e.\" + zaman + \"@example.com\");",
+                  "pm.collectionVariables.set(\"e2ePassword\", \"Test.\" + zaman);",
+                  "pm.collectionVariables.set(\"e2eName\", \"e2e_\" + Math.random().toString(36).substring(2, 8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"01: HTTP durum kodu 200 (G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"01: responseCode 201 - kullanici olusturuldu\", () => pm.expect(body.responseCode).to.eql(201));",
+                  "pm.test(\"01: mesaj 'User created!'\", () => pm.expect(body.message).to.eql(\"User created!\"));",
+                  "if (body.responseCode !== 201) {",
+                  "    console.log(\"E2E durdu: kullanici olusturulamadi\");",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "{{e2eName}}",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{e2eEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{e2ePassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "May",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Furkan",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Test",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Testinium",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Test Sokak 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Daire 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "India",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "34000",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Istanbul",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Istanbul",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "5551234567",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-E2E-02 - Verify Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"02: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"02: olusturulan bilgilerle giris dogrulandi (200, User exists!)\", () => {",
+                  "    pm.expect(body.responseCode).to.eql(200);",
+                  "    pm.expect(body.message).to.eql(\"User exists!\");",
+                  "});",
+                  "if (body.responseCode !== 200) pm.execution.setNextRequest(\"AE-E2E-06 - Delete Account\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{{e2eEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{e2ePassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-E2E-03 - Get User Detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"03: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"03: responseCode 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"03: e-posta ve ad olusturulanla ayni\", () => {",
+                  "    pm.expect(body.user.email).to.eql(pm.collectionVariables.get(\"e2eEmail\"));",
+                  "    pm.expect(body.user.name).to.eql(pm.collectionVariables.get(\"e2eName\"));",
+                  "});",
+                  "if (body.responseCode !== 200) pm.execution.setNextRequest(\"AE-E2E-06 - Delete Account\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getUserDetailByEmail?email={{e2eEmail}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{e2eEmail}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-E2E-04 - Update Account",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"e2eYeniName\", pm.collectionVariables.get(\"e2eName\") + \"_guncel\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"04: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"04: responseCode 200, 'User updated!'\", () => {",
+                  "    pm.expect(body.responseCode).to.eql(200);",
+                  "    pm.expect(body.message).to.eql(\"User updated!\");",
+                  "});",
+                  "if (body.responseCode !== 200) pm.execution.setNextRequest(\"AE-E2E-06 - Delete Account\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "{{e2eYeniName}}",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{e2eEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{e2ePassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "May",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Furkan",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Test",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Testinium",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Test Sokak 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Daire 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "India",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "34000",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Istanbul",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Ankara",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "5551234567",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/updateAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-E2E-05 - Verify Updated User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "console.log(\"05 guncel kullanici:\", JSON.stringify(body.user));",
+                  "pm.test(\"05: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"05: ad guncellenen degerle ayni\", () => {",
+                  "    pm.expect(body.user.name).to.eql(pm.collectionVariables.get(\"e2eYeniName\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getUserDetailByEmail?email={{e2eEmail}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{e2eEmail}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-E2E-06 - Delete Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"06: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"06: kullanici silindi (200, 'Account deleted!')\", () => {",
+                  "    pm.expect(body.responseCode).to.eql(200);",
+                  "    pm.expect(body.message).to.eql(\"Account deleted!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{{e2eEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{e2ePassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/deleteAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-E2E-07 - Verify Login After Delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"07: HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"07: silinen kullaniciyla giris yapilamiyor (404, 'User not found!')\", () => {",
+                  "    pm.expect(body.responseCode).to.eql(404);",
+                  "    pm.expect(body.message).to.eql(\"User not found!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{{e2eEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{e2ePassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     },
     {
       "name": "03-Kapsam Denemesi",

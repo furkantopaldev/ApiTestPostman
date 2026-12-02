@@ -121,3 +121,34 @@ Restful Booker icin 2. haftada manuel case yok; case'ler yalnizca API dokumanind
 | Gecersiz ID | RB-N07, RB-N08 |
 | Yanlis HTTP metodu | AE-N01, AE-N02, AE-N07, RB-N02 |
 | Yetkilendirme hatalari | RB-N03, RB-N04, RB-N05, RB-N06 |
+
+---
+
+## 3. Uctan uca (E2E) akislar
+
+### 3.1 RB-E2E - Rezervasyon yasam dongusu
+
+Klasor: `Restful Booker API / 02 - E2E Akis`. Token ve bookingId bir onceki adimdan degiskenle aktarilir (accessToken, bookingId: Environment; gonderilen veriler: Collection). Calistirma Newman ile (setNextRequest yalnizca akis calistirilinca devreye girer).
+
+| Adim | Request | Dogrulanan |
+|---|---|---|
+| 01 | POST /auth | HTTP 200, token alindi ve accessToken'a yazildi |
+| 02 | POST /booking (dinamik veri) | HTTP 200, bookingid number, donen booking gonderilenle ayni; bookingId'ye yazildi |
+| 03 | GET /booking/:id | HTTP 200, kayit gonderilen verilerle ayni |
+| 04 | PUT /booking/:id (Cookie token) | HTTP 200, tum alanlar yeni degerlerle ayni |
+| 05 | PATCH /booking/:id | HTTP 200, firstname ve totalprice degisti |
+| 06 | GET /booking/:id | PATCH alanlari kalici; diger alanlar PUT'taki degerlerini korudu |
+| 07 | DELETE /booking/:id | HTTP 201, kendi rezervasyonum silindi |
+| 08 | GET /booking/:id | HTTP 200 degil (gercek: 404) |
+
+Akis yonetimi (`pm.execution.setNextRequest`):
+
+- 01'de token alinamazsa veya 02'de rezervasyon olusturulamazsa akis durur (`setNextRequest(null)`); silinecek kayit yoktur.
+- 03, 04 veya 05 basarisiz olursa dogrudan 07'ye (DELETE) gecilir; kendi kaydim yine temizlenir.
+
+| Kosu (2 Aralik 2026) | Sonuc |
+|---|---|
+| Normal kosu | 8 request, 24 assertion, 0 fail. Durum: Pass |
+| Kontrollu basarisizlik: `--env-var "password=yanlis-sifre"` | Yalnizca 01 calisti (requests: 1); "01: token alindi" fail, Console: "E2E durdu". 02-08 calismadi. setNextRequest(null) Newman'da calisiyor (dogrulandi). Not: 01'deki "HTTP durum kodu 200" testi yanlis sifrede de gecti (bkz. gozlemler.md G-13); token kontrolu olmasaydi akis yanlislikla devam ederdi. |
+
+Acik: 03-05 basarisizliginda 07'ye atlama dali henuz denenmedi.
