@@ -73,6 +73,29 @@ Yorum:
 
 ---
 
+## G-05: "top" aramasinda adinda "top" gecmeyen urunler donuyor (API ve UI ayni)
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 1 Aralik 2026 (Gun 3) |
+| Istek | AE-P05 - POST `{{baseUrl}}/searchProduct`, `search_product=top` |
+| Ilgili manuel case | PROD-005 (beklenen: adinda "top" gecen urunler listelenir, alakasiz urun listelenmez) |
+| Gercek HTTP status / responseCode | 200 / 200 |
+| Adinda "top" gecmeyen urunler | 18 - Little Girls Mr. Panda Shirt (kategori: Tops & Shirts); 24 - Colour Blocked Shirt - Sky Blue (kategori: Tops & Shirts) |
+| UI karsilastirmasi | Sitenin Products sayfasinda "top" aramasinda ayni iki urun listelendi; baska adinda "top" gecmeyen urun yok. |
+
+Yorum:
+
+- API ve UI ayni sonucu veriyor; UI ile API arasinda fark yok.
+- Iki urunun de kategorisinde "Tops" geciyor. Aramanin urun adina ek olarak kategoriyi de kapsiyor olmasi muhtemel, ancak bu kanitlanmadi. API dokumani aramanin hangi alanlarda yapildigini tanimlamiyor.
+- 2. haftadaki manuel PROD-005 kaydi (11.11.2026, Pass, "Alakasiz urunlere yer verilmedi") bugunku UI kontrolu ile celisiyor. Manuel testte bu iki urunu fark etmedim; yani hata manuel testin gercek sonuc kaydinda. (Site verisinin 11 Kasim'dan beri degisip degismedigini kanitlayamiyorum, ancak bugun hem UI hem API ayni iki urunu gosteriyor.)
+- Bu fark API testinin faydasini gosteriyor: Manuel testte sonuclari gozle taradim ve iki urunu kacirdim. API testinde ise donen her urunun adi tek tek kodla kontrol edildi ve uymayan urunler ID ve adlariyla raporlandi.
+- AE-P05'in Fail sonucu dogru bir tespittir; API testindeki bir hatadan kaynaklanmiyor. Beklenen sonuc manuel case'ten alindi ve degistirilmedi.
+- AE-P05 sonucu manuel case'teki beklenen sonuca gore Fail olarak kaydedildi; beklenen sonuc degistirilmedi.
+- Bunun bir hata mi yoksa kategoriyi de kapsayan bilincli bir arama tasarimi mi oldugu belirsiz. Gereksinim tanimli olmadigi icin bug olarak raporlanmadi; mentor ile degerlendirilecek.
+
+---
+
 ## Acik kontroller
 
 - Su an acik kontrol yok.

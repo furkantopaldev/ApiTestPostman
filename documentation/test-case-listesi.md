@@ -32,31 +32,31 @@ Base URL: `{{baseUrl}}` = `https://automationexercise.com/api`
 
 | ID | Manuel case | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
 |---|---|---|---|---|---|---|---|---|---|
-| AE-P01 | PROD-001 | /productsList | GET | - | - | responseCode 200; `products` bos olmayan bir dizi; her urunde id, name, price, brand, category alanlari var | DOK | - | - |
-| AE-P02 | - | /brandsList | GET | - | - | responseCode 200; `brands` bos olmayan bir dizi | DOK | - | - |
-| AE-P03 | PROD-003 | /searchProduct | POST | - | search_product=jeans | responseCode 200; listede Soft Stretch Jeans, Regular Fit Straight Jeans ve Grunt Blue Slim Fit Jeans var | DOK + MAN | - | - |
-| AE-P04 | PROD-004 | /searchProduct | POST | - | search_product=JEANS ve JeAnS | responseCode 200; donen urun listesi AE-P03 (jeans) ile ayni | MAN | - | - |
-| AE-P05 | PROD-005 | /searchProduct | POST | - | search_product=top | responseCode 200; donen her urunun adinda "top" geciyor (buyuk/kucuk harf duyarsiz) | MAN | - | - |
-| AE-P06 | AUTH-001 | /createAccount | POST | E-posta daha once kayitli degil | Dinamik benzersiz e-posta ve kullanici bilgileri | responseCode 201; mesaj "User created!" | DOK | - | - |
-| AE-P07 | AUTH-013 | /verifyLogin | POST | Kullanici olusturulmus (AE-P06 ile ayni yontem) | Olusturulan e-posta ve sifre | responseCode 200; mesaj "User exists!" | DOK | - | - |
-| AE-P08 | - | /getUserDetailByEmail | GET | Kullanici olusturulmus | query: email=olusturulan e-posta | responseCode 200; donen kullanicinin e-posta, ad ve diger bilgileri gonderilenle ayni | DOK + CIK | - | - |
-| AE-P09 | - | /updateAccount | PUT | Kullanici olusturulmus | Ayni e-posta ve sifre, degistirilmis ad/adres bilgileri | responseCode 200; mesaj "User updated!" | DOK | - | - |
-| AE-P10 | - | /deleteAccount | DELETE | Kullanici olusturulmus | Olusturulan e-posta ve sifre | responseCode 200; mesaj "Account deleted!" | DOK | - | - |
+| AE-P01 | PROD-001 | /productsList | GET | - | - | responseCode 200; `products` bos olmayan bir dizi; her urunde id, name, price, brand, category alanlari var | DOK | Gun 3: HTTP 200, responseCode 200, products dizisi dolu, alan tipleri beklenenle ayni | Pass |
+| AE-P02 | - | /brandsList | GET | - | - | responseCode 200; `brands` bos olmayan bir dizi | DOK | Gun 3: HTTP 200, responseCode 200, brands dizisi dolu | Pass |
+| AE-P03 | PROD-003 | /searchProduct | POST | - | search_product=jeans | responseCode 200; listede Soft Stretch Jeans, Regular Fit Straight Jeans ve Grunt Blue Slim Fit Jeans var | DOK + MAN | Gun 3: HTTP 200, responseCode 200, uc jeans urunu listede (ilk denemede body'de eski deger kaldigi icin yanlis veriyle gonderildi; duzeltilip tekrar calistirildi) | Pass |
+| AE-P04 | PROD-004 | /searchProduct | POST | - | search_product=JEANS ve JeAnS | responseCode 200; donen urun listesi AE-P03 (jeans) ile ayni | MAN | Gun 3: JEANS, jeans ve JeAnS ayni urun ID'lerini dondurdu; liste bos degil | Pass |
+| AE-P05 | PROD-005 | /searchProduct | POST | - | search_product=top | responseCode 200; donen her urunun adinda "top" geciyor (buyuk/kucuk harf duyarsiz) | MAN | Gun 3: HTTP 200, responseCode 200; adinda "top" gecmeyen 2 urun dondu (ID 18 ve 24). Bkz. gozlemler.md G-05 | Fail |
+| AE-P06 | AUTH-001 | /createAccount | POST | E-posta daha once kayitli degil | Dinamik benzersiz e-posta ve kullanici bilgileri | responseCode 201; mesaj "User created!" | DOK | Gun 3: HTTP 200, responseCode 201, "User created!"; temizlik adiminda kullanici silindi (responseCode 200) | Pass |
+| AE-P07 | AUTH-013 | /verifyLogin | POST | Kullanici olusturulmus (AE-P06 ile ayni yontem) | Olusturulan e-posta ve sifre | responseCode 200; mesaj "User exists!" | DOK | Gun 4 (2 Aralik): HTTP 200, responseCode 200, "User exists!"; on kosul ve temizlik basarili | Pass |
+| AE-P08 | - | /getUserDetailByEmail | GET | Kullanici olusturulmus | query: email=olusturulan e-posta | responseCode 200; donen kullanicinin e-posta, ad ve diger bilgileri gonderilenle ayni | DOK + CIK | Gun 4: HTTP 200, responseCode 200; donen user.email ve user.name gonderilenle ayni | Pass |
+| AE-P09 | - | /updateAccount | PUT | Kullanici olusturulmus | Ayni e-posta ve sifre, degistirilmis ad/adres bilgileri | responseCode 200; mesaj "User updated!" | DOK | Gun 4: HTTP 200, responseCode 200, "User updated!"; on kosul ve temizlik basarili | Pass |
+| AE-P10 | - | /deleteAccount | DELETE | Kullanici olusturulmus | Olusturulan e-posta ve sifre | responseCode 200; mesaj "Account deleted!" | DOK | Gun 4: HTTP 200, responseCode 200, "Account deleted!"; klasor temizligi beklendigi gibi atlandi (ilk denemede script'teki beklenen mesajda unlem eksikti; duzeltilip tekrar calistirildi) | Pass |
 
 ### 1.2 Negatif (10)
 
 | ID | Manuel case | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
 |---|---|---|---|---|---|---|---|---|---|
-| AE-N01 | - | /productsList | POST | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | Gun 1: HTTP 200, responseCode 405, mesaj dokumanla ayni | - |
-| AE-N02 | - | /brandsList | PUT | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | - | - |
-| AE-N03 | PROD-007 (kismen) | /searchProduct | POST | - | search_product parametresi gonderilmez | responseCode 400; mesaj "Bad request, search_product parameter is missing in POST request." | DOK | - | - |
-| AE-N04 | PROD-006 | /searchProduct | POST | - | search_product=asdasd | responseCode 200; `products` bos dizi | MAN | - | - |
-| AE-N05 | AUTH-018 (kismen) | /verifyLogin | POST | - | Yalnizca password gonderilir | responseCode 400; mesaj "Bad request, email or password parameter is missing in POST request." | DOK | - | - |
-| AE-N06 | AUTH-017 (kismen) | /verifyLogin | POST | - | Yalnizca email gonderilir | responseCode 400; ayni mesaj | CIK (dokumandaki mesaj "email or password" diyor) | - | - |
-| AE-N07 | - | /verifyLogin | DELETE | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | - | - |
-| AE-N08 | AUTH-015 | /verifyLogin | POST | E-posta kayitli degil | Dinamik, kayitli olmayan e-posta ve herhangi bir sifre | responseCode 404; mesaj "User not found!" | DOK | - | - |
-| AE-N09 | AUTH-014 | /verifyLogin | POST | Kullanici olusturulmus | Olusturulan e-posta, yanlis sifre | responseCode 404; mesaj "User not found!" | CIK (dokumandaki "invalid details" senaryosu) | - | - |
-| AE-N10 | AUTH-002 | /createAccount | POST | Kullanici olusturulmus | Ayni e-postayla ikinci kayit istegi | responseCode 201 degil; mesaj "User created!" degil. Donen kod ve mesaj kaydedilecek | VAR | - | - |
+| AE-N01 | - | /productsList | POST | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | Gun 3: HTTP 200, responseCode 405, mesaj dokumanla ayni | Pass |
+| AE-N02 | - | /brandsList | PUT | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | Gun 3: HTTP 200, responseCode 405, mesaj dokumanla ayni | Pass |
+| AE-N03 | PROD-007 (kismen) | /searchProduct | POST | - | search_product parametresi gonderilmez | responseCode 400; mesaj "Bad request, search_product parameter is missing in POST request." | DOK | Gun 3: HTTP 200, responseCode 400, mesaj dokumanla ayni (ilk denemede body'de kopyalanan search_product satiri kaldigi icin responseCode 200 dondu; satir silinip tekrar calistirildi) | Pass |
+| AE-N04 | PROD-006 | /searchProduct | POST | - | search_product=asdasd | responseCode 200; `products` bos dizi | MAN | Gun 3: HTTP 200, responseCode 200, products bos dizi | Pass |
+| AE-N05 | AUTH-018 (kismen) | /verifyLogin | POST | - | Yalnizca password gonderilir | responseCode 400; mesaj "Bad request, email or password parameter is missing in POST request." | DOK | Gun 3: HTTP 200, responseCode 400, mesaj dokumanla ayni | Pass |
+| AE-N06 | AUTH-017 (kismen) | /verifyLogin | POST | - | Yalnizca email gonderilir | responseCode 400; ayni mesaj | CIK (dokumandaki mesaj "email or password" diyor) | Gun 3: HTTP 200, responseCode 400, mesaj API 8 mesajiyla ayni (cikarim dogrulandi) | Pass |
+| AE-N07 | - | /verifyLogin | DELETE | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | Gun 3: HTTP 200, responseCode 405, mesaj dokumanla ayni | Pass |
+| AE-N08 | AUTH-015 | /verifyLogin | POST | E-posta kayitli degil | Dinamik, kayitli olmayan e-posta ve herhangi bir sifre | responseCode 404; mesaj "User not found!" | DOK | Gun 3: HTTP 200, responseCode 404, "User not found!" | Pass |
+| AE-N09 | AUTH-014 | /verifyLogin | POST | Kullanici olusturulmus | Olusturulan e-posta, yanlis sifre | responseCode 404; mesaj "User not found!" | CIK (dokumandaki "invalid details" senaryosu) | Gun 4: HTTP 200, responseCode 404, "User not found!" (cikarim dogrulandi). Ilk calistirmada klasordeki on kosul (createAccount) basarisiz oldu, nedeni kanitlanmadi; o calistirma gecerli sayilmadi. Sonraki 5 art arda calistirmada on kosul, test ve temizlik basarili | Pass |
+| AE-N10 | AUTH-002 | /createAccount | POST | Kullanici olusturulmus | Ayni e-postayla ikinci kayit istegi | responseCode 201 degil; mesaj "User created!" degil. Donen kod ve mesaj kaydedilecek | VAR | Gun 4: HTTP 200, responseCode 400, mesaj "Email already exists!"; ikinci kayit olusmadi | Pass |
 
 ---
 
