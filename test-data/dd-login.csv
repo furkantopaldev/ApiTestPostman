@@ -1,0 +1,7 @@
+senaryo,email,password,beklenenSonuc,beklenenKod,beklenenMesaj,kaynak
+gecerli bilgiler,<GECERLI_EMAIL>,<GECERLI_SIFRE>,basarili,200,User exists!,DOK
+hatali sifre,<GECERLI_EMAIL>,YanlisSifre123,basarisiz,404,User not found!,CIK (AE-N09 ile dogrulandi)
+gecersiz e-posta formati,gecersiz-eposta,Test123,basarisiz,,,VAR
+bos e-posta,,<GECERLI_SIFRE>,basarisiz,,,VAR
+bos sifre,<GECERLI_EMAIL>,,basarisiz,,,VAR
+ikisi de bos,,,basarisiz,,,VAR

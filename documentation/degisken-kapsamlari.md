@@ -55,10 +55,25 @@ console.log("oncelikTest =", pm.variables.get("oncelikTest"));
 
 ### 2.3 Sonuc
 
-- Denemede dogrulanan sira (soldaki kazanir): **Local > Environment > Collection > Global**
+- Denemede dogrulanan sira (soldaki kazanir): **Local > Data > Environment > Collection > Global** (Data'nin yeri 2.4'teki Newman denemesiyle eklendi)
 - Ayni isimli degisken birden fazla kapsamda varsa en dar kapsamdaki deger kullaniliyor.
 - Local degisken yalnizca o calistirmada gecerli; Environment ve Collection'daki kalici degerleri degistirmedi.
-- Data kapsaminin bu siradaki yeri henuz denenmedi. Postman'in dokumante ettigi siraya gore Local ile Environment arasinda yer aliyor; Gun 3'te Collection Runner ve CSV dosyasiyla deneyip bu bolume eklenecek.
+- Data kapsami Postman arayuzunde denenemedi: ucretsiz planda Collection Runner veri dosyasi kabul etmiyor (bkz. gozlemler.md G-07). Deneme Newman ile yapildi (2.4).
+
+### 2.4 Data kapsami denemesi (Newman, 2 Aralik 2026)
+
+- Veri dosyasi: `test-data/dd-oncelik.json` (`oncelikTest` = `data`)
+- Environment degeri komuttan: `--env-var "oncelikTest=environment"`
+- Global degeri komuttan: `--global-var "oncelikTest=global"`
+- Calistirilan klasor: `03-Kapsam Denemesi`
+
+| Deneme | Tanimli kapsamlar | Console sonucu |
+|---|---|---|
+| 1 | Data, Environment, Global (Before request'teki local satiri `//` ile kapali) | `data` |
+| 2 | Environment, Global (veri dosyasi verilmedi) | `environment` |
+| 3 | Local, Data, Environment, Global (local satiri acik) | `local` |
+
+Sonuc: Data, Environment'i geciyor; Local ise Data'yi geciyor. Boylece tam sira **Local > Data > Environment > Collection > Global** deneyerek gosterildi.
 
 ---
 

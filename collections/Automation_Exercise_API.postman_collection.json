@@ -1,0 +1,1817 @@
+{
+  "info": {
+    "_postman_id": "cb29fc37-c82f-4bbc-a5c8-5366cfd649b5",
+    "name": "Automation Exercise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60651134"
+  },
+  "item": [
+    {
+      "name": "01 - Bagimsiz Testler",
+      "item": [
+        {
+          "name": "Kullanici Gerektiren Testler",
+          "item": [
+            {
+              "name": "AE-P07 - Verify Login Valid",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const beklenenKod = 200;",
+                      "const beklenenMesaj = \"User exists!\";",
+                      "",
+                      "const body = pm.response.json();",
+                      "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                      "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "email",
+                      "value": "{{email}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{aePassword}}",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/verifyLogin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "verifyLogin"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AE-P08 - Get User Detail By Email",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"responseCode 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                      "pm.test(\"Donen kullanicinin e-postasi gonderilenle ayni\", () => {",
+                      "    pm.expect(body.user, \"user alani yok\").to.be.an(\"object\");",
+                      "    pm.expect(body.user.email).to.eql(pm.collectionVariables.get(\"email\"));",
+                      "});",
+                      "pm.test(\"Donen kullanicinin adi olusturulanla ayni\", () => {",
+                      "    pm.expect(body.user.name).to.eql(pm.collectionVariables.get(\"aeName\"));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/getUserDetailByEmail?email={{email}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "getUserDetailByEmail"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "{{email}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AE-P09 - Update Account",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const beklenenKod = 200;",
+                      "const beklenenMesaj = \"User updated!\";",
+                      "",
+                      "const body = pm.response.json();",
+                      "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                      "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "{{aeName}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "{{email}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{aePassword}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "title",
+                      "value": "Mr",
+                      "type": "text"
+                    },
+                    {
+                      "key": "birth_date",
+                      "value": "10",
+                      "type": "text"
+                    },
+                    {
+                      "key": "birth_month",
+                      "value": "May",
+                      "type": "text"
+                    },
+                    {
+                      "key": "birth_year",
+                      "value": "1995",
+                      "type": "text"
+                    },
+                    {
+                      "key": "firstname",
+                      "value": "Guncel",
+                      "type": "text"
+                    },
+                    {
+                      "key": "lastname",
+                      "value": "Test",
+                      "type": "text"
+                    },
+                    {
+                      "key": "company",
+                      "value": "Testinium",
+                      "type": "text"
+                    },
+                    {
+                      "key": "address1",
+                      "value": "Yeni Sokak 5",
+                      "type": "text"
+                    },
+                    {
+                      "key": "address2",
+                      "value": "Daire 9",
+                      "type": "text"
+                    },
+                    {
+                      "key": "country",
+                      "value": "India",
+                      "type": "text"
+                    },
+                    {
+                      "key": "zipcode",
+                      "value": "06000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "state",
+                      "value": "Ankara",
+                      "type": "text"
+                    },
+                    {
+                      "key": "city",
+                      "value": "Ankara",
+                      "type": "text"
+                    },
+                    {
+                      "key": "mobile_number",
+                      "value": "5559876543",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/updateAccount",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "updateAccount"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AE-P10 - Delete Account",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Bu test kullaniciyi kendisi siliyor; klasorun temizlik adimi atlansin",
+                      "pm.collectionVariables.set(\"testKullaniciyiSiliyor\", \"evet\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const beklenenKod = 200;",
+                      "const beklenenMesaj = \"Account deleted!\";",
+                      "",
+                      "const body = pm.response.json();",
+                      "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                      "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "email",
+                      "value": "{{email}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{aePassword}}",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/deleteAccount",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deleteAccount"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AE-N10 - Create Account Duplicate Email",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "console.log(\"AE-N10 gercek sonuc:\", body.responseCode, \"|\", body.message);",
+                      "",
+                      "pm.test(\"HTTP durum kodu 200 (G-01)\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"Ayni e-postayla ikinci kayit olusturulmadi: responseCode 201 degil\", () => {",
+                      "    pm.expect(body.responseCode).to.not.eql(201);",
+                      "});",
+                      "pm.test(\"Mesaj 'User created!' degil\", () => {",
+                      "    pm.expect(body.message).to.not.eql(\"User created!\");",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"testKullaniciyiSiliyor\", \"hayir\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "{{aeName}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "{{email}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{aePassword}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "title",
+                      "value": "Mr",
+                      "type": "text"
+                    },
+                    {
+                      "key": "birth_date",
+                      "value": "10",
+                      "type": "text"
+                    },
+                    {
+                      "key": "birth_month",
+                      "value": "May",
+                      "type": "text"
+                    },
+                    {
+                      "key": "birth_year",
+                      "value": "1995",
+                      "type": "text"
+                    },
+                    {
+                      "key": "firstname",
+                      "value": "Furkan",
+                      "type": "text"
+                    },
+                    {
+                      "key": "lastname",
+                      "value": "Test",
+                      "type": "text"
+                    },
+                    {
+                      "key": "company",
+                      "value": "Testinium",
+                      "type": "text"
+                    },
+                    {
+                      "key": "address1",
+                      "value": "Test Sokak 1",
+                      "type": "text"
+                    },
+                    {
+                      "key": "address2",
+                      "value": "Daire 2",
+                      "type": "text"
+                    },
+                    {
+                      "key": "country",
+                      "value": "India",
+                      "type": "text"
+                    },
+                    {
+                      "key": "zipcode",
+                      "value": "34000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "state",
+                      "value": "Istanbul",
+                      "type": "text"
+                    },
+                    {
+                      "key": "city",
+                      "value": "Istanbul",
+                      "type": "text"
+                    },
+                    {
+                      "key": "mobile_number",
+                      "value": "5551234567",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/createAccount",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "createAccount"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AE-N09 - Verify Login Wrong Password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const beklenenKod = 404;",
+                      "const beklenenMesaj = \"User not found!\";",
+                      "",
+                      "const body = pm.response.json();",
+                      "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                      "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                      "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"testKullaniciyiSiliyor\", \"hayir\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "email",
+                      "value": "{{email}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "YanlisSifre123",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/verifyLogin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "verifyLogin"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// On kosul: bu klasordeki her testten once benzersiz bir kullanici olustur",
+                  "const zaman = Date.now();",
+                  "const rastgele = Math.floor(Math.random() * 10000);",
+                  "const email = \"furkan.test.\" + zaman + \".\" + rastgele + \"@example.com\";",
+                  "const sifre = \"Test.\" + zaman;",
+                  "const ad = \"user_\" + Math.random().toString(36).substring(2, 8);",
+                  "",
+                  "pm.collectionVariables.set(\"email\", email);",
+                  "pm.collectionVariables.set(\"aePassword\", sifre);",
+                  "pm.collectionVariables.set(\"aeName\", ad);",
+                  "pm.collectionVariables.set(\"onKosulDurumu\", \"bekleniyor\");",
+                  "",
+                  "const alanlar = {",
+                  "    name: ad, email: email, password: sifre, title: \"Mr\",",
+                  "    birth_date: \"10\", birth_month: \"May\", birth_year: \"1995\",",
+                  "    firstname: \"Furkan\", lastname: \"Test\", company: \"Testinium\",",
+                  "    address1: \"Test Sokak 1\", address2: \"Daire 2\", country: \"India\",",
+                  "    zipcode: \"34000\", state: \"Istanbul\", city: \"Istanbul\", mobile_number: \"5551234567\"",
+                  "};",
+                  "",
+                  "pm.sendRequest({",
+                  "    url: pm.variables.get(\"baseUrl\") + \"/createAccount\",",
+                  "    method: \"POST\",",
+                  "    body: { mode: \"formdata\", formdata: Object.keys(alanlar).map(k => ({ key: k, value: alanlar[k] })) }",
+                  "}, function (err, res) {",
+                  "    const kod = err ? \"istek hatasi\" : res.json().responseCode;",
+                  "    console.log(\"On kosul - createAccount responseCode:\", kod, \"|\", email);",
+                  "    pm.collectionVariables.set(\"onKosulDurumu\", kod === 201 ? \"hazir\" : \"basarisiz\");",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"On kosul: test kullanicisi olusturuldu\", () => {",
+                  "    pm.expect(pm.collectionVariables.get(\"onKosulDurumu\")).to.eql(\"hazir\");",
+                  "});",
+                  "",
+                  "// Temizlik: kullaniciyi sil. Test kullaniciyi kendisi siliyorsa (AE-P10) atla.",
+                  "if (pm.variables.get(\"testKullaniciyiSiliyor\") === \"evet\") {",
+                  "    console.log(\"Temizlik atlandi: kullanici test tarafindan silindi\");",
+                  "} else {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/deleteAccount\",",
+                  "        method: \"DELETE\",",
+                  "        body: { mode: \"formdata\", formdata: [",
+                  "            { key: \"email\", value: pm.collectionVariables.get(\"email\") },",
+                  "            { key: \"password\", value: pm.collectionVariables.get(\"aePassword\") }",
+                  "        ]}",
+                  "    }, function (err, res) {",
+                  "        pm.test(\"Temizlik: test kullanicisi silindi\", () => {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res.json().responseCode).to.eql(200);",
+                  "        });",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AE-P01-Get All Products List",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"products bos olmayan bir dizi\", () => {",
+                  "    pm.expect(body.products).to.be.an(\"array\").that.is.not.empty;",
+                  "});",
+                  "pm.test(\"Her urunde id (number), name/price/brand (string) ve category (object) var\", () => {",
+                  "    body.products.forEach(p => {",
+                  "        pm.expect(p.id).to.be.a(\"number\");",
+                  "        pm.expect(p.name).to.be.a(\"string\");",
+                  "        pm.expect(p.price).to.be.a(\"string\");",
+                  "        pm.expect(p.brand).to.be.a(\"string\");",
+                  "        pm.expect(p.category).to.be.an(\"object\");",
+                  "    });",
+                  "});",
+                  "",
+                  "const urunSemasi = {",
+                  "    type: \"object\",",
+                  "    required: [\"responseCode\", \"products\"],",
+                  "    properties: {",
+                  "        responseCode: { type: \"integer\" },",
+                  "        products: {",
+                  "            type: \"array\",",
+                  "            minItems: 1,",
+                  "            items: {",
+                  "                type: \"object\",",
+                  "                required: [\"id\", \"name\", \"price\", \"brand\", \"category\"],",
+                  "                properties: {",
+                  "                    id: { type: \"integer\" },",
+                  "                    name: { type: \"string\" },",
+                  "                    price: { type: \"string\" },",
+                  "                    brand: { type: \"string\" },",
+                  "                    category: {",
+                  "                        type: \"object\",",
+                  "                        required: [\"usertype\", \"category\"],",
+                  "                        properties: {",
+                  "                            usertype: {",
+                  "                                type: \"object\",",
+                  "                                required: [\"usertype\"],",
+                  "                                properties: { usertype: { type: \"string\" } }",
+                  "                            },",
+                  "                            category: { type: \"string\" }",
+                  "                        }",
+                  "                    }",
+                  "                }",
+                  "            }",
+                  "        }",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"JSON Schema: productsList yaniti urun semasina uyuyor\", () => {",
+                  "    pm.response.to.have.jsonSchema(urunSemasi);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "API 1-GET All Products List",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/productsList",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "productsList"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 01 Dec 2026 07:19:06 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "text/html; charset=utf-8"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept,Cookie,Accept-Encoding"
+                },
+                {
+                  "key": "referrer-policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "allow",
+                  "value": "DELETE, OPTIONS, GET, POST, PUT"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Phusion Passenger(R) 6.2.2"
+                },
+                {
+                  "key": "status",
+                  "value": "200 OK"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=C9WNS0t9%2FGCO4DWTEymxMBOxHIlbKrEolg4csI0VYK2FjwzNvzmGtSWrLHifPWlYvhpZ0%2FLPPXihgXhRj2%2FbFw9aoYYvJ89YlzAnjLpJZF%2Fc0zuonmkMl7qxlcGJ6ATqIxlbbC1xE%2F3a\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6305255bd1c75e7-FRA"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"responseCode\": 200,\n  \"products\": [\n    {\n      \"id\": 1,\n      \"name\": \"Blue Top\",\n      \"price\": \"Rs. 500\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Men Tshirt\",\n      \"price\": \"Rs. 400\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Sleeveless Dress\",\n      \"price\": \"Rs. 1000\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Stylish Dress\",\n      \"price\": \"Rs. 1500\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 5,\n      \"name\": \"Winter Top\",\n      \"price\": \"Rs. 600\",\n      \"brand\": \"Mast & Harbour\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Summer White Top\",\n      \"price\": \"Rs. 400\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Madame Top For Women\",\n      \"price\": \"Rs. 1000\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Fancy Green Top\",\n      \"price\": \"Rs. 700\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Sleeves Printed Top - White\",\n      \"price\": \"Rs. 499\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Half Sleeves Top Schiffli Detailing - Pink\",\n      \"price\": \"Rs. 359\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Frozen Tops For Kids\",\n      \"price\": \"Rs. 278\",\n      \"brand\": \"Allen Solly Junior\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Full Sleeves Top Cherry - Pink\",\n      \"price\": \"Rs. 679\",\n      \"brand\": \"Kookie Kids\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Printed Off Shoulder Top - White\",\n      \"price\": \"Rs. 315\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 16,\n      \"name\": \"Sleeves Top and Short - Blue & Pink\",\n      \"price\": \"Rs. 478\",\n      \"brand\": \"Babyhug\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Little Girls Mr. Panda Shirt\",\n      \"price\": \"Rs. 1200\",\n      \"brand\": \"Kookie Kids\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Sleeveless Unicorn Patch Gown - Pink\",\n      \"price\": \"Rs. 1050\",\n      \"brand\": \"Allen Solly Junior\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Cotton Mull Embroidered Dress\",\n      \"price\": \"Rs. 1190\",\n      \"brand\": \"Kookie Kids\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Blue Cotton Indie Mickey Dress\",\n      \"price\": \"Rs. 1530\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Long Maxi Tulle Fancy Dress Up Outfits -Pink\",\n      \"price\": \"Rs. 1600\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 23,\n      \"name\": \"Sleeveless Unicorn Print Fit & Flare Net Dress - Multi\",\n      \"price\": \"Rs. 1100\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 24,\n      \"name\": \"Colour Blocked Shirt – Sky Blue\",\n      \"price\": \"Rs. 849\",\n      \"brand\": \"Allen Solly Junior\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Kids\"\n        },\n        \"category\": \"Tops & Shirts\"\n      }\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Pure Cotton V-Neck T-Shirt\",\n      \"price\": \"Rs. 1299\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Green Side Placket Detail T-Shirt\",\n      \"price\": \"Rs. 1000\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 30,\n      \"name\": \"Premium Polo T-Shirts\",\n      \"price\": \"Rs. 1500\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 31,\n      \"name\": \"Pure Cotton Neon Green Tshirt\",\n      \"price\": \"Rs. 850\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    },\n    {\n      \"id\": 33,\n      \"name\": \"Soft Stretch Jeans\",\n      \"price\": \"Rs. 799\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Jeans\"\n      }\n    },\n    {\n      \"id\": 35,\n      \"name\": \"Regular Fit Straight Jeans\",\n      \"price\": \"Rs. 1200\",\n      \"brand\": \"H&M\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Jeans\"\n      }\n    },\n    {\n      \"id\": 37,\n      \"name\": \"Grunt Blue Slim Fit Jeans\",\n      \"price\": \"Rs. 1400\",\n      \"brand\": \"Polo\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Jeans\"\n      }\n    },\n    {\n      \"id\": 38,\n      \"name\": \"Rose Pink Embroidered Maxi Dress\",\n      \"price\": \"Rs. 2300\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Dress\"\n      }\n    },\n    {\n      \"id\": 39,\n      \"name\": \"Cotton Silk Hand Block Print Saree\",\n      \"price\": \"Rs. 3000\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Saree\"\n      }\n    },\n    {\n      \"id\": 40,\n      \"name\": \"Rust Red Linen Saree\",\n      \"price\": \"Rs. 3500\",\n      \"brand\": \"Biba\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Saree\"\n      }\n    },\n    {\n      \"id\": 41,\n      \"name\": \"Beautiful Peacock Blue Cotton Linen Saree\",\n      \"price\": \"Rs. 5000\",\n      \"brand\": \"Madame\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Saree\"\n      }\n    },\n    {\n      \"id\": 42,\n      \"name\": \"Lace Top For Women\",\n      \"price\": \"Rs. 1400\",\n      \"brand\": \"Mast & Harbour\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Women\"\n        },\n        \"category\": \"Tops\"\n      }\n    },\n    {\n      \"id\": 43,\n      \"name\": \"GRAPHIC DESIGN MEN T SHIRT - BLUE\",\n      \"price\": \"Rs. 1389\",\n      \"brand\": \"Mast & Harbour\",\n      \"category\": {\n        \"usertype\": {\n          \"usertype\": \"Men\"\n        },\n        \"category\": \"Tshirts\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "AE-N01 POST To All Products List",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const beklenenKod = 405;",
+                  "const beklenenMesaj = \"This request method is not supported.\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-P03 - POST To Search Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "const names = (body.products || []).map(p => p.name);",
+                  "",
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Sonuclarda manuel case'teki 3 jeans urunu var (PROD-003)\", () => {",
+                  "    pm.expect(names).to.include.members([",
+                  "        \"Soft Stretch Jeans\",",
+                  "        \"Regular Fit Straight Jeans\",",
+                  "        \"Grunt Blue Slim Fit Jeans\"",
+                  "    ]);",
+                  "});",
+                  "",
+                  "const urunSemasi = {",
+                  "    type: \"object\",",
+                  "    required: [\"responseCode\", \"products\"],",
+                  "    properties: {",
+                  "        responseCode: { type: \"integer\" },",
+                  "        products: {",
+                  "            type: \"array\",",
+                  "            minItems: 1,",
+                  "            items: {",
+                  "                type: \"object\",",
+                  "                required: [\"id\", \"name\", \"price\", \"brand\", \"category\"],",
+                  "                properties: {",
+                  "                    id: { type: \"integer\" },",
+                  "                    name: { type: \"string\" },",
+                  "                    price: { type: \"string\" },",
+                  "                    brand: { type: \"string\" },",
+                  "                    category: {",
+                  "                        type: \"object\",",
+                  "                        required: [\"usertype\", \"category\"],",
+                  "                        properties: {",
+                  "                            usertype: {",
+                  "                                type: \"object\",",
+                  "                                required: [\"usertype\"],",
+                  "                                properties: { usertype: { type: \"string\" } }",
+                  "                            },",
+                  "                            category: { type: \"string\" }",
+                  "                        }",
+                  "                    }",
+                  "                }",
+                  "            }",
+                  "        }",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"JSON Schema: searchProduct yaniti urun semasina uyuyor\", () => {",
+                  "    pm.response.to.have.jsonSchema(urunSemasi);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "jeans",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-P06-Create Account",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Her calistirmada yeni, benzersiz kullanici verisi",
+                  "const zaman = Date.now();",
+                  "const rastgele = Math.floor(Math.random() * 10000);",
+                  "pm.collectionVariables.set(\"email\", \"furkan.test.\" + zaman + \".\" + rastgele + \"@example.com\");",
+                  "pm.collectionVariables.set(\"aeName\", \"user_\" + Math.random().toString(36).substring(2, 8));",
+                  "pm.collectionVariables.set(\"aePassword\", \"Test.\" + zaman);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"HTTP durum kodu 200 (AE sonucu body'de bildirir, G-01)\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"responseCode 201 - kullanici olusturuldu\", function () {",
+                  "    pm.expect(body.responseCode).to.eql(201);",
+                  "});",
+                  "pm.test(\"Mesaj 'User created!'\", function () {",
+                  "    pm.expect(body.message).to.eql(\"User created!\");",
+                  "});",
+                  "",
+                  "// Temizlik: olusturdugum kullaniciyi sil (tekrar calistirilabilirlik)",
+                  "pm.sendRequest({",
+                  "    url: pm.variables.get(\"baseUrl\") + \"/deleteAccount\",",
+                  "    method: \"DELETE\",",
+                  "    body: {",
+                  "        mode: \"formdata\",",
+                  "        formdata: [",
+                  "            { key: \"email\", value: pm.collectionVariables.get(\"email\") },",
+                  "            { key: \"password\", value: pm.collectionVariables.get(\"aePassword\") }",
+                  "        ]",
+                  "    }",
+                  "}, function (err, res) {",
+                  "    pm.test(\"Temizlik: olusturulan kullanici silindi\", function () {",
+                  "        pm.expect(err).to.be.null;",
+                  "        pm.expect(res.json().responseCode).to.eql(200);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "{{aeName}}",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{aePassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "May",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Furkan",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Test",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Testinium",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Test Sokak 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Daire 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "India",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "34000",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Istanbul",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Istanbul",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "5551234567",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-P02 Get All Brands List",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"brands bos olmayan bir dizi\", () => {",
+                  "    pm.expect(body.brands).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brandsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-P04 Search Product Case Sensitivity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "const idler = r => (r.products || []).map(p => p.id).sort((a, b) => a - b);",
+                  "const anaIdler = idler(body);",
+                  "",
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"JEANS sonuc listesi bos degil\", () => pm.expect(anaIdler).to.not.be.empty);",
+                  "",
+                  "// Ayni aramayi farkli harf buyuklukleriyle yapip sonuclari karsilastir",
+                  "function ara(kelime, callback) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/searchProduct\",",
+                  "        method: \"POST\",",
+                  "        body: { mode: \"formdata\", formdata: [{ key: \"search_product\", value: kelime }] }",
+                  "    }, callback);",
+                  "}",
+                  "",
+                  "ara(\"jeans\", (err, res) => {",
+                  "    pm.test(\"JEANS sonuclari jeans sonuclariyla ayni (PROD-004)\", () => {",
+                  "        pm.expect(err).to.be.null;",
+                  "        pm.expect(anaIdler).to.eql(idler(res.json()));",
+                  "    });",
+                  "});",
+                  "ara(\"JeAnS\", (err, res) => {",
+                  "    pm.test(\"JEANS sonuclari JeAnS sonuclariyla ayni (PROD-004)\", () => {",
+                  "        pm.expect(err).to.be.null;",
+                  "        pm.expect(anaIdler).to.eql(idler(res.json()));",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "JEANS",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-P05 -Search Product Partial Word",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "const urunler = body.products || [];",
+                  "",
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Sonuc listesi bos degil\", () => pm.expect(urunler).to.not.be.empty);",
+                  "pm.test(\"Donen her urunun adinda 'top' geciyor (PROD-005)\", () => {",
+                  "    const uymayanlar = urunler",
+                  "        .filter(p => !p.name.toLowerCase().includes(\"top\"))",
+                  "        .map(p => p.id + \" - \" + p.name + \" (kategori: \" + p.category.category + \")\");",
+                  "    pm.expect(uymayanlar, \"Adinda top gecmeyen urunler: \" + uymayanlar.join(\" | \")).to.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "top",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N02 PUT To All Brands List",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const beklenenKod = 405;",
+                  "const beklenenMesaj = \"This request method is not supported.\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brandsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N03- Search Product Without Parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const beklenenKod = 400;",
+                  "const beklenenMesaj = \"Bad request, search_product parameter is missing in POST request.\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N05-Verify Login Without Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// AE-N05 ve AE-N06",
+                  "const beklenenKod = 400;",
+                  "const beklenenMesaj = \"Bad request, email or password parameter is missing in POST request.\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N06 - Verify Login Without Password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const beklenenKod = 400;",
+                  "const beklenenMesaj = \"Bad request, email or password parameter is missing in POST request.\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N07 - DELETE To Verify Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const beklenenKod = 405;",
+                  "const beklenenMesaj = \"This request method is not supported.\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N04 - Search Nonexistent Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode 200 - hata vermeden sonuc donuyor (PROD-006)\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"products bos bir dizi - urun listelenmiyor (PROD-006)\", () => {",
+                  "    pm.expect(body.products).to.be.an(\"array\").that.is.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "asdasd",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N08 - Verify Login Unregistered Email",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"kayitsizEmail\", \"kayitsiz.\" + Date.now() + \"@example.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// AE-N08",
+                  "const beklenenKod = 404;",
+                  "const beklenenMesaj = \"User not found!\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{kayitsizEmail}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Test123",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AE-N02 - PUT To All Brands List",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const beklenenKod = 405;",
+                  "const beklenenMesaj = \"This request method is not supported.\";",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
+                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brandsList"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - E2E Akis",
+      "item": []
+    },
+    {
+      "name": "03-Kapsam Denemesi",
+      "item": [
+        {
+          "name": "Kapsam Onceligi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"oncelikTest =\", pm.variables.get(\"oncelikTest\"));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"oncelikTest\", \"local\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dinamik Veri Denemesi",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 1) Benzersiz e-posta: zaman damgasi + rastgele sayi",
+                  "const zaman = Date.now();",
+                  "const rastgele = Math.floor(Math.random() * 10000);",
+                  "const email = \"furkan.test.\" + zaman + \".\" + rastgele + \"@example.com\";",
+                  "",
+                  "// 2) Rastgele kullanici adi",
+                  "const kullaniciAdi = \"user_\" + Math.random().toString(36).substring(2, 8);",
+                  "",
+                  "// 3) UUID",
+                  "const uuid = require(\"uuid\").v4();",
+                  "",
+                  "// 4) Dinamik tarih: bugunden 1 ve 3 gun sonrasi (YYYY-MM-DD)",
+                  "function tarih(gunEkle) {",
+                  "    const d = new Date();",
+                  "    d.setDate(d.getDate() + gunEkle);",
+                  "    return d.toISOString().substring(0, 10);",
+                  "}",
+                  "const checkin = tarih(1);",
+                  "const checkout = tarih(3);",
+                  "",
+                  "console.log(\"JavaScript ile:\", { email, kullaniciAdi, uuid, checkin, checkout });",
+                  "",
+                  "// Karsilastirma: Postman'in hazir Dynamic Variables'lari",
+                  "console.log(\"Dynamic Variables:\", pm.variables.replaceIn(",
+                  "    \"{{$randomEmail}} | {{$guid}} | {{$randomFirstName}} | {{$isoTimestamp}}\"",
+                  "));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04-Data Driven",
+      "item": [
+        {
+          "name": "DD-01-Verify Login (CSV)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
+                  "if (pm.info.iteration === 0) {",
+                  "    const zaman = Date.now();",
+                  "    const email = \"furkan.dd.\" + zaman + \"@example.com\";",
+                  "    const sifre = \"Test.\" + zaman;",
+                  "    pm.collectionVariables.set(\"ddEmail\", email);",
+                  "    pm.collectionVariables.set(\"ddSifre\", sifre);",
+                  "",
+                  "    const alanlar = {",
+                  "        name: \"dd_user\", email: email, password: sifre, title: \"Mr\",",
+                  "        birth_date: \"10\", birth_month: \"May\", birth_year: \"1995\",",
+                  "        firstname: \"Furkan\", lastname: \"Test\", company: \"Testinium\",",
+                  "        address1: \"Test Sokak 1\", address2: \"Daire 2\", country: \"India\",",
+                  "        zipcode: \"34000\", state: \"Istanbul\", city: \"Istanbul\", mobile_number: \"5551234567\"",
+                  "    };",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/createAccount\",",
+                  "        method: \"POST\",",
+                  "        body: { mode: \"formdata\", formdata: Object.keys(alanlar).map(k => ({ key: k, value: alanlar[k] })) }",
+                  "    }, (err, res) => {",
+                  "        const kod = err ? \"istek hatasi\" : res.json().responseCode;",
+                  "        console.log(\"DD on kosul - createAccount:\", kod);",
+                  "        pm.collectionVariables.set(\"ddOnKosul\", kod === 201 ? \"hazir\" : \"basarisiz\");",
+                  "    });",
+                  "}",
+                  "",
+                  "// CSV'deki isaretleri gercek degerlerle degistir",
+                  "function cevir(deger) {",
+                  "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
+                  "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
+                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "}",
+                  "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
+                  "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
+                  "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const veri = pm.iterationData;",
+                  "const senaryo = veri.get(\"senaryo\");",
+                  "const body = pm.response.json();",
+                  "console.log(\"DD login |\", senaryo, \"| gercek:\", body.responseCode, \"|\", body.message);",
+                  "",
+                  "pm.test(senaryo + \": on kosul kullanicisi hazir\", () => {",
+                  "    pm.expect(pm.collectionVariables.get(\"ddOnKosul\")).to.eql(\"hazir\");",
+                  "});",
+                  "pm.test(senaryo + \": HTTP durum kodu 200 (G-01)\", () => pm.response.to.have.status(200));",
+                  "",
+                  "if (veri.get(\"beklenenSonuc\") === \"basarili\") {",
+                  "    pm.test(senaryo + \": giris basarili (responseCode 200)\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "} else {",
+                  "    pm.test(senaryo + \": giris basarisiz (responseCode 200 degil)\", () => pm.expect(body.responseCode).to.not.eql(200));",
+                  "}",
+                  "",
+                  "const kod = veri.get(\"beklenenKod\");",
+                  "if (kod !== \"\" && kod !== undefined && kod !== null) {",
+                  "    pm.test(senaryo + \": responseCode \" + kod, () => pm.expect(body.responseCode).to.eql(Number(kod)));",
+                  "    pm.test(senaryo + \": mesaj \" + veri.get(\"beklenenMesaj\"), () => pm.expect(body.message).to.eql(veri.get(\"beklenenMesaj\")));",
+                  "}",
+                  "",
+                  "// Temizlik: son iterasyonda kullaniciyi sil",
+                  "if (pm.info.iteration === pm.info.iterationCount - 1) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/deleteAccount\",",
+                  "        method: \"DELETE\",",
+                  "        body: { mode: \"formdata\", formdata: [",
+                  "            { key: \"email\", value: pm.collectionVariables.get(\"ddEmail\") },",
+                  "            { key: \"password\", value: pm.collectionVariables.get(\"ddSifre\") }",
+                  "        ]}",
+                  "    }, (err, res) => {",
+                  "        pm.test(\"Temizlik: DD kullanicisi silindi\", () => {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res.json().responseCode).to.eql(200);",
+                  "        });",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{{loginEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{loginPassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05-Data Driven JSON",
+      "item": [
+        {
+          "name": "DD-02 - Search Product (JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const veri = pm.iterationData;",
+                  "const senaryo = veri.get(\"senaryo\");",
+                  "const body = pm.response.json();",
+                  "const urunler = body.products || [];",
+                  "console.log(\"DD arama |\", senaryo, \"| sonuc sayisi:\", urunler.length);",
+                  "",
+                  "pm.test(senaryo + \": HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(senaryo + \": responseCode \" + veri.get(\"beklenenKod\"), () => {",
+                  "    pm.expect(body.responseCode).to.eql(Number(veri.get(\"beklenenKod\")));",
+                  "});",
+                  "",
+                  "if (veri.get(\"sonucBos\") === true) {",
+                  "    pm.test(senaryo + \": sonuc listesi bos\", () => pm.expect(urunler).to.be.empty);",
+                  "} else {",
+                  "    pm.test(senaryo + \": sonuc listesi bos degil\", () => pm.expect(urunler).to.not.be.empty);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "{{aramaKelimesi}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "const limit = Number(pm.variables.get(\"responseTimeLimit\"));\r",
+          "\r",
+          "pm.test(\"Yanit suresi responseTimeLimit (\" + limit + \" ms) altinda\", function () {\r",
+          "    pm.expect(limit, \"responseTimeLimit tanimli degil\").to.be.above(0);\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(limit);\r",
+          "});"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "responseTimeLimit",
+      "value": ""
+    },
+    {
+      "key": "oncelikTest",
+      "value": ""
+    },
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "aeName",
+      "value": ""
+    },
+    {
+      "key": "aePassword",
+      "value": ""
+    },
+    {
+      "key": "onKosulDurumu",
+      "value": ""
+    },
+    {
+      "key": "testKullaniciyiSiliyor",
+      "value": ""
+    }
+  ]
+}
