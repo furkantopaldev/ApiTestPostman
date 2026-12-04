@@ -1160,40 +1160,6 @@
           "response": []
         },
         {
-          "name": "AE-N02 PUT To All Brands List",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const beklenenKod = 405;",
-                  "const beklenenMesaj = \"This request method is not supported.\";",
-                  "",
-                  "const body = pm.response.json();",
-                  "pm.test(\"HTTP durum kodu 200 (AE hatayi body'de bildirir, G-01)\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"responseCode \" + beklenenKod, () => pm.expect(body.responseCode).to.eql(beklenenKod));",
-                  "pm.test(\"Mesaj: \" + beklenenMesaj, () => pm.expect(body.message).to.eql(beklenenMesaj));"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/brandsList",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "brandsList"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "AE-N03- Search Product Without Parameter",
           "event": [
             {

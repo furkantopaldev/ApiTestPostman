@@ -152,3 +152,61 @@ Akis yonetimi (`pm.execution.setNextRequest`):
 | Kontrollu basarisizlik: `--env-var "password=yanlis-sifre"` | Yalnizca 01 calisti (requests: 1); "01: token alindi" fail, Console: "E2E durdu". 02-08 calismadi. setNextRequest(null) Newman'da calisiyor (dogrulandi). Not: 01'deki "HTTP durum kodu 200" testi yanlis sifrede de gecti (bkz. gozlemler.md G-13); token kontrolu olmasaydi akis yanlislikla devam ederdi. |
 
 Acik: 03-05 basarisizliginda 07'ye atlama dali henuz denenmedi.
+
+### 3.2 AE-E2E - Kullanici yasam dongusu
+
+Klasor: `Automation Exercise API / 02 - E2E Akis`. E-posta, sifre ve ad 01'de uretilip Collection degiskenleriyle (e2eEmail, e2ePassword, e2eName, e2eYeniName) sonraki adimlara aktarilir. Calistirma Newman ile.
+
+| Adim | Request | Dogrulanan |
+|---|---|---|
+| 01 | POST /createAccount (benzersiz kullanici) | responseCode 201, "User created!" |
+| 02 | POST /verifyLogin | responseCode 200, "User exists!" |
+| 03 | GET /getUserDetailByEmail | responseCode 200; user.email ve user.name olusturulanla ayni |
+| 04 | PUT /updateAccount (name ve city degisti) | responseCode 200, "User updated!" |
+| 05 | GET /getUserDetailByEmail | user.name guncellenen degerle ayni; Console'da user.city "Ankara" goruldu |
+| 06 | DELETE /deleteAccount | responseCode 200, "Account deleted!" |
+| 07 | POST /verifyLogin | responseCode 404, "User not found!" |
+
+Akis yonetimi: 01 basarisiz olursa akis durur (`setNextRequest(null)`); 02-04 basarisiz olursa dogrudan 06'ya (silme) gecilir.
+
+| Kosu (2 Aralik 2026) | Sonuc |
+|---|---|
+| Normal kosu | 7 request, 23 assertion, 0 fail. Durum: Pass |
+
+Not: getUserDetailByEmail yanitindaki alan adlari createAccount parametrelerinden farkli: `birth_date` yerine `birth_day`, `firstname` yerine `first_name`, `lastname` yerine `last_name`. Yanitta `password` ve `mobile_number` alanlari yok.
+
+---
+
+## 4. Art arda kosular ve raporlar (4 Aralik 2026)
+
+PDF kurali: her collection en az uc kez art arda calistirilir; onceki calistirmadan kalan veri yeni testleri etkilememeli. Calistirma Newman ile, PowerShell dongusuyle (`1..3 | ForEach-Object { newman run ... }`). Kapsam: `01 - Bagimsiz Testler` ve `02 - E2E Akis` klasorleri.
+
+| Collection | Kosu | requests | assertions | failed | Fail olan |
+|---|---|---|---|---|---|
+| Automation Exercise | 1, 2, 3 | 41 | 122 | 1 | AE-P05 (beklenen, G-05) |
+| Restful Booker | 1, 2, 3 | 75 | 108 | 1 | RB-N10 (beklenen, G-12) |
+
+- Bir kosunun tam ciktisi incelendi; diger iki kosu ayni sonucu verdi.
+- Uc kosuda da her test yeni dinamik veriyle calisti ve olusturdugu kullaniciyi/rezervasyonu sildi; onceki kosudan kalan veri sonraki kosuyu etkilemedi.
+- Raporlar: `reports/AE-kosu-1..3.json/.html`, `reports/RB-kosu-1..3.json/.html` (reporter: newman-reporter-htmlextra).
+
+Kosu oncesi duzeltilenler:
+
+- AE collection'inda GET metoduyla kalmis eski bir kopya (`AE-N02 PUT To All Brands List`) vardi ve fail veriyordu; 40 case'ten biri olmadigi icin silindi. Asil AE-N02 (PUT) her kosuda gecti.
+- PowerShell'de `-r cli,json,htmlextra` tirnaksiz yazilinca liste olarak yorumlaniyor ve reporter bulunamiyor; `-r "cli,json,htmlextra"` seklinde tirnak icinde verilmeli.
+- Komut CMD'de calistirilirsa satir devam isareti (`) taninmiyor ve parametreler gitmiyor; komutlar PowerShell'de calistirilmali.
+
+---
+
+## 5. Kontrollu basarisiz assertion (4 Aralik 2026)
+
+Amac: Bir assertion'i bilerek fail ettirip raporda nasil gorundugunu incelemek, sonra duzeltip tekrar calistirmak.
+
+| Adim | Yapilan | Sonuc | Rapor |
+|---|---|---|---|
+| 1 | AE-E2E-07'de beklenen responseCode bilerek 404 yerine 200 yapildi | 7 request, 23 assertion, 1 fail: "07: silinen kullaniciyla giris yapilamiyor" - `expected 404 to deeply equal 200` | `reports/kontrollu-fail-1-hatali.json/.html` |
+| 2 | Beklenen deger tekrar 404 yapildi, collection yeniden export edildi | 7 request, 23 assertion, 0 fail | `reports/kontrollu-fail-2-duzeltilmis.json/.html` |
+
+- Hata mesajinin okunusu: `expected <gelen deger> to deeply equal <beklenen deger>`. Rapor testin adini, request'i (`02 - E2E Akis / AE-E2E-07`) ve iki degeri birlikte gosteriyor.
+- Siranin kaniti: 1. kosuda olusturulan e-posta `furkan.e2e.1796365850327@example.com`, 2. kosuda `furkan.e2e.1796365974952@example.com`; zaman damgasi duzeltilmis kosunun sonra yapildigini gosteriyor.
+- Not: Ilk denemede export yeni bir dosyaya (`...collection1.json`) yapilmisti; bu dosya silindi, asil collection dosyasi duzeltilmis surumu iceriyor.

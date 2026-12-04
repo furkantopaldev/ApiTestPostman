@@ -1,0 +1,19 @@
+# Node / npm
+node_modules/
+npm-debug.log*
+*.log
+
+# Newman'in varsayilan cikti klasoru (teslim raporlari reports/ altinda tutulur)
+newman/
+
+# Gecici raporlar: teslim disi denemeler icin reports/tmp/ kullanilir
+reports/tmp/
+
+# Isletim sistemi ve editor dosyalari
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+
+# Postman'den yanlislikla tekrar export edilen kopyalar
+collections/*1.json
