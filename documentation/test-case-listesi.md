@@ -144,7 +144,7 @@ Klasor: `Restful Booker API / 02 - E2E Akis`. Token ve bookingId bir onceki adim
 | 05 | PATCH /booking/:id | HTTP 200, firstname ve totalprice degisti |
 | 06 | GET /booking/:id | PATCH alanlari kalici; diger alanlar PUT'taki degerlerini korudu |
 | 07 | DELETE /booking/:id | HTTP 201, kendi rezervasyonum silindi |
-| 08 | GET /booking/:id | HTTP 200 degil (gercek: 404) |
+| 08 | GET /booking/:id | HTTP 404, "Not Found" (7 Aralik revizyonu; onceki: HTTP 200 degil) |
 
 Akis yonetimi (`pm.execution.setNextRequest`):
 
@@ -233,6 +233,7 @@ Amac: Bir assertion'i bilerek fail ettirip raporda nasil gorundugunu incelemek, 
 | RB-N09 | bookingid yok (500 kabul ediliyordu) | HTTP 400 | Eksik zorunlu alan istemci hatasidir; sunucu hatasi beklenen validasyon hatasi kabul edilmez | **Fail (BUG-002)** |
 | RB-N10 | bookingid yok | HTTP 400; bookingid yok; olusursa GET ile kalici totalprice Number | Dokumanda totalprice Number | **Fail (BUG-001)** |
 | AE-N10 | responseCode 201 degil | responseCode 400, "Email already exists!" | Cakisan kayit istemci hatasidir | Pass |
+| RB-E2E-08 | HTTP 200 degil | HTTP 404, "Not Found" | Silinen kaynak bulunamadi | Pass |
 
 Not: Revizyonun ilk denemesinde environment yanlislikla AE -Test kalmisti; istekler AE sunucusuna gitti ve 404 HTML dondu. Yeni kesin beklentiler bunu yakaladi. Eski "2xx degil / 5xx degil" kontrolleri ayni durumda yanlislikla gecerdi.
 
@@ -240,6 +241,7 @@ Not: Revizyonun ilk denemesinde environment yanlislikla AE -Test kalmisti; istek
 
 - RB-N01, RB-N02, RB-N09, RB-N10: `try { body = pm.response.json() } catch {}` kalibi kaldirildi. JSON beklenen yerde JSON gelmezse test acikca hata verir; JSON yalnizca HTTP 200 donen durumda okunur.
 - AE-P04, AE-P05, DD-02: `body.products || []` kalibi kaldirildi; once "yanitta products alani var ve dizi" testi yapilir.
+- DD-01 (Before request): Veri dosyasinda sutun eksikse deger artik sessizce bos metne cevrilmiyor; script acikca hata veriyor. CSV'de bilerek bos birakilan hucreler ("") etkilenmiyor.
 
 ### 6.3 Eklenen dogrulamalar
 
