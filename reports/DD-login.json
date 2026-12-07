@@ -6,15 +6,15 @@
     },
     "item": [
       {
-        "id": "fb27decb-70d6-47c7-836d-c849d5a90d0b",
+        "id": "8daa79e7-72ad-47d3-baa1-ac9b6aa76e0e",
         "name": "01 - Bagimsiz Testler",
         "item": [
           {
-            "id": "74786997-d99a-4966-9486-4ae2a03fdb67",
+            "id": "146909dd-97c2-4646-a137-df2c0ac0cda6",
             "name": "Kullanici Gerektiren Testler",
             "item": [
               {
-                "id": "fc610b89-ffb2-47f8-afe4-9473bf28621e",
+                "id": "db0696f0-c4b6-421e-b285-cdcb1aab7bf2",
                 "name": "AE-P07 - Verify Login Valid",
                 "request": {
                   "url": {
@@ -49,7 +49,7 @@
                   {
                     "listen": "test",
                     "script": {
-                      "id": "536d795d-b113-45b1-8f25-87b761a10ef9",
+                      "id": "ca9ddae7-79ec-44a9-8f67-387ba2210272",
                       "type": "text/javascript",
                       "exec": [
                         "const beklenenKod = 200;",
@@ -65,7 +65,7 @@
                 ]
               },
               {
-                "id": "f83338bb-b9f8-4490-b9f3-ef7ed9dde3d7",
+                "id": "7d9bbf15-6316-4225-9b9b-3d9ec35d3b5d",
                 "name": "AE-P08 - Get User Detail By Email",
                 "request": {
                   "url": {
@@ -90,7 +90,7 @@
                   {
                     "listen": "test",
                     "script": {
-                      "id": "a2e22280-9f3a-42ed-a7a2-e80219c5a3b8",
+                      "id": "f6cabf89-9109-4b99-8312-d79d824e53da",
                       "type": "text/javascript",
                       "exec": [
                         "const body = pm.response.json();",
@@ -109,7 +109,7 @@
                 ]
               },
               {
-                "id": "058467ac-ce56-45a0-86ce-e1abef7a40ae",
+                "id": "d4728c58-eb59-49ca-b0a7-04a62fbf2f39",
                 "name": "AE-P09 - Update Account",
                 "request": {
                   "url": {
@@ -219,7 +219,7 @@
                   {
                     "listen": "test",
                     "script": {
-                      "id": "3fc2f5ba-cf9a-4540-998c-5366b122b183",
+                      "id": "45b83789-d448-487a-8e84-692489447d55",
                       "type": "text/javascript",
                       "exec": [
                         "const beklenenKod = 200;",
@@ -235,7 +235,7 @@
                 ]
               },
               {
-                "id": "c3f04064-7e4f-4cc9-a5b1-f35ddabf7091",
+                "id": "922a58bf-61b9-4cd7-83a5-15267a364aaa",
                 "name": "AE-P10 - Delete Account",
                 "request": {
                   "url": {
@@ -270,7 +270,7 @@
                   {
                     "listen": "prerequest",
                     "script": {
-                      "id": "e629ed07-4091-4dd7-972a-e024670a9d44",
+                      "id": "543a31c4-9274-41d8-a9b6-f9685500fb63",
                       "type": "text/javascript",
                       "exec": [
                         "// Bu test kullaniciyi kendisi siliyor; klasorun temizlik adimi atlansin",
@@ -281,7 +281,7 @@
                   {
                     "listen": "test",
                     "script": {
-                      "id": "6a298260-714f-4f0d-be70-0c750b8d6eed",
+                      "id": "57406f12-d876-4a6b-af2a-fd42b6da84f4",
                       "type": "text/javascript",
                       "exec": [
                         "const beklenenKod = 200;",
@@ -297,7 +297,7 @@
                 ]
               },
               {
-                "id": "48b9de02-dd12-47d4-ae6c-475a82ed2365",
+                "id": "e4ea8617-007e-4519-b6d7-944865ada2df",
                 "name": "AE-N10 - Create Account Duplicate Email",
                 "request": {
                   "url": {
@@ -407,7 +407,7 @@
                   {
                     "listen": "test",
                     "script": {
-                      "id": "4619e5ed-d7ba-40b2-9cf9-f8a55235c58f",
+                      "id": "bd66c3e8-32e7-4213-bf72-b71833f52688",
                       "type": "text/javascript",
                       "exec": [
                         "const body = pm.response.json();",
@@ -422,7 +422,7 @@
                   {
                     "listen": "prerequest",
                     "script": {
-                      "id": "94a4db4b-8bae-4927-b73b-56914162c663",
+                      "id": "18e2eb99-014c-4546-8882-e229525ee0c7",
                       "type": "text/javascript",
                       "exec": [
                         "pm.collectionVariables.set(\"testKullaniciyiSiliyor\", \"hayir\");"
@@ -432,7 +432,7 @@
                 ]
               },
               {
-                "id": "3ab97848-106d-40f2-91eb-93e9e3b63e1d",
+                "id": "3b9c11b6-9508-44c0-956a-5874041a8d48",
                 "name": "AE-N09 - Verify Login Wrong Password",
                 "request": {
                   "url": {
@@ -467,7 +467,7 @@
                   {
                     "listen": "test",
                     "script": {
-                      "id": "3d3b894f-69a5-4893-9bb9-7b3712c5b2b1",
+                      "id": "1cdba91d-9af5-4712-b70c-8ffec539b2a7",
                       "type": "text/javascript",
                       "exec": [
                         "const beklenenKod = 404;",
@@ -483,7 +483,7 @@
                   {
                     "listen": "prerequest",
                     "script": {
-                      "id": "df0c0471-ca81-4305-870d-64626a901fa4",
+                      "id": "7d7d1f4d-c7fa-4cbc-a41a-516082fa935d",
                       "type": "text/javascript",
                       "exec": [
                         "pm.collectionVariables.set(\"testKullaniciyiSiliyor\", \"hayir\");"
@@ -497,7 +497,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "a2fcdb54-9e90-47a0-b109-e0ffa00f4f2b",
+                  "id": "a2994126-ab3d-4d52-befa-1a715e5503fa",
                   "type": "text/javascript",
                   "exec": [
                     "// On kosul: bu klasordeki her testten once benzersiz bir kullanici olustur",
@@ -535,7 +535,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "923c3a1c-930a-48ed-b7ae-834fb94ada17",
+                  "id": "a8f81194-97e8-4bd3-9747-9f33e17d80b8",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test(\"On kosul: test kullanicisi olusturuldu\", () => {",
@@ -566,7 +566,7 @@
             ]
           },
           {
-            "id": "36feb0c4-00af-4845-9c3e-90260552f8bf",
+            "id": "5d020145-b764-43ef-bdf3-e54f63b2b0f2",
             "name": "AE-P01-Get All Products List",
             "request": {
               "url": {
@@ -590,7 +590,7 @@
                 "_": {
                   "postman_previewlanguage": "json"
                 },
-                "id": "531745bd-eab5-456b-8a68-06ed5499f188",
+                "id": "7d6dcd83-f4d3-4a23-bfa7-d54547ad97d6",
                 "name": "API 1-GET All Products List",
                 "originalRequest": {
                   "url": {
@@ -685,7 +685,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "9246fc2e-dccc-43c6-9b2a-9c62873600c3",
+                  "id": "53394667-212d-4ee6-a4f0-6b9306171a9f",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -748,7 +748,7 @@
             ]
           },
           {
-            "id": "55650515-ff7a-424e-92b7-e0df3e4e22b5",
+            "id": "8508010b-704a-4165-8e23-d0705f8bd193",
             "name": "AE-N01 POST To All Products List",
             "request": {
               "url": {
@@ -768,7 +768,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "2620de95-a8e2-4b52-b7d2-358f60dd869f",
+                  "id": "ce91b0ca-42ff-42f7-8b1f-001f1a270340",
                   "type": "text/javascript",
                   "exec": [
                     "const beklenenKod = 405;",
@@ -784,7 +784,7 @@
             ]
           },
           {
-            "id": "e1cd6d48-28b7-4242-aee7-bd9c243c1550",
+            "id": "da78249a-b821-4180-949f-cc32bce5c4b3",
             "name": "AE-P03 - POST To Search Product",
             "request": {
               "url": {
@@ -814,7 +814,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "49b44fe4-01d4-45d2-9ef5-3bbdee6a876d",
+                  "id": "4fdeaff4-7ae4-44a0-8365-62bee0575cb3",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -873,7 +873,7 @@
             ]
           },
           {
-            "id": "d86f20aa-9417-4bcb-937d-abb6824a2bb8",
+            "id": "33eb99d5-7773-43fc-87de-15ea815458ea",
             "name": "AE-P06-Create Account",
             "request": {
               "url": {
@@ -983,7 +983,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "827988a7-5e8e-49f4-8c15-5e43ae80483d",
+                  "id": "b251a8de-152f-48ef-8313-41822dc81819",
                   "type": "text/javascript",
                   "exec": [
                     "// Her calistirmada yeni, benzersiz kullanici verisi",
@@ -998,7 +998,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "3936cb55-7650-43e4-af99-6fe649ae2b21",
+                  "id": "8b9d5e57-86f1-4742-afb2-9804c1c3d800",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1036,7 +1036,7 @@
             ]
           },
           {
-            "id": "87dc0f30-f4bc-4cfa-b035-3b98f4421dbd",
+            "id": "49e50336-6d4d-41ac-9b31-9906e6de187a",
             "name": "AE-P02 Get All Brands List",
             "request": {
               "url": {
@@ -1056,7 +1056,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "511d0bbe-a249-46be-a00c-08d7429d7cfe",
+                  "id": "e4b5af63-3829-4e2d-bf94-acf192678817",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1072,7 +1072,7 @@
             ]
           },
           {
-            "id": "ad0dcd5d-510f-4d3d-be91-2e188e6d1c38",
+            "id": "74e4b053-01bd-4eda-bfa8-cc12be51f05c",
             "name": "AE-P04 Search Product Case Sensitivity",
             "request": {
               "url": {
@@ -1102,7 +1102,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "0a2c58ea-dd6c-43aa-9918-55838a0649a7",
+                  "id": "686a18c2-353e-4a89-98dd-ff3b8d240986",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1141,7 +1141,7 @@
             ]
           },
           {
-            "id": "8afe8a7e-a65a-4822-a16c-5ed18b359339",
+            "id": "1d0d59a2-3285-4f60-b566-c13283cd5e08",
             "name": "AE-P05 -Search Product Partial Word",
             "request": {
               "url": {
@@ -1171,7 +1171,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "d5cd97e3-d52b-49cb-842e-31eba60dd1e2",
+                  "id": "5647a426-a108-46ed-9ea0-b5b4df0b69e1",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1193,7 +1193,7 @@
             ]
           },
           {
-            "id": "13d67d13-a906-44c6-948a-16e0c6ec7168",
+            "id": "03e3af33-490e-4e78-906b-d6ecee9ef715",
             "name": "AE-N03- Search Product Without Parameter",
             "request": {
               "url": {
@@ -1223,7 +1223,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "412971c6-be75-4a7f-8750-167a0b649921",
+                  "id": "db080d3f-2a19-4336-add1-79a0890cd21c",
                   "type": "text/javascript",
                   "exec": [
                     "const beklenenKod = 400;",
@@ -1239,7 +1239,7 @@
             ]
           },
           {
-            "id": "ba61cecf-3026-4a6f-9339-51f3739f16c3",
+            "id": "657b4c6f-9918-4279-98a1-0472edcdea50",
             "name": "AE-N05-Verify Login Without Email",
             "request": {
               "url": {
@@ -1259,7 +1259,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "417b4ea3-740d-49b8-b087-8d7c158186ea",
+                  "id": "a874caf1-a76b-42da-96fd-f7cd8f09dfa1",
                   "type": "text/javascript",
                   "exec": [
                     "// AE-N05 ve AE-N06",
@@ -1276,7 +1276,7 @@
             ]
           },
           {
-            "id": "79a41d7c-a0fa-4edb-9c61-39e00fa36e41",
+            "id": "3dfa7390-c8a1-4dc5-9f5b-819eb561d2fe",
             "name": "AE-N06 - Verify Login Without Password",
             "request": {
               "url": {
@@ -1300,7 +1300,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "25a8cf1f-46bd-43df-9e94-a170d08ab1e1",
+                  "id": "fe1dff96-3028-4cc0-a92d-b37f91e602cd",
                   "type": "text/javascript",
                   "exec": [
                     "const beklenenKod = 400;",
@@ -1316,7 +1316,7 @@
             ]
           },
           {
-            "id": "149bbbed-5b08-4104-9c03-c4033ae6ca35",
+            "id": "3443538d-d47f-411b-b9c3-7132ace72033",
             "name": "AE-N07 - DELETE To Verify Login",
             "request": {
               "url": {
@@ -1336,7 +1336,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "73c0eef8-4706-4829-97c0-e4cb5e686fdb",
+                  "id": "6ef16888-afdd-4635-95aa-5c8f7f387930",
                   "type": "text/javascript",
                   "exec": [
                     "const beklenenKod = 405;",
@@ -1352,7 +1352,7 @@
             ]
           },
           {
-            "id": "a3597008-249f-489e-8628-2df654b132b0",
+            "id": "46be7d9d-f47c-47f6-8088-ed250a7b0da1",
             "name": "AE-N04 - Search Nonexistent Product",
             "request": {
               "url": {
@@ -1382,7 +1382,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "52ee4045-20cd-433e-bc07-0dedfcea2f24",
+                  "id": "46d48501-fae1-418b-9f23-f0de255e7aaa",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1397,7 +1397,7 @@
             ]
           },
           {
-            "id": "7f1e424f-d508-4b8a-8fdb-e78f18eb751f",
+            "id": "fa941865-2474-4cde-84f3-9585738a4d87",
             "name": "AE-N08 - Verify Login Unregistered Email",
             "request": {
               "url": {
@@ -1432,7 +1432,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "3c0cc900-4755-492f-ae2d-42ff5f7ae27b",
+                  "id": "5ae970a3-3ea2-42b8-9789-7aa2610e8a67",
                   "type": "text/javascript",
                   "exec": [
                     "pm.variables.set(\"kayitsizEmail\", \"kayitsiz.\" + Date.now() + \"@example.com\");"
@@ -1442,7 +1442,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "68054269-d6dc-4950-bfba-d4f6f09c9466",
+                  "id": "319ae31a-d547-4fb3-8ab5-f14ac0c71395",
                   "type": "text/javascript",
                   "exec": [
                     "// AE-N08",
@@ -1459,7 +1459,7 @@
             ]
           },
           {
-            "id": "e7d83809-8e79-4bb5-be56-bb0a79344002",
+            "id": "25b4094f-5410-4c6d-84c4-43de88d856a2",
             "name": "AE-N02 - PUT To All Brands List",
             "request": {
               "url": {
@@ -1479,7 +1479,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "60e06e99-9dcf-4d46-afea-075704886fab",
+                  "id": "420af10a-05a6-4650-849c-a1e2736e6e86",
                   "type": "text/javascript",
                   "exec": [
                     "const beklenenKod = 405;",
@@ -1493,29 +1493,16 @@
                 }
               }
             ]
-          },
-          {
-            "id": "ef307cf5-87d9-4c35-a3ed-4017360222ad",
-            "name": "Silmeİslemi",
-            "request": {
-              "url": {
-                "query": [],
-                "variable": []
-              },
-              "method": "GET"
-            },
-            "response": [],
-            "event": []
           }
         ],
         "event": []
       },
       {
-        "id": "b0bbb290-6f16-4f30-90b2-5744d2854911",
+        "id": "e6155552-a082-4210-ab97-5b789b5810a9",
         "name": "02 - E2E Akis",
         "item": [
           {
-            "id": "2642aa24-bc6e-4313-aac5-c466a249f137",
+            "id": "87f84288-f7f1-4e8b-829d-3d1c292ac52f",
             "name": "AE-E2E-01 - Create Account",
             "request": {
               "url": {
@@ -1625,7 +1612,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "b2eb4b3a-1c79-4bbc-83f7-a141af3c2281",
+                  "id": "cdc0662c-3fcb-46e2-93fa-00cae24f9eed",
                   "type": "text/javascript",
                   "exec": [
                     "const zaman = Date.now();",
@@ -1638,7 +1625,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "fd633c6c-789c-40ee-8811-56090d7f8a58",
+                  "id": "a677e9b9-6952-4d69-90eb-b26e12765e28",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1655,7 +1642,7 @@
             ]
           },
           {
-            "id": "ad7074e5-ba21-411b-9e2c-de646ff020b3",
+            "id": "28e6483d-379a-4a37-ac86-45622c1cdc04",
             "name": "AE-E2E-02 - Verify Login",
             "request": {
               "url": {
@@ -1690,7 +1677,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "5473b1a6-2de4-46b6-a263-2af07c6a0625",
+                  "id": "e5ff09b1-b758-4dc4-b75a-0eea0a29ade6",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1706,7 +1693,7 @@
             ]
           },
           {
-            "id": "942ba172-b10a-4145-ae52-0b588af8ac63",
+            "id": "1d7845f8-4a2c-4ab5-9c67-23c520c68f13",
             "name": "AE-E2E-03 - Get User Detail",
             "request": {
               "url": {
@@ -1731,7 +1718,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "b1c63b81-135d-459b-8379-4526fb84369a",
+                  "id": "3bcd7102-cdbc-420a-bb58-9185673eba22",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1748,7 +1735,7 @@
             ]
           },
           {
-            "id": "a13003a9-93f6-48bd-aacc-856669e1d5bb",
+            "id": "b89c08ec-4c3c-4a76-8a42-293f55e76232",
             "name": "AE-E2E-04 - Update Account",
             "request": {
               "url": {
@@ -1858,7 +1845,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "071d91ae-182e-4ce5-a8ec-666307230107",
+                  "id": "c39c7ded-9651-416c-8f6e-50b1eeefaa8d",
                   "type": "text/javascript",
                   "exec": [
                     "pm.collectionVariables.set(\"e2eYeniName\", pm.collectionVariables.get(\"e2eName\") + \"_guncel\");"
@@ -1868,7 +1855,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "44536078-27a7-4f3c-aa2c-935edd4c462f",
+                  "id": "8f1c8fc7-5c03-4430-8a10-dfc027e196a1",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1884,7 +1871,7 @@
             ]
           },
           {
-            "id": "17e747ee-b0ef-4457-b060-55c16d44b72d",
+            "id": "8640b8ba-0dec-4c6e-808c-00bf240b1896",
             "name": "AE-E2E-05 - Verify Updated User",
             "request": {
               "url": {
@@ -1909,7 +1896,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "a1fd7cf3-dcfe-4888-9a51-6fdd9891d80e",
+                  "id": "394ff0ac-8fc7-4618-b07f-af439ede426a",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1924,7 +1911,7 @@
             ]
           },
           {
-            "id": "1afb64d5-7ac7-4c56-9b8c-c22b76f3caa3",
+            "id": "fc5c035c-2375-4f2c-863e-46dc042e2a44",
             "name": "AE-E2E-06 - Delete Account",
             "request": {
               "url": {
@@ -1959,7 +1946,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "aecd2759-c90e-4d32-bd4d-89218070e74e",
+                  "id": "94518582-697a-4a1b-b232-b63fb72a5da0",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -1974,7 +1961,7 @@
             ]
           },
           {
-            "id": "4204f566-38e7-419f-8055-36b37a96f620",
+            "id": "f05ab8cf-de34-4d9a-a45d-4cc72434d5d7",
             "name": "AE-E2E-07 - Verify Login After Delete",
             "request": {
               "url": {
@@ -2009,7 +1996,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "80cfe3a6-256a-48d6-863b-02d3623b59fd",
+                  "id": "f4cd842e-8cce-4f44-bb67-0344ae814bac",
                   "type": "text/javascript",
                   "exec": [
                     "const body = pm.response.json();",
@@ -2027,11 +2014,11 @@
         "event": []
       },
       {
-        "id": "3eb12646-4d2b-4ff2-858c-d730a19686fe",
+        "id": "ce7de834-dfd1-4940-9d07-5ff24095fc35",
         "name": "03-Kapsam Denemesi",
         "item": [
           {
-            "id": "8697ac09-cecc-47cd-9abc-800d7d55f0a6",
+            "id": "8787d60e-ea98-46a0-91ea-2076d3c0e373",
             "name": "Kapsam Onceligi",
             "request": {
               "url": {
@@ -2051,7 +2038,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "296918dc-66f0-4ff7-a81c-f61e10582ffc",
+                  "id": "c2841478-4bbe-4aa3-97a9-abade0ad68bc",
                   "type": "text/javascript",
                   "exec": [
                     "console.log(\"oncelikTest =\", pm.variables.get(\"oncelikTest\"));"
@@ -2061,7 +2048,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "fed93625-5af6-455b-9d51-28f17656809b",
+                  "id": "7de89346-1b13-4e99-8fc7-b54a6d34f81a",
                   "type": "text/javascript",
                   "exec": [
                     "pm.variables.set(\"oncelikTest\", \"local\");"
@@ -2071,7 +2058,7 @@
             ]
           },
           {
-            "id": "ceb5beb3-89c0-4b16-a773-848227473f1d",
+            "id": "40d28581-f61f-4c57-a6cf-7a31680e1994",
             "name": "Dinamik Veri Denemesi",
             "request": {
               "url": {
@@ -2100,7 +2087,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "57873962-7668-48fb-94cb-13bac8838939",
+                  "id": "3ab5246c-1b05-4eb8-8df8-0c9934da3b3a",
                   "type": "text/javascript",
                   "exec": [
                     "// 1) Benzersiz e-posta: zaman damgasi + rastgele sayi",
@@ -2138,11 +2125,11 @@
         "event": []
       },
       {
-        "id": "24f7de3d-309a-4021-a895-4d8732fe8cea",
+        "id": "ec033221-c827-4d79-b36f-bfee2d8e8b41",
         "name": "04-Data Driven",
         "item": [
           {
-            "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+            "id": "50814154-d6e1-4def-9944-a7218d13398f",
             "name": "DD-01-Verify Login (CSV)",
             "request": {
               "url": {
@@ -2177,7 +2164,7 @@
               {
                 "listen": "prerequest",
                 "script": {
-                  "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                  "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                   "type": "text/javascript",
                   "exec": [
                     "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -2210,19 +2197,22 @@
                     "function cevir(deger) {",
                     "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                     "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                    "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                    "    if (deger === undefined || deger === null) {",
+                    "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                    "    }",
+                    "    return String(deger);",
                     "}",
                     "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                     "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                     "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                   ],
-                  "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                  "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
                 }
               },
               {
                 "listen": "test",
                 "script": {
-                  "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                  "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                   "type": "text/javascript",
                   "exec": [
                     "const veri = pm.iterationData;",
@@ -2264,7 +2254,7 @@
                     "    });",
                     "}"
                   ],
-                  "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                  "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
                 }
               }
             ]
@@ -2273,11 +2263,11 @@
         "event": []
       },
       {
-        "id": "6f810a16-2b57-4a6d-92ba-30e4ba70aa30",
+        "id": "c1403ed6-1725-452f-9293-c2a86fe1aceb",
         "name": "05-Data Driven JSON",
         "item": [
           {
-            "id": "64b70ae0-3577-4f96-a779-fe75d18a5628",
+            "id": "d55b7a03-2d5a-4841-a92e-aa6f6f225e54",
             "name": "DD-02 - Search Product (JSON)",
             "request": {
               "url": {
@@ -2307,7 +2297,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "01cacc88-bfbc-48ac-beef-fb1086a97c66",
+                  "id": "291f05ca-457b-4c71-a5d9-fc7f9b0271b4",
                   "type": "text/javascript",
                   "exec": [
                     "const veri = pm.iterationData;",
@@ -2340,7 +2330,7 @@
       {
         "listen": "test",
         "script": {
-          "id": "66657eb2-3acd-4cbe-90de-307f9c298496",
+          "id": "0f1e8626-be7f-4171-84b8-9f5f3c3f7be5",
           "type": "text/javascript",
           "exec": [
             "const limit = Number(pm.variables.get(\"responseTimeLimit\"));\r",
@@ -2350,7 +2340,7 @@
             "    pm.expect(pm.response.responseTime).to.be.below(limit);\r",
             "});"
           ],
-          "_lastExecutionId": "363f499d-2839-45eb-889b-b5c90399fe2e"
+          "_lastExecutionId": "551eb038-7580-45b9-8a8c-b25bcb75bcc6"
         }
       }
     ],
@@ -2403,7 +2393,7 @@
     }
   },
   "environment": {
-    "id": "0fb3ca2c-fdc1-417d-88db-4d081f74ef39",
+    "id": "9bdeb0d5-feab-4611-8f8e-38a0b3fc501b",
     "values": [
       {
         "type": "any",
@@ -2418,7 +2408,7 @@
     ]
   },
   "globals": {
-    "id": "9cc8a650-5ac6-466a-98bc-ba1f3e72521a",
+    "id": "fc10a231-5ed0-4adf-8676-8baa015fede8",
     "values": []
   },
   "run": {
@@ -2470,10 +2460,10 @@
       }
     },
     "timings": {
-      "responseAverage": 1305.3333333333333,
-      "responseMin": 758,
-      "responseMax": 1915,
-      "responseSd": 367.9287370613439,
+      "responseAverage": 1131.7777777777778,
+      "responseMin": 679,
+      "responseMax": 1872,
+      "responseSd": 322.5329536230981,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -2482,8 +2472,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796640716549,
-      "completed": 1796640729072
+      "started": 1796644056421,
+      "completed": 1796644067321
     },
     "executions": [
       {
@@ -2496,11 +2486,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "d4e8171c-5274-4118-a4d7-c7dbb5459f77",
-          "httpRequestId": "6e4913b0-0d68-41d2-b4a7-ece389027ece"
+          "ref": "babd071e-7452-42a0-ae01-e5793d7a0f8a",
+          "httpRequestId": "4f5749ac-06ea-473b-a1b0-4055fbc7d18f"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -2535,7 +2525,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -2568,19 +2558,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -2622,7 +2615,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -2659,7 +2652,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "e7af8aa5-13ca-4a05-9ee2-6081258f228b",
+              "value": "6eba7f48-4cbc-4fd2-9d96-46bca3ec2806",
               "system": true
             },
             {
@@ -2689,25 +2682,25 @@
             "formdata": [
               {
                 "key": "email",
-                "value": "furkan.dd.1796640716565@example.com",
+                "value": "furkan.dd.1796644056437@example.com",
                 "type": "text"
               },
               {
                 "key": "password",
-                "value": "Test.1796640716565",
+                "value": "Test.1796644056437",
                 "type": "text"
               }
             ]
           }
         },
         "response": {
-          "id": "0e281a8a-ffb1-4405-a03c-b7d2daa7b572",
+          "id": "50e06485-ffb1-42cb-aa21-5e3e89d00c1c",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:51:59 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:39 GMT"
             },
             {
               "key": "Content-Type",
@@ -2739,7 +2732,7 @@
             },
             {
               "key": "allow",
-              "value": "POST, DELETE, GET, OPTIONS, PUT"
+              "value": "POST, PUT, GET, OPTIONS, DELETE"
             },
             {
               "key": "x-powered-by",
@@ -2759,7 +2752,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Ix3AlLqhIIuiVLPV9XfqnYUyuLeZfriH2K%2BW7RROpSMC%2FGDZriiS2kf1RjOxeeywAeeDm6QZ1VHS%2BJNiwN8PBlazXHybCoinyFiWqzsP8Zjw3YIszT26DiFoMthI7RdEL9JG6YM96zIV\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7k8DU1aOJJq9s%2Boydb4emzCats5mVE%2FvMVJbVzWBkJj6V6A%2FWeIuIZPZEcUOl4nqpkFxEbCBzpdxTg4%2B%2BJ9S8yCMpUcyIr0BwPALYOtwSw3f7ZXZ2CY8j5Jg7Ytm1nyArJ16%2B9KsHTU2\"}]}"
             },
             {
               "key": "Nel",
@@ -2767,7 +2760,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662fa6a5a6d19ba-AMS"
+              "value": "a6634bf27c899afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -2828,10 +2821,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 964,
+          "responseTime": 1111,
           "responseSize": 48
         },
-        "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+        "id": "50814154-d6e1-4def-9944-a7218d13398f",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -2865,11 +2858,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "d4e8171c-5274-4118-a4d7-c7dbb5459f77",
-          "httpRequestId": "6e4913b0-0d68-41d2-b4a7-ece389027ece"
+          "ref": "babd071e-7452-42a0-ae01-e5793d7a0f8a",
+          "httpRequestId": "4f5749ac-06ea-473b-a1b0-4055fbc7d18f"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -2904,7 +2897,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -2937,19 +2930,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -2991,7 +2987,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -3028,7 +3024,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "e7af8aa5-13ca-4a05-9ee2-6081258f228b",
+              "value": "6eba7f48-4cbc-4fd2-9d96-46bca3ec2806",
               "system": true
             },
             {
@@ -3058,25 +3054,25 @@
             "formdata": [
               {
                 "key": "email",
-                "value": "furkan.dd.1796640716565@example.com",
+                "value": "furkan.dd.1796644056437@example.com",
                 "type": "text"
               },
               {
                 "key": "password",
-                "value": "Test.1796640716565",
+                "value": "Test.1796644056437",
                 "type": "text"
               }
             ]
           }
         },
         "response": {
-          "id": "0e281a8a-ffb1-4405-a03c-b7d2daa7b572",
+          "id": "50e06485-ffb1-42cb-aa21-5e3e89d00c1c",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:51:59 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:39 GMT"
             },
             {
               "key": "Content-Type",
@@ -3108,7 +3104,7 @@
             },
             {
               "key": "allow",
-              "value": "POST, DELETE, GET, OPTIONS, PUT"
+              "value": "POST, PUT, GET, OPTIONS, DELETE"
             },
             {
               "key": "x-powered-by",
@@ -3128,7 +3124,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Ix3AlLqhIIuiVLPV9XfqnYUyuLeZfriH2K%2BW7RROpSMC%2FGDZriiS2kf1RjOxeeywAeeDm6QZ1VHS%2BJNiwN8PBlazXHybCoinyFiWqzsP8Zjw3YIszT26DiFoMthI7RdEL9JG6YM96zIV\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7k8DU1aOJJq9s%2Boydb4emzCats5mVE%2FvMVJbVzWBkJj6V6A%2FWeIuIZPZEcUOl4nqpkFxEbCBzpdxTg4%2B%2BJ9S8yCMpUcyIr0BwPALYOtwSw3f7ZXZ2CY8j5Jg7Ytm1nyArJ16%2B9KsHTU2\"}]}"
             },
             {
               "key": "Nel",
@@ -3136,7 +3132,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662fa6a5a6d19ba-AMS"
+              "value": "a6634bf27c899afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -3197,10 +3193,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 964,
+          "responseTime": 1111,
           "responseSize": 48
         },
-        "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+        "id": "50814154-d6e1-4def-9944-a7218d13398f",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -3226,16 +3222,16 @@
       },
       {
         "cursor": {
-          "ref": "00d5e1ca-022a-4c2c-996e-0a2c2133c4e9",
+          "ref": "e56d2c30-c5d9-41c0-834a-7e51d0f75699",
           "length": 1,
           "cycles": 6,
           "position": 0,
           "iteration": 1,
           "cr": true,
-          "httpRequestId": "baa2625d-abab-4975-918d-ae076e713276"
+          "httpRequestId": "a8133d48-0e4d-49d6-b796-1385176ad401"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -3270,7 +3266,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -3303,19 +3299,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -3357,7 +3356,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -3394,7 +3393,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "f6ccec3a-fad0-4b36-9664-0aefb593763c",
+              "value": "68282ab4-55bf-40c4-8570-543daf4ea949",
               "system": true
             },
             {
@@ -3424,7 +3423,7 @@
             "formdata": [
               {
                 "key": "email",
-                "value": "furkan.dd.1796640716565@example.com",
+                "value": "furkan.dd.1796644056437@example.com",
                 "type": "text"
               },
               {
@@ -3436,13 +3435,13 @@
           }
         },
         "response": {
-          "id": "11001635-0d96-412c-8546-35c09258a9ba",
+          "id": "d6f9081b-21bc-4c29-b86c-74be202e3972",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:52:00 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:40 GMT"
             },
             {
               "key": "Content-Type",
@@ -3474,7 +3473,7 @@
             },
             {
               "key": "allow",
-              "value": "OPTIONS, PUT, DELETE, POST, GET"
+              "value": "POST, DELETE, GET, OPTIONS, PUT"
             },
             {
               "key": "x-powered-by",
@@ -3494,7 +3493,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=lTSQR1MuWkZ1sQwgIgTYf0dHQQbSGva%2B479qH2pLIUbfNMRVifZkFUPgg%2BoEe4tMWORmn4vICooSGVupqBiD24QmVLBYIj8ozg%2F1lKHYFmNiJodCTR%2BhQuVsOfDfwSIjp%2FJpw7zXGLrq\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=kVgix12YQ7lm%2BOeU5%2Bf8d5jpwfJbsGJQCkwP%2Ft2c3ewe8vPhNnxw4U0hFogiLvyM44o8%2BhYLzmEMBP1drcqkUdHU0LUL1Gtk0oQh1RFrIyRfKFxsxsDlWCM6yg3ruKAkisBcPed7xQxE\"}]}"
             },
             {
               "key": "Nel",
@@ -3506,7 +3505,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662fa715c9e19ba-AMS"
+              "value": "a6634bfa3ed39afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -3570,10 +3569,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 758,
+          "responseTime": 1081,
           "responseSize": 51
         },
-        "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+        "id": "50814154-d6e1-4def-9944-a7218d13398f",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -3599,16 +3598,16 @@
       },
       {
         "cursor": {
-          "ref": "9117a4c5-01e5-48ce-9c18-b525ddc30a1c",
+          "ref": "8b47a9da-e805-4b7c-828c-e7de696d9828",
           "length": 1,
           "cycles": 6,
           "position": 0,
           "iteration": 2,
           "cr": true,
-          "httpRequestId": "d6bce0f7-9bff-44fe-8d5f-a0d6edd7f636"
+          "httpRequestId": "c02cadbc-083d-4b51-87a5-fc123ac746c7"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -3643,7 +3642,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -3676,19 +3675,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -3730,7 +3732,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -3767,7 +3769,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "eba7702e-9619-498d-b641-e06e47587fed",
+              "value": "db406fc4-2cf0-4dc6-9c31-36206238c69b",
               "system": true
             },
             {
@@ -3809,13 +3811,13 @@
           }
         },
         "response": {
-          "id": "e78aef61-16b8-43d5-b68e-772115dd88dc",
+          "id": "60cfd9a6-fce2-4609-b9b6-08811356902d",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:52:01 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:41 GMT"
             },
             {
               "key": "Content-Type",
@@ -3847,7 +3849,7 @@
             },
             {
               "key": "allow",
-              "value": "OPTIONS, PUT, DELETE, POST, GET"
+              "value": "DELETE, PUT, OPTIONS, POST, GET"
             },
             {
               "key": "x-powered-by",
@@ -3867,7 +3869,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=OTEa0mZJN6jTKtJbvyPqPzKYFwcliwihiGilbS427ojniNNaK9io5%2BzJ55GuYz4bVBZRTyCcGkdJuX88dY0lI2almgD4kT3UgKA8dJn3MhbSwBm7PeoqAYj4xyJOST54r0lNRXuaUt6z\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=5sRQUyfqf553m99laf06JZ831rgGb%2BDumFJHIjvH2h%2BrR8H0JoSaNe1r63W281f4VCv7ZkYzaRHNypn3%2FzKEVl5cHU%2FCtjNJWopflngVoEOArJYbwEwpCyC6xcHnesN5REZ1xsI3SMrv\"}]}"
             },
             {
               "key": "Nel",
@@ -3879,7 +3881,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662fa76d81219ba-AMS"
+              "value": "a6634c0188eb9afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -3943,10 +3945,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1152,
+          "responseTime": 679,
           "responseSize": 51
         },
-        "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+        "id": "50814154-d6e1-4def-9944-a7218d13398f",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -3972,16 +3974,16 @@
       },
       {
         "cursor": {
-          "ref": "6b67839b-4a06-47d6-a723-d406c7dd1ca6",
+          "ref": "9b292a85-efde-46f8-b0f2-2c7f68fba5db",
           "length": 1,
           "cycles": 6,
           "position": 0,
           "iteration": 3,
           "cr": true,
-          "httpRequestId": "d2d566bc-20d6-41a2-8f94-dedf74503c95"
+          "httpRequestId": "55bdc8fd-bdaa-4e05-9583-54a0c30d117f"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -4016,7 +4018,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -4049,19 +4051,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -4103,7 +4108,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -4140,7 +4145,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "009b33db-44f9-4687-b5e7-281c64eee95b",
+              "value": "e28092c2-7c0a-4547-9061-573000319c2a",
               "system": true
             },
             {
@@ -4175,20 +4180,20 @@
               },
               {
                 "key": "password",
-                "value": "Test.1796640716565",
+                "value": "Test.1796644056437",
                 "type": "text"
               }
             ]
           }
         },
         "response": {
-          "id": "1822a75b-7ba9-4dc7-832b-76ba1ee5f133",
+          "id": "709829c8-02a4-4fcf-af4e-108ed5e1a08b",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:52:03 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:42 GMT"
             },
             {
               "key": "Content-Type",
@@ -4240,7 +4245,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dRTSLvI45GgZ9kUS%2FkDK%2BpZwNF1n3nQsapZQ9LkEvUYTkV1aiD9GFDwLlDlM%2Fh0PSVv6ODPPB4dzW96zSRRNIeTxS%2BiNpoGQpF1vm98%2BGg%2F%2FU5GNL9oMmwi2LSI4kn207oj9uGg5BWIL\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=UEAiwGzCB5XDcb4mXrUa9wULkadLUVrV5ZVIvEak9Y2GTLrSOAYF6yCcryCgudnPgN6lU1GSUTYssZmc%2BO9Mu0qieaaLzzjg6lxHt%2B8IQe1kZxuz43O6LHfrC%2BUXIPwcIFBonT8dYfOI\"}]}"
             },
             {
               "key": "Nel",
@@ -4252,7 +4257,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662fa7eab4219ba-AMS"
+              "value": "a6634c067de19afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -4316,10 +4321,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1390,
+          "responseTime": 991,
           "responseSize": 51
         },
-        "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+        "id": "50814154-d6e1-4def-9944-a7218d13398f",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -4345,16 +4350,16 @@
       },
       {
         "cursor": {
-          "ref": "95c0fb5c-afef-4391-bae1-e8358831c9a4",
+          "ref": "cf1bb6aa-62af-4118-aebe-890d3934383e",
           "length": 1,
           "cycles": 6,
           "position": 0,
           "iteration": 4,
           "cr": true,
-          "httpRequestId": "cf91f754-9f2a-41c7-adf9-ae99c9a02603"
+          "httpRequestId": "97ffe4d3-e884-4ca5-b232-dc7ee869c5cb"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -4389,7 +4394,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -4422,19 +4427,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -4476,7 +4484,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -4513,7 +4521,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "ffa7889e-f28d-4912-9472-11677339ba1f",
+              "value": "0b0c3061-54cb-47f2-9980-dd22875fe12a",
               "system": true
             },
             {
@@ -4543,7 +4551,7 @@
             "formdata": [
               {
                 "key": "email",
-                "value": "furkan.dd.1796640716565@example.com",
+                "value": "furkan.dd.1796644056437@example.com",
                 "type": "text"
               },
               {
@@ -4555,13 +4563,13 @@
           }
         },
         "response": {
-          "id": "9070aae1-37ff-45fa-bf8e-4a6bae4a2a4a",
+          "id": "05e3b252-fa09-46d2-b093-bb5bb7d580ec",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:52:05 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:43 GMT"
             },
             {
               "key": "Content-Type",
@@ -4613,7 +4621,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zE7oYHX8UVAvrlAXLR%2BkNzih6eRYz3AmBVVvWc8Q0Gh3mFYtAqbHNfuCoqam6oUkwLjFk2U3yzoorqkUSO9FYdftJZT8JVC0M8NUSDHQDLD4jOWZ5ByFUpb13Ahzh5KfbnGUqrrGzW4h\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=4%2BffvRqvFrHGe2E2NaAzS8bCsDDX24CPHPOuu8L6NnyEMq5Qq93rIDCYDqwhaoYC2qFTNwxmwcF6mtqSUuYMscR4nEiTP3iaWqk6yNM%2F6oTj%2FmtVr7X4M5bbMzneYcrh4J%2F9%2BWNMwkAa\"}]}"
             },
             {
               "key": "Nel",
@@ -4625,7 +4633,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662fa882e8819ba-AMS"
+              "value": "a6634c0d2b649afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -4689,10 +4697,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1915,
+          "responseTime": 1309,
           "responseSize": 51
         },
-        "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+        "id": "50814154-d6e1-4def-9944-a7218d13398f",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -4718,18 +4726,18 @@
       },
       {
         "cursor": {
-          "ref": "315996fb-6f49-417c-9ad0-6c60f524da18",
+          "ref": "e409c0ec-3507-4b9e-abc8-489b0142e6e3",
           "length": 1,
           "cycles": 6,
           "position": 0,
           "iteration": 5,
           "cr": true,
-          "httpRequestId": "a300bc94-c8bf-44d5-9291-0f92964e29b5",
-          "scriptId": "8c155217-40f6-47a3-9233-7a4e3967bb77",
-          "execution": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+          "httpRequestId": "4dc7935f-f471-4ebe-a9a5-1459a3e63c59",
+          "scriptId": "095e0fc6-54bd-4761-8a18-68802a2863da",
+          "execution": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -4764,7 +4772,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -4797,19 +4805,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -4851,7 +4862,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -4888,7 +4899,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "09bd42a9-5f0c-47d4-931c-e295a8830e30",
+              "value": "19806f84-3f70-4cd8-a9dd-e70b9d977a0f",
               "system": true
             },
             {
@@ -4918,23 +4929,23 @@
             "formdata": [
               {
                 "key": "email",
-                "value": "furkan.dd.1796640716565@example.com"
+                "value": "furkan.dd.1796644056437@example.com"
               },
               {
                 "key": "password",
-                "value": "Test.1796640716565"
+                "value": "Test.1796644056437"
               }
             ]
           }
         },
         "response": {
-          "id": "9b6bf05c-f359-4e2d-9db3-455048630127",
+          "id": "827072d6-f821-4892-9370-63e026cc1d6f",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:52:08 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:46 GMT"
             },
             {
               "key": "Content-Type",
@@ -4966,7 +4977,7 @@
             },
             {
               "key": "allow",
-              "value": "DELETE, PUT, OPTIONS, POST, GET"
+              "value": "POST, DELETE, GET, OPTIONS, PUT"
             },
             {
               "key": "x-powered-by",
@@ -4986,7 +4997,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=AMdLUDaAgtIt2TvU41sbLeneFjIog5vW0HGlwahQJ8opyYzBAgiBx4vvo9XbGM%2FlgogKIDg0GnDp5mS2q6pYxfpXv4iCQxaUgGiwQKpAQ8p1W%2BH7DsLpbHALoTta2AYyUPfeBV01KkhW\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7Dtw4YGLophuLbDmpO6ohPszVQ356VsbrlzUMwC3kB6eH8hDGeGlzfORBe%2FZUrraz%2B5pBcikCC24xiZfjYLzolQYpaLoPvaxqrSKJZnRVyLwlWhyNhrXZeystdQMPDT83BGzH0aFMDXv\"}]}"
             },
             {
               "key": "Nel",
@@ -4998,7 +5009,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662faa3187c19ba-AMS"
+              "value": "a6634c24aa2f9afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -5062,10 +5073,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1502,
+          "responseTime": 865,
           "responseSize": 51
         },
-        "id": "34d56b5e-ebc0-4e8c-9a8e-7042ced1ab58",
+        "id": "e28e1e3a-7576-4dd3-974a-01ced21696c6",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -5099,18 +5110,18 @@
       },
       {
         "cursor": {
-          "ref": "315996fb-6f49-417c-9ad0-6c60f524da18",
+          "ref": "e409c0ec-3507-4b9e-abc8-489b0142e6e3",
           "length": 1,
           "cycles": 6,
           "position": 0,
           "iteration": 5,
           "cr": true,
-          "httpRequestId": "a300bc94-c8bf-44d5-9291-0f92964e29b5",
-          "scriptId": "8c155217-40f6-47a3-9233-7a4e3967bb77",
-          "execution": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+          "httpRequestId": "4dc7935f-f471-4ebe-a9a5-1459a3e63c59",
+          "scriptId": "095e0fc6-54bd-4761-8a18-68802a2863da",
+          "execution": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -5145,7 +5156,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -5178,19 +5189,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -5232,7 +5246,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -5269,7 +5283,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "09bd42a9-5f0c-47d4-931c-e295a8830e30",
+              "value": "19806f84-3f70-4cd8-a9dd-e70b9d977a0f",
               "system": true
             },
             {
@@ -5299,23 +5313,23 @@
             "formdata": [
               {
                 "key": "email",
-                "value": "furkan.dd.1796640716565@example.com"
+                "value": "furkan.dd.1796644056437@example.com"
               },
               {
                 "key": "password",
-                "value": "Test.1796640716565"
+                "value": "Test.1796644056437"
               }
             ]
           }
         },
         "response": {
-          "id": "9b6bf05c-f359-4e2d-9db3-455048630127",
+          "id": "827072d6-f821-4892-9370-63e026cc1d6f",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:52:08 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:46 GMT"
             },
             {
               "key": "Content-Type",
@@ -5347,7 +5361,7 @@
             },
             {
               "key": "allow",
-              "value": "DELETE, PUT, OPTIONS, POST, GET"
+              "value": "POST, DELETE, GET, OPTIONS, PUT"
             },
             {
               "key": "x-powered-by",
@@ -5367,7 +5381,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=AMdLUDaAgtIt2TvU41sbLeneFjIog5vW0HGlwahQJ8opyYzBAgiBx4vvo9XbGM%2FlgogKIDg0GnDp5mS2q6pYxfpXv4iCQxaUgGiwQKpAQ8p1W%2BH7DsLpbHALoTta2AYyUPfeBV01KkhW\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7Dtw4YGLophuLbDmpO6ohPszVQ356VsbrlzUMwC3kB6eH8hDGeGlzfORBe%2FZUrraz%2B5pBcikCC24xiZfjYLzolQYpaLoPvaxqrSKJZnRVyLwlWhyNhrXZeystdQMPDT83BGzH0aFMDXv\"}]}"
             },
             {
               "key": "Nel",
@@ -5379,7 +5393,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662faa3187c19ba-AMS"
+              "value": "a6634c24aa2f9afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -5443,10 +5457,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1502,
+          "responseTime": 865,
           "responseSize": 51
         },
-        "id": "34d56b5e-ebc0-4e8c-9a8e-7042ced1ab58",
+        "id": "e28e1e3a-7576-4dd3-974a-01ced21696c6",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",
@@ -5480,18 +5494,18 @@
       },
       {
         "cursor": {
-          "ref": "315996fb-6f49-417c-9ad0-6c60f524da18",
+          "ref": "e409c0ec-3507-4b9e-abc8-489b0142e6e3",
           "length": 1,
           "cycles": 6,
           "position": 0,
           "iteration": 5,
           "cr": true,
-          "httpRequestId": "a300bc94-c8bf-44d5-9291-0f92964e29b5",
-          "scriptId": "8c155217-40f6-47a3-9233-7a4e3967bb77",
-          "execution": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+          "httpRequestId": "4dc7935f-f471-4ebe-a9a5-1459a3e63c59",
+          "scriptId": "095e0fc6-54bd-4761-8a18-68802a2863da",
+          "execution": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
         },
         "item": {
-          "id": "2dc9a96c-2577-44a7-9a7a-a4bf6036b892",
+          "id": "50814154-d6e1-4def-9944-a7218d13398f",
           "name": "DD-01-Verify Login (CSV)",
           "request": {
             "url": {
@@ -5526,7 +5540,7 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "2205ff0a-9464-4cc7-968d-bdb4bb1eea82",
+                "id": "5a995d5d-a04d-47cf-8c5a-05213aaa23a9",
                 "type": "text/javascript",
                 "exec": [
                   "// On kosul: ilk iterasyonda gecerli kullaniciyi olustur",
@@ -5559,19 +5573,22 @@
                   "function cevir(deger) {",
                   "    if (deger === \"<GECERLI_EMAIL>\") return pm.collectionVariables.get(\"ddEmail\");",
                   "    if (deger === \"<GECERLI_SIFRE>\") return pm.collectionVariables.get(\"ddSifre\");",
-                  "    return deger === undefined || deger === null ? \"\" : String(deger);",
+                  "    if (deger === undefined || deger === null) {",
+                  "        throw new Error(\"Veri dosyasinda beklenen sutun yok veya bos degil, eksik: \" + JSON.stringify(deger));",
+                  "    }",
+                  "    return String(deger);",
                   "}",
                   "pm.variables.set(\"loginEmail\", cevir(pm.iterationData.get(\"email\")));",
                   "pm.variables.set(\"loginPassword\", cevir(pm.iterationData.get(\"password\")));",
                   "console.log(\"DD gonderilen:\", pm.variables.get(\"loginEmail\"), \"|\", pm.variables.get(\"loginPassword\"));"
                 ],
-                "_lastExecutionId": "95a40e1e-525e-42cb-abfa-e9fd90e9433d"
+                "_lastExecutionId": "eece7f53-39e3-415e-8123-3f4b3576646f"
               }
             },
             {
               "listen": "test",
               "script": {
-                "id": "8c155217-40f6-47a3-9233-7a4e3967bb77",
+                "id": "095e0fc6-54bd-4761-8a18-68802a2863da",
                 "type": "text/javascript",
                 "exec": [
                   "const veri = pm.iterationData;",
@@ -5613,7 +5630,7 @@
                   "    });",
                   "}"
                 ],
-                "_lastExecutionId": "1e2c17a5-5b69-4735-a60a-aa906f4715f4"
+                "_lastExecutionId": "e51b2570-ec54-4313-a8c1-4eb6249cb6fd"
               }
             }
           ]
@@ -5650,7 +5667,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "09bd42a9-5f0c-47d4-931c-e295a8830e30",
+              "value": "19806f84-3f70-4cd8-a9dd-e70b9d977a0f",
               "system": true
             },
             {
@@ -5680,23 +5697,23 @@
             "formdata": [
               {
                 "key": "email",
-                "value": "furkan.dd.1796640716565@example.com"
+                "value": "furkan.dd.1796644056437@example.com"
               },
               {
                 "key": "password",
-                "value": "Test.1796640716565"
+                "value": "Test.1796644056437"
               }
             ]
           }
         },
         "response": {
-          "id": "9b6bf05c-f359-4e2d-9db3-455048630127",
+          "id": "827072d6-f821-4892-9370-63e026cc1d6f",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Mon, 07 Dec 2026 10:52:08 GMT"
+              "value": "Mon, 07 Dec 2026 11:47:46 GMT"
             },
             {
               "key": "Content-Type",
@@ -5728,7 +5745,7 @@
             },
             {
               "key": "allow",
-              "value": "DELETE, PUT, OPTIONS, POST, GET"
+              "value": "POST, DELETE, GET, OPTIONS, PUT"
             },
             {
               "key": "x-powered-by",
@@ -5748,7 +5765,7 @@
             },
             {
               "key": "Report-To",
-              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=AMdLUDaAgtIt2TvU41sbLeneFjIog5vW0HGlwahQJ8opyYzBAgiBx4vvo9XbGM%2FlgogKIDg0GnDp5mS2q6pYxfpXv4iCQxaUgGiwQKpAQ8p1W%2BH7DsLpbHALoTta2AYyUPfeBV01KkhW\"}]}"
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7Dtw4YGLophuLbDmpO6ohPszVQ356VsbrlzUMwC3kB6eH8hDGeGlzfORBe%2FZUrraz%2B5pBcikCC24xiZfjYLzolQYpaLoPvaxqrSKJZnRVyLwlWhyNhrXZeystdQMPDT83BGzH0aFMDXv\"}]}"
             },
             {
               "key": "Nel",
@@ -5760,7 +5777,7 @@
             },
             {
               "key": "CF-RAY",
-              "value": "a662faa3187c19ba-AMS"
+              "value": "a6634c24aa2f9afc-AMS"
             },
             {
               "key": "alt-svc",
@@ -5824,10 +5841,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1502,
+          "responseTime": 865,
           "responseSize": 51
         },
-        "id": "34d56b5e-ebc0-4e8c-9a8e-7042ced1ab58",
+        "id": "e28e1e3a-7576-4dd3-974a-01ced21696c6",
         "assertions": [
           {
             "assertion": "Yanit suresi responseTimeLimit (3000 ms) altinda",

@@ -1761,7 +1761,10 @@
                 "type": "text/javascript",
                 "exec": [
                   "console.log(\"08 gercek sonuc | HTTP:\", pm.response.code);",
-                  "pm.test(\"08: silinen kayda erisilemiyor (HTTP 200 degil)\", () => pm.expect(pm.response.code).to.not.eql(200));"
+                  "pm.test(\"08: silinen kayda erisilemiyor (HTTP 404, 'Not Found')\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.text()).to.eql(\"Not Found\");",
+                  "});"
                 ]
               }
             }
