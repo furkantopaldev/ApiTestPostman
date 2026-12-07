@@ -76,6 +76,13 @@ HTTP 200. Rezervasyon olusturuluyor ve fiyat `null` kaydediliyor:
 |---|---|---|
 | 2 Aralik 2026 | Postman, 2 kez | Iki seferde de olusturuldu (bookingid 2643 ve 4505), totalprice null |
 | 4 Aralik 2026 | Newman, 3 art arda kosu | Uc kosuda da ayni davranis; RB-N10 her kosuda fail (ornek: bookingid 2377) |
+| 7 Aralik 2026 | Postman ve Newman, 3 art arda kosu | Her kosuda kayit olustu; GET ile sorgulanan kalici kayitta da totalprice null (ornek: bookingid 4629, 1323) |
+
+## Kalici durumun dogrulanmasi (7 Aralik 2026)
+
+RB-N10, kayit olustugunda yanitla yetinmeden kaydi `GET /booking/:id` ile tekrar sorguluyor. Kalici kayitta da `"totalprice": null` donuyor; yani deger yalnizca yanitta degil, sunucuda da null olarak saklaniyor. Ardindan yalnizca bu kayit siliniyor; silme, dogrulama fail olsa da calisiyor ve ayri bir test olarak raporlaniyor.
+
+RB-N10'un 7 Aralik revizyonundaki beklentileri: HTTP 400 (gercek: 200), yanitta bookingid yok (gercek: var), kalici kayitta totalprice Number (gercek: null). Ucu de Fail.
 
 ## Etkisi
 
@@ -85,7 +92,7 @@ HTTP 200. Rezervasyon olusturuluyor ve fiyat `null` kaydediliyor:
 ## Kanit
 
 - `reports/RB-kosu-1.html`, `RB-kosu-2.html`, `RB-kosu-3.html` (ve ayni adli JSON raporlar): RB-N10 assertion hatasi ve yanit
-- `documentation/test-case-listesi.md`: RB-N10 satiri
+- `documentation/test-case-listesi.md`: RB-N10 satiri ve 6. bolum
 
 ## Temizlik
 

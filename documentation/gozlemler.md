@@ -164,10 +164,10 @@ Yorum:
 Yorum:
 
 - Yetki bilgisi hic gonderilmediginde de, gecersiz token gonderildiginde de ayni kod (403) donuyor; 401 hic gorulmedi.
-- Yaygin kullanimda 401 "kimlik dogrulanamadi (yetki bilgisi yok ya da gecersiz)", 403 "kimlik biliniyor ama bu isleme izin yok" anlamina gelir. RB bu ayrimi yapmiyor. Dokumanda kural tanimli olmadigi icin bunu bug olarak raporlamiyorum; testler kod beklemeden "2xx degil ve kayit degismedi" kontrolu yapiyor.
+- Yaygin kullanimda 401 "kimlik dogrulanamadi (yetki bilgisi yok ya da gecersiz)", 403 "kimlik biliniyor ama bu isleme izin yok" anlamina gelir. RB bu ayrimi yapmiyor. Dokumanda kural tanimli olmadigi icin bunu bug olarak raporlamiyorum. (Revizyon 7 Aralik: Testler artik kesin olarak 403 ve "Forbidden" bekliyor; once "2xx degil" kontrolu yapiliyordu.)
 - Bu gozlem hafta sonu ozetindeki "401 ile 403 farki" sorusu icin kullanilacak.
 
-## G-11: Restful Booker zorunlu alan eksik oldugunda 500 donduruyor
+## G-11: Restful Booker zorunlu alan eksik oldugunda 500 donduruyor (7 Aralik: BUG-002)
 
 | Alan | Bilgi |
 |---|---|
@@ -179,7 +179,8 @@ Yorum:
 Yorum:
 
 - Islem beklendigi gibi gerceklesmedi, test Pass.
-- Ancak eksik girdi icin "sunucu hatasi" (5xx) donmesi dikkat cekici; yaygin kullanimda istemci kaynakli hatalar 4xx ile bildirilir. Dokumanda kural olmadigi icin bug olarak raporlamiyorum.
+- Ancak eksik girdi icin "sunucu hatasi" (5xx) donmesi dikkat cekici; yaygin kullanimda istemci kaynakli hatalar 4xx ile bildirilir. Dokumanda kural olmadigi icin ilk degerlendirmede bug olarak raporlamamistim.
+- Revizyon (7 Aralik 2026): 6. hafta odevi "sunucu hatasini beklenen validasyon hatasi olarak kabul etme" diyor. RB-N09 artik HTTP 400 bekliyor ve Fail. 7 Aralik'taki 3 kosuda da HTTP 500 "Internal Server Error" dondu. Bulgu BUG-002 olarak raporlandi (`bug-raporu-BUG-002.md`).
 
 ## G-12: Restful Booker gecersiz tipteki totalprice ile rezervasyon olusturuyor ve degeri null kaydediyor (dokumanla celisiyor)
 
@@ -195,7 +196,8 @@ Yorum:
 Yorum:
 
 - Sunucu gecersiz degeri reddetmek yerine kabul ediyor ve sessizce null'a ceviriyor; istemciye hata bildirilmiyor, fiyat bilgisi kayboluyor.
-- Dokumanda tipi Number olarak tanimlanan bir alana uymayan veri kabul edildigi icin bu, dokumanla celisen bir davranis. Teslim icin "dogrulanmis bug adayi" olarak raporlanacak; mentor ile degerlendirilecek.
+- Dokumanda tipi Number olarak tanimlanan bir alana uymayan veri kabul edildigi icin bu, dokumanla celisen bir davranis. BUG-001 olarak raporlandi.
+- Revizyon (7 Aralik 2026): RB-N10 olusan kaydin kalici durumunu GET ile de kontrol ediyor; kalici kayitta da `totalprice: null`. 7 Aralik'taki 3 kosuda ayni sonuc. Olusan kayitlar her seferinde silindi (201).
 - RB-N10 Fail olarak kaydedildi; beklenen sonuc degistirilmedi.
 
 ## G-13: Restful Booker hatali giriste de HTTP 200 donuyor
@@ -210,6 +212,23 @@ Yorum:
 
 - Automation Exercise'teki G-01'e benzer sekilde hata sonucu HTTP kodunda degil body'de bildiriliyor.
 - Yalnizca HTTP 200 kontrol eden bir test burada yanlislikla gecerdi; RB-N01 bu yuzden token alaninin yoklugunu da kontrol ediyor.
+
+## G-14: Automation Exercise aralikli olarak JSON yerine HTML sayfa donduruyor (7 Aralik)
+
+| Alan | Bilgi |
+|---|---|
+| Tarih | 7 Aralik 2026, yaklasik 13:55 - 14:00 |
+| Kosu | Newman, AE `01 - Bagimsiz Testler` + `02 - E2E Akis` |
+| Kesintili kosu A | AE-P08'in temizlik istegi, AE-N08 ve AE-N02 HTML sayfa aldi (`Unexpected token '<'`). Kosu 49 s surdu (normalde ~20-28 s), ortalama yanit 1162 ms. |
+| Kesintili kosu B | AE-E2E-03 HTML sayfa aldi; script JSON okuyamadi. |
+| Diger kosular | Yalnizca beklenen AE-P05 fail'i |
+
+Yorum:
+
+- HTML yanitin HTTP durum kodu bu kosularda kaydedilmedi. G-06 ve G-08 ile ayni turden, sunucu tarafli gecici bir sorun olmasi muhtemel; kok nedeni kanitlanmadi.
+- Bu hatalar gercek bulgulardan ayri olarak "servis kesintisi" sinifinda kaydedildi; beklenen sonuclar degistirilmedi.
+- Kesintili kosu A'da AE-P08'in temizlik istegi HTML aldigi icin o testin olusturdugu test kullanicisi silinemedi ve sitede kaldi. Temizlik hatasi raporda ayri bir assertion olarak gorundu (gizlenmedi). Kullanici, sonraki kosular her seferinde yeni e-posta urettigi icin testleri etkilemez.
+- Kesintili kosu B'de AE-E2E-03'un script'i JSON okuyamadan coktugu icin "basarisizsa silmeye atla" satirina ulasilmadi; akis normal sirayla devam etti ve kullanici 06. adimda silindi. Otomasyon projesinde cleanup'in her durumda (finally/teardown) calismasi bu yuzden onemli.
 
 ---
 

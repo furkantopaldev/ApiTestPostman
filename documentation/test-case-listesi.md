@@ -21,6 +21,9 @@ Kaynaklar: `endpoint-tablolari.md`, `api-uygunluk-analizi.md`, `Test_Case_Son_Su
 | CIK | Dokumandan cikarim (dokumandaki ifade veya alan tanimlarindan turetildi). Gercek istekle teyit edilecek. |
 | MAN | 2. haftadaki manuel case'in beklenen sonucundan alindi; API dokumaninda tanimli degil. |
 | VAR | Test varsayimi. Dokumanda tanimli degil; yalnizca "islem gerceklesmemeli" beklenir. Donen kod ve mesaj gozlenip kaydedilir. Resmi gereksinim olarak sunulmaz. |
+| GRK | Gerekcelendirilmis gereksinim (7 Aralik revizyonu). Dokuman kodu tanimlamiyor; beklenen kod ve icerik HTTP anlamina (403 yetkisiz, 404 bulunamadi, 4xx istemci hatasi) ve tekrarlanabilir gozleme dayanarak kesinlestirildi. Gerekce her satirda yazili. |
+
+Revizyon notu (7 Aralik 2026): 6. hafta odevindeki geri bildirim uzerine, herhangi bir hata kodunu basari kabul eden VAR beklentileri ("2xx degil", "200 degil", "5xx degil") kesin kod ve icerikle (GRK) degistirildi. Onceki beklentiler ilgili satirlarda "Onceki:" notuyla korunmustur. Ayrintilar 6. bolumde.
 
 ---
 
@@ -35,8 +38,8 @@ Base URL: `{{baseUrl}}` = `https://automationexercise.com/api`
 | AE-P01 | PROD-001 | /productsList | GET | - | - | responseCode 200; `products` bos olmayan bir dizi; her urunde id, name, price, brand, category alanlari var | DOK | Gun 3: HTTP 200, responseCode 200, products dizisi dolu, alan tipleri beklenenle ayni ; JSON Schema dogrulamasi gecti | Pass |
 | AE-P02 | - | /brandsList | GET | - | - | responseCode 200; `brands` bos olmayan bir dizi | DOK | Gun 3: HTTP 200, responseCode 200, brands dizisi dolu | Pass |
 | AE-P03 | PROD-003 | /searchProduct | POST | - | search_product=jeans | responseCode 200; listede Soft Stretch Jeans, Regular Fit Straight Jeans ve Grunt Blue Slim Fit Jeans var | DOK + MAN | Gun 3: HTTP 200, responseCode 200, uc jeans urunu listede (ilk denemede body'de eski deger kaldigi icin yanlis veriyle gonderildi; duzeltilip tekrar calistirildi) ; JSON Schema dogrulamasi gecti | Pass |
-| AE-P04 | PROD-004 | /searchProduct | POST | - | search_product=JEANS ve JeAnS | responseCode 200; donen urun listesi AE-P03 (jeans) ile ayni | MAN | Gun 3: JEANS, jeans ve JeAnS ayni urun ID'lerini dondurdu; liste bos degil | Pass |
-| AE-P05 | PROD-005 | /searchProduct | POST | - | search_product=top | responseCode 200; donen her urunun adinda "top" geciyor (buyuk/kucuk harf duyarsiz) | MAN | Gun 3: HTTP 200, responseCode 200; adinda "top" gecmeyen 2 urun dondu (ID 18 ve 24). Bkz. gozlemler.md G-05 | Fail |
+| AE-P04 | PROD-004 | /searchProduct | POST | - | search_product=JEANS ve JeAnS | responseCode 200; donen urun listesi AE-P03 (jeans) ile ayni; yanitta products alani var ve dizi (7 Aralik eklendi) | MAN | Gun 3: JEANS, jeans ve JeAnS ayni urun ID'lerini dondurdu; liste bos degil. 7 Aralik: products alan kontrolu eklendi, gecti | Pass |
+| AE-P05 | PROD-005 | /searchProduct | POST | - | search_product=top | responseCode 200; donen her urunun adinda "top" geciyor (buyuk/kucuk harf duyarsiz); yanitta products alani var ve dizi (7 Aralik eklendi) | MAN | Gun 3: HTTP 200, responseCode 200; adinda "top" gecmeyen 2 urun dondu (ID 18 ve 24). Bkz. gozlemler.md G-05. 7 Aralik: products alan kontrolu gecti; 'top' kontrolu yine Fail | Fail |
 | AE-P06 | AUTH-001 | /createAccount | POST | E-posta daha once kayitli degil | Dinamik benzersiz e-posta ve kullanici bilgileri | responseCode 201; mesaj "User created!" | DOK | Gun 3: HTTP 200, responseCode 201, "User created!"; temizlik adiminda kullanici silindi (responseCode 200) | Pass |
 | AE-P07 | AUTH-013 | /verifyLogin | POST | Kullanici olusturulmus (AE-P06 ile ayni yontem) | Olusturulan e-posta ve sifre | responseCode 200; mesaj "User exists!" | DOK | Gun 4 (2 Aralik): HTTP 200, responseCode 200, "User exists!"; on kosul ve temizlik basarili | Pass |
 | AE-P08 | - | /getUserDetailByEmail | GET | Kullanici olusturulmus | query: email=olusturulan e-posta | responseCode 200; donen kullanicinin e-posta, ad ve diger bilgileri gonderilenle ayni | DOK + CIK | Gun 4: HTTP 200, responseCode 200; donen user.email ve user.name gonderilenle ayni | Pass |
@@ -56,7 +59,7 @@ Base URL: `{{baseUrl}}` = `https://automationexercise.com/api`
 | AE-N07 | - | /verifyLogin | DELETE | - | - | responseCode 405; mesaj "This request method is not supported." | DOK | Gun 3: HTTP 200, responseCode 405, mesaj dokumanla ayni | Pass |
 | AE-N08 | AUTH-015 | /verifyLogin | POST | E-posta kayitli degil | Dinamik, kayitli olmayan e-posta ve herhangi bir sifre | responseCode 404; mesaj "User not found!" | DOK | Gun 3: HTTP 200, responseCode 404, "User not found!" | Pass |
 | AE-N09 | AUTH-014 | /verifyLogin | POST | Kullanici olusturulmus | Olusturulan e-posta, yanlis sifre | responseCode 404; mesaj "User not found!" | CIK (dokumandaki "invalid details" senaryosu) | Gun 4: HTTP 200, responseCode 404, "User not found!" (cikarim dogrulandi). Ilk calistirmada klasordeki on kosul (createAccount) basarisiz oldu, nedeni kanitlanmadi; o calistirma gecerli sayilmadi. Sonraki 5 art arda calistirmada on kosul, test ve temizlik basarili | Pass |
-| AE-N10 | AUTH-002 | /createAccount | POST | Kullanici olusturulmus | Ayni e-postayla ikinci kayit istegi | responseCode 201 degil; mesaj "User created!" degil. Donen kod ve mesaj kaydedilecek | VAR | Gun 4: HTTP 200, responseCode 400, mesaj "Email already exists!"; ikinci kayit olusmadi | Pass |
+| AE-N10 | AUTH-002 | /createAccount | POST | Kullanici olusturulmus | Ayni e-postayla ikinci kayit istegi | responseCode 400; mesaj "Email already exists!" (ikinci kayit olusmuyor). Onceki: "responseCode 201 degil; mesaj User created! degil" | GRK (cakisan kayit istemci hatasidir; Gun 4 ve 7 Aralik gozlemi) | Gun 4: HTTP 200, responseCode 400, mesaj "Email already exists!"; ikinci kayit olusmadi. 7 Aralik: kesin beklentiyle gecti | Pass |
 
 ---
 
@@ -74,7 +77,7 @@ Restful Booker icin 2. haftada manuel case yok; case'ler yalnizca API dokumanind
 | RB-P03 | /booking | GET | - | - | HTTP 200; her elemaninda Number tipinde `bookingid` olan bir dizi | DOK | Gun 4: HTTP 200; JSON Schema dogrulamasi gecti (her eleman integer tipinde bookingid). Ilk denemede AE -Test environment'i secili kaldigi icin istek AE sunucusuna gitti (404, HTML); RB-Test secilip tekrar calistirildi | Pass |
 | RB-P04 | /booking?firstname=...&lastname=... | GET | Kendi rezervasyonum olusturulmus | Olusturdugum kaydin dinamik ad ve soyadi | HTTP 200; donen dizide kendi `bookingid` degerim var | DOK | Gun 4: HTTP 200; ad-soyad filtresi sonucunda kendi bookingId'im var | Pass |
 | RB-P05 | /booking | POST | - | Dinamik ad, soyad, fiyat, tarihler | HTTP 200; `bookingid` Number; `booking` icindeki her alan gonderilenle ayni | DOK | Gun 4: HTTP 200, bookingid number, donen booking gonderilenle ayni; olusturulan kayit test sonunda silindi (201) | Pass |
-| RB-P06 | /booking/:id | GET | Kendi rezervasyonum olusturulmus | Path: kendi bookingId | HTTP 200; donen alanlar olusturma sirasinda gonderilenle ayni | DOK | Gun 4: HTTP 200; donen rezervasyon gonderilenle birebir ayni (ilk denemede RB 503 dondu, bkz. G-09) | Pass |
+| RB-P06 | /booking/:id | GET | Kendi rezervasyonum olusturulmus | Path: kendi bookingId | HTTP 200; donen alanlar olusturma sirasinda gonderilenle ayni; Content-Type application/json (7 Aralik eklendi) | DOK | Gun 4: HTTP 200; donen rezervasyon gonderilenle birebir ayni (ilk denemede RB 503 dondu, bkz. G-09). 7 Aralik: Content-Type kontrolu eklendi, gecti | Pass |
 | RB-P07 | /booking/:id | PUT | Kendi rezervasyonum ve token mevcut | Header: Cookie token; tum alanlar yeni degerlerle | HTTP 200; donen tum alanlar gonderilen yeni degerlerle ayni | DOK | Gun 4: HTTP 200; donen alanlar gonderilenle ayni (ilk denemelerde header adi `Cookie` yerine `token` girildigi icin 403, body bos gittigi icin 400 alindi; kurulum hatasi duzeltildi) | Pass |
 | RB-P08 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Basic Auth (environment degiskenlerinden); tum alanlar yeni degerlerle | HTTP 200; donen alanlar gonderilenle ayni (Cookie yerine Authorization header'i ile) | DOK | Gun 4: HTTP 200; donen alanlar gonderilenle ayni | Pass |
 | RB-P09 | /booking/:id | PATCH | Kendi rezervasyonum ve token mevcut | Yalnizca firstname ve totalprice | HTTP 200; degisen alanlar yeni degerde, digerleri onceki degerinde | DOK | Gun 4: HTTP 200; firstname ve totalprice degisti, diger alanlar korundu. Ayni kismi body PUT ile gonderildiginde 400 dondu (PUT/PATCH farki) | Pass |
@@ -84,16 +87,16 @@ Restful Booker icin 2. haftada manuel case yok; case'ler yalnizca API dokumanind
 
 | ID | Endpoint | Metot | On kosul | Test verisi | Beklenen sonuc | Kaynak | Gercek sonuc | Durum |
 |---|---|---|---|---|---|---|---|---|
-| RB-N01 | /auth | POST | - | Gecerli username, yanlis password | Yanitta `token` alani yok. Donen kod ve mesaj kaydedilecek | VAR | Gun 4: HTTP 200, body {"reason":"Bad credentials"}; token uretilmedi (bkz. G-13) | Pass |
-| RB-N02 | /auth | GET | - | - | Token uretilmiyor. Donen kod ve mesaj kaydedilecek (yanlis HTTP metodu) | VAR | Gun 4: HTTP 404; token uretilmedi | Pass |
-| RB-N03 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie ve Authorization header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); ardindan GET ile kaydin degismedigi dogrulaniyor | DOK (header'lardan en az biri gerekli) + VAR (donen kod) | Gun 4: HTTP 403, body "Forbidden"; GET ile kaydin degismedigi dogrulandi; temizlik 201 (ilk denemelerde body Text olarak ve kopyalanan gecerli Cookie header'i ile gitti; kurulum hatasi duzeltildi) | Pass |
-| RB-N04 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie: token=gecersiz-bir-deger | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | VAR | Gun 4: HTTP 403, body "Forbidden"; kayit degismedi; temizlik 201 | Pass |
-| RB-N05 | /booking/:id | PATCH | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); kayit degismiyor | DOK + VAR | Gun 4: HTTP 403, body "Forbidden"; kayit degismedi; temizlik 201 (ilk denemelerde yanlis body degiskeni ve kopyalanan gecerli Cookie header'i ile gitti; duzeltildi) | Pass |
-| RB-N06 | /booking/:id | DELETE | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | Islem reddediliyor (HTTP 2xx degil); GET ile kaydin hala var oldugu dogrulaniyor | DOK + VAR | Gun 4: HTTP 403, body "Forbidden"; GET ile kaydin hala var ve degismemis oldugu dogrulandi; temizlik 201 | Pass |
-| RB-N07 | /booking/:id | GET | Kendi olusturup sildigim bir rezervasyon | Path: silinmis kendi bookingId | Kayit donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR (PDF E2E adim 8 ile ayni beklenti) | Gun 4: HTTP 404; silinen kendi rezervasyonum donmedi | Pass |
-| RB-N08 | /booking/:id | GET | - | Path: abc (sayi olmayan ID) | Rezervasyon donmuyor (HTTP 200 degil). Donen kod kaydedilecek | VAR | Gun 4: HTTP 404; rezervasyon donmedi | Pass |
-| RB-N09 | /booking | POST | - | `firstname` alani gonderilmez, diger alanlar gecerli | Rezervasyon olusturulmuyor (yanitta `bookingid` yok). Donen kod kaydedilecek | CIK (dokumanda alan "opsiyonel" isaretli degil) + VAR (donen kod) | Gun 4: HTTP 500; rezervasyon olusturulmadi (bkz. G-11) | Pass |
-| RB-N10 | /booking | POST | - | totalprice = "abc" (Number yerine String) | Rezervasyon olusturulmuyor ya da totalprice Number olarak kaydedilmiyor. Donen kod ve kayit kaydedilecek | CIK (dokumanda totalprice tipi Number) + VAR | Gun 4: HTTP 200; rezervasyon OLUSTURULDU, totalprice null olarak kaydedildi (bkz. G-12). Olusan kayit test icinde silindi (201) | Fail |
+| RB-N01 | /auth | POST | - | Gecerli username, yanlis password | HTTP 200; body `reason` = "Bad credentials"; token yok. Onceki: "5xx degil; token yok" | GRK (G-13, tekrarlanabilir gozlem) | Gun 4: HTTP 200, body {"reason":"Bad credentials"}; token uretilmedi (bkz. G-13). 7 Aralik: kesin beklentiyle gecti; JSON parse varsayilan degerle gizlenmiyor | Pass |
+| RB-N02 | /auth | GET | - | - | HTTP 404; body "Not Found". Onceki: "5xx degil; token yok" | GRK (404: endpoint bu metotla yok) | Gun 4: HTTP 404; token uretilmedi. 7 Aralik: kesin beklentiyle gecti | Pass |
+| RB-N03 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie ve Authorization header'i gonderilmez | HTTP 403; body "Forbidden"; GET ile kaydin degismedigi dogrulaniyor; temizlik. Onceki: "HTTP 2xx degil" | DOK (yetki header'i gerekli) + GRK (403: yetkisiz istek; G-10) | Gun 4: HTTP 403, body "Forbidden"; GET ile kaydin degismedigi dogrulandi; temizlik 201 (ilk denemelerde body Text olarak ve kopyalanan gecerli Cookie header'i ile gitti; kurulum hatasi duzeltildi). 7 Aralik: kesin beklentiyle gecti | Pass |
+| RB-N04 | /booking/:id | PUT | Kendi rezervasyonum mevcut | Cookie: token=gecersiz-bir-deger | HTTP 403; body "Forbidden"; GET ile kaydin degismedigi dogrulaniyor; temizlik. Onceki: "HTTP 2xx degil" | DOK (yetki header'i gerekli) + GRK (403: yetkisiz istek; G-10) | Gun 4: HTTP 403, body "Forbidden"; kayit degismedi; temizlik 201. 7 Aralik: kesin beklentiyle gecti | Pass |
+| RB-N05 | /booking/:id | PATCH | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | HTTP 403; body "Forbidden"; GET ile kaydin degismedigi dogrulaniyor; temizlik. Onceki: "HTTP 2xx degil" | DOK (yetki header'i gerekli) + GRK (403: yetkisiz istek; G-10) | Gun 4: HTTP 403, body "Forbidden"; kayit degismedi; temizlik 201 (ilk denemelerde yanlis body degiskeni ve kopyalanan gecerli Cookie header'i ile gitti; duzeltildi). 7 Aralik: kesin beklentiyle gecti | Pass |
+| RB-N06 | /booking/:id | DELETE | Kendi rezervasyonum mevcut | Yetki header'i gonderilmez | HTTP 403; body "Forbidden"; GET ile kaydin degismedigi dogrulaniyor; temizlik. Onceki: "HTTP 2xx degil" | DOK (yetki header'i gerekli) + GRK (403: yetkisiz istek; G-10) | Gun 4: HTTP 403, body "Forbidden"; GET ile kaydin hala var ve degismemis oldugu dogrulandi; temizlik 201. 7 Aralik: kesin beklentiyle gecti | Pass |
+| RB-N07 | /booking/:id | GET | Kendi olusturup sildigim bir rezervasyon | Path: silinmis kendi bookingId | HTTP 404; body "Not Found". Onceki: "HTTP 200 degil" | GRK (404: kaynak bulunamadi) | Gun 4: HTTP 404; silinen kendi rezervasyonum donmedi. 7 Aralik: kesin beklentiyle gecti | Pass |
+| RB-N08 | /booking/:id | GET | - | Path: abc (sayi olmayan ID) | HTTP 404; body "Not Found". Onceki: "HTTP 200 degil" | GRK (404: kaynak bulunamadi) | Gun 4: HTTP 404; rezervasyon donmedi. 7 Aralik: kesin beklentiyle gecti | Pass |
+| RB-N09 | /booking | POST | - | `firstname` alani gonderilmez, diger alanlar gecerli | HTTP 400 (validasyon hatasi); rezervasyon olusturulmuyor. Onceki: "bookingid yok" (500 de kabul ediliyordu) | CIK (firstname "opsiyonel" isaretli degil) + GRK (eksik zorunlu alan istemci hatasidir, 4xx; sunucu hatasi beklenen validasyon hatasi kabul edilmez) | Gun 4: HTTP 500, kayit olusmadi (Pass sayilmisti). 7 Aralik: HTTP 500 "Internal Server Error", 3 kosuda ayni. Bkz. BUG-002 (G-11) | Fail |
+| RB-N10 | /booking | POST | - | totalprice = "abc" (Number yerine String) | HTTP 400; rezervasyon olusturulmuyor (bookingid yok); kayit olusursa GET ile kalici durumda totalprice Number olmali. (Not: Gun 2 taslaginda bu hucre "ya da totalprice Number olarak kaydedilmiyor" diye belirsiz yazilmisti; test kodu ilk calistirmadan once "bookingid yok" kontrolu ile yazildigi icin hucre test koduyla uyumlu hale getirildi.) | CIK (dokumanda totalprice tipi Number) + GRK (tipe uymayan veri istemci hatasidir, 4xx) | Gun 4: HTTP 200; rezervasyon OLUSTURULDU, totalprice null olarak kaydedildi (bkz. G-12). Olusan kayit test icinde silindi (201). 7 Aralik: HTTP 200; GET ile kalici kayitta da totalprice null; olusan kayit silindi (201). 3 kosuda ayni | Fail |
 
 ---
 
@@ -108,8 +111,10 @@ Restful Booker icin 2. haftada manuel case yok; case'ler yalnizca API dokumanind
 | Kaynak | AE | RB | Toplam |
 |---|---|---|---|
 | Yalnizca DOK | 12 | 10 | 22 |
-| DOK ile birlikte CIK/MAN/VAR | 2 | 3 | 5 |
-| CIK, MAN veya VAR (DOK yok) | 6 | 7 | 13 |
+| DOK ile birlikte CIK/MAN/VAR/GRK | 2 | 4 | 6 |
+| CIK, MAN, VAR veya GRK (DOK yok) | 6 | 6 | 12 |
+
+Sonuc durumu (7 Aralik revizyonu sonrasi): 37 Pass, 3 Fail (AE-P05, RB-N09, RB-N10), 0 Blocked.
 
 ## PDF'teki hata turlerinin karsilanmasi
 
@@ -210,3 +215,58 @@ Amac: Bir assertion'i bilerek fail ettirip raporda nasil gorundugunu incelemek, 
 - Hata mesajinin okunusu: `expected <gelen deger> to deeply equal <beklenen deger>`. Rapor testin adini, request'i (`02 - E2E Akis / AE-E2E-07`) ve iki degeri birlikte gosteriyor.
 - Siranin kaniti: 1. kosuda olusturulan e-posta `furkan.e2e.1796365850327@example.com`, 2. kosuda `furkan.e2e.1796365974952@example.com`; zaman damgasi duzeltilmis kosunun sonra yapildigini gosteriyor.
 - Not: Ilk denemede export yeni bir dosyaya (`...collection1.json`) yapilmisti; bu dosya silindi, asil collection dosyasi duzeltilmis surumu iceriyor.
+
+---
+
+## 6. Revizyon (7 Aralik 2026)
+
+6. hafta odevinin "Onceki calismanin revizyonu" bolumu uzerine Postman calismasinda yapilan degisiklikler.
+
+### 6.1 Herhangi bir hata kodunu basari kabul eden kontroller duzeltildi
+
+| Test | Onceki beklenti | Yeni beklenti | Gerekce | Sonuc |
+|---|---|---|---|---|
+| RB-N01 | 5xx degil; token yok | HTTP 200, `reason` "Bad credentials", token yok | G-13; tekrarlanabilir gozlem | Pass |
+| RB-N02 | 5xx degil; token yok | HTTP 404, "Not Found" | Endpoint bu metotla yok | Pass |
+| RB-N03 - N06 | HTTP 2xx degil | HTTP 403, "Forbidden" + kayit degismedi | Yetkisiz istek; G-10 | Pass |
+| RB-N07, N08 | HTTP 200 degil | HTTP 404, "Not Found" | Kaynak bulunamadi | Pass |
+| RB-N09 | bookingid yok (500 kabul ediliyordu) | HTTP 400 | Eksik zorunlu alan istemci hatasidir; sunucu hatasi beklenen validasyon hatasi kabul edilmez | **Fail (BUG-002)** |
+| RB-N10 | bookingid yok | HTTP 400; bookingid yok; olusursa GET ile kalici totalprice Number | Dokumanda totalprice Number | **Fail (BUG-001)** |
+| AE-N10 | responseCode 201 degil | responseCode 400, "Email already exists!" | Cakisan kayit istemci hatasidir | Pass |
+
+Not: Revizyonun ilk denemesinde environment yanlislikla AE -Test kalmisti; istekler AE sunucusuna gitti ve 404 HTML dondu. Yeni kesin beklentiler bunu yakaladi. Eski "2xx degil / 5xx degil" kontrolleri ayni durumda yanlislikla gecerdi.
+
+### 6.2 JSON parse hatalari ve eksik alanlar artik gizlenmiyor
+
+- RB-N01, RB-N02, RB-N09, RB-N10: `try { body = pm.response.json() } catch {}` kalibi kaldirildi. JSON beklenen yerde JSON gelmezse test acikca hata verir; JSON yalnizca HTTP 200 donen durumda okunur.
+- AE-P04, AE-P05, DD-02: `body.products || []` kalibi kaldirildi; once "yanitta products alani var ve dizi" testi yapilir.
+
+### 6.3 Eklenen dogrulamalar
+
+- RB-P06: Content-Type `application/json` (Pass).
+- RB-N10: Olusan kaydin kalici durumu GET ile dogrulanir (kalici kayitta totalprice null, Fail), ardindan yalnizca kendi kaydim silinir. Temizlik, dogrulama fail olsa da calisir ve ayri bir test olarak raporlanir.
+
+### 6.4 Data driven
+
+- `dd-login.csv`: Bos birakilan 4 satirin beklenen sonuclari dolduruldu: responseCode 404, "User not found!" (kaynak: CIK, AE dokumanindaki API 10 - gecersiz bilgilerle giris). 2 Aralik kosularindaki gozlemle ayni.
+- DD-01: Her satirda responseCode ve mesaj zorunlu olarak dogrulanir. Son iterasyonda kullanici silinir ve silindigi verifyLogin ile dogrulanir (404).
+- Kosu raporlari: `reports/DD-login.json/.html` (6 iterasyon, 0 fail), `reports/DD-search.json/.html` (5 iterasyon, 0 fail).
+- Ilk denemede DD-01 script'i yapistirma hatasi nedeniyle calismadi (SyntaxError); temizlik de calismadigi icin olusan kullanici (`furkan.dd.1796640403678@example.com`) elle silindi ("Account deleted!").
+
+### 6.5 Art arda kosular (7 Aralik 2026)
+
+| Collection | Kosu | requests | assertions | Fail olan | Sinif |
+|---|---|---|---|---|---|
+| Restful Booker | 1, 2, 3 | 76 | 112 | 4 assertion: RB-N09 (1), RB-N10 (3) | Gercek bulgu (BUG-002, BUG-001) |
+| Automation Exercise | Temiz kosular | 41 | - | Yalnizca AE-P05 | Gercek bulgu (G-05) |
+| Automation Exercise | Kesintili kosu A | 41 | 118 (2 fail) + 2 script hatasi | AE-P05; AE-P08 temizligi, AE-N08 ve AE-N02 HTML aldi | 1 gercek bulgu + 3 servis kesintisi (G-14) |
+| Automation Exercise | Kesintili kosu B | 41 | 121 (1 fail) + 1 script hatasi | AE-P05; AE-E2E-03 HTML aldi | 1 gercek bulgu + 1 servis kesintisi (G-14) |
+
+- RB'de request sayisi 75'ten 76'ya cikti (RB-N10'daki kalici durum GET'i).
+- AE'nin temiz kosularinin assertion sayisi kaydedilmedi. Kesintili kosu B'de AE-E2E-03'un 3 testi calismadigi icin 121 goruldu; tam kosuda 124 olmasi beklenir (hesaplanan deger, olculmedi).
+- Kesintili kosu A'da AE-P08'in temizlik istegi HTML aldi; o testin olusturdugu kullanici silinemedi ve sitede kaldi. Temizlik hatasi raporda ayri bir assertion olarak gorundu.
+- Kesintili kosu B'de AE-E2E-03'un script'i JSON okuyamadan cokunce "basarisizsa silmeye atla" satirina ulasilmadi; akis normal sirayla devam etti ve kullanici 06. adimda silindi.
+
+### 6.6 Revizyon sonrasi durum
+
+37 Pass, 3 Fail (AE-P05, RB-N09, RB-N10), 0 Blocked. Dogrulanmis bug'lar: BUG-001 (RB-N10), BUG-002 (RB-N09).

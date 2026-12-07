@@ -11,15 +11,16 @@ Testler yalnizca Postman icindeki JavaScript script'leriyle yazildi; kod tabanli
 
 | Kapsam | Sonuc |
 |---|---|
-| Test case | 40 (her uygulama icin 10 pozitif + 10 negatif): 38 Pass, 2 Fail |
+| Test case | 40 (her uygulama icin 10 pozitif + 10 negatif): 37 Pass, 3 Fail (7 Aralik revizyonu sonrasi) |
 | Uctan uca akis | 2 (RB rezervasyon yasam dongusu 8 adim, AE kullanici yasam dongusu 7 adim) |
 | JSON Schema dogrulamasi | 3 endpoint (AE productsList, AE searchProduct, RB booking listesi) |
 | Data driven | 2 endpoint, 11 kombinasyon (CSV 6 + JSON 5) |
-| Art arda kosu | Her collection 3 kez; her kosuda yalnizca beklenen tek fail |
+| Art arda kosu | Her collection 3 kez; gercek bulgular her kosuda ayni, servis kesintileri ayri siniflandirildi |
 
-Iki fail de bilincli olarak birakildi; beklenen sonuc testi gecirmek icin degistirilmedi:
+Uc fail de bilincli olarak birakildi; beklenen sonuc testi gecirmek icin degistirilmedi:
 
 - **AE-P05:** "top" aramasi adinda "top" gecmeyen iki urun donduruyor. 2. haftadaki manuel testte bu urunler fark edilmemisti; API testi bunu yakaladi (`documentation/gozlemler.md`, G-05).
+- **RB-N09:** `firstname` eksikken API validasyon hatasi yerine HTTP 500 donduruyor. Sunucu hatasi beklenen validasyon hatasi kabul edilmedigi icin BUG-002 olarak raporlandi (G-11).
 - **RB-N10:** `totalprice` alanina metin gonderildiginde rezervasyon yine olusturuluyor ve fiyat `null` kaydediliyor. Dokumanda alan tipi Number oldugu icin bu dokumanla celisiyor (G-12).
 
 ## Klasor yapisi
@@ -113,12 +114,17 @@ Not: Uctan uca akislardaki `pm.execution.setNextRequest()` yalnizca akis calisti
 
 | Dosya | Icerik |
 |---|---|
-| `reports/AE-kosu-1..3.json/.html` | AE, 3 art arda kosu: her biri 41 request, 122 assertion, 1 fail (AE-P05) |
-| `reports/RB-kosu-1..3.json/.html` | RB, 3 art arda kosu: her biri 75 request, 108 assertion, 1 fail (RB-N10) |
+| `reports/AE-kosu-1..3.json/.html` | AE, 3 art arda kosu (7 Aralik): 41 request; temiz kosularda yalnizca AE-P05 fail. Bazi kosularda servis kesintisi nedeniyle HTML yanit (G-14) |
+| `reports/RB-kosu-1..3.json/.html` | RB, 3 art arda kosu (7 Aralik): her biri 76 request, 112 assertion, 4 fail (RB-N09, RB-N10) |
+| `reports/DD-login.*`, `reports/DD-search.*` | Data driven kosulari (7 Aralik): 6 ve 5 iterasyon, 0 fail |
 | `reports/kontrollu-fail-1-hatali.*` | AE-E2E-07'de bilerek bozulan assertion: 23 assertion, 1 fail |
 | `reports/kontrollu-fail-2-duzeltilmis.*` | Ayni akis duzeltildikten sonra: 23 assertion, 0 fail |
 
 **Hassas veri notu:** Restful Booker raporlarinda, Restful Booker'in kendi dokumaninda herkese acik yazan demo kullanici bilgileri ve bu demo servisin kisa omurlu token'lari yer aliyor. Bunlar gercek bir sisteme ait bilgiler degildir; bilerek raporlarda birakildi.
+
+## Revizyon (7 Aralik 2026)
+
+6. hafta odevindeki geri bildirim uzerine negatif testler kesin kod ve icerik bekleyecek sekilde duzeltildi, JSON parse hatalari ve eksik alanlar artik varsayilan degerlerle gizlenmiyor, data driven beklenenleri tamamlandi ve temizlik dogrulamasi eklendi. Ayrinti: `documentation/test-case-listesi.md`, 6. bolum.
 
 ## Kurallar
 

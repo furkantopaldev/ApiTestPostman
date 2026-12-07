@@ -28,7 +28,7 @@ Bu hafta gordugum farklar:
 
 Bu yuzden her testte durum koduna ek olarak testin amacina uygun en az bir dogrulama yaptim: body'deki alan, mesaj, donen verinin gonderilenle ayni olmasi veya JSON Schema.
 
-**401 ve 403:** Yaygin kullanimda 401, kimligin dogrulanamadigini (yetki bilgisi yok ya da gecersiz); 403 ise kimligin bilindigini ama bu isleme izin olmadigini anlatir. RB bu ayrimi yapmiyor: Hic yetki gondermedigimde de, gecersiz token gonderdigimde de 403 Forbidden donduruyor (RB-N03 - N06, G-10). Dokumanda kural olmadigi icin testlerimde belirli bir kod beklemedim; "islem reddedildi ve kayit degismedi" diye kontrol ettim.
+**401 ve 403:** Yaygin kullanimda 401, kimligin dogrulanamadigini (yetki bilgisi yok ya da gecersiz); 403 ise kimligin bilindigini ama bu isleme izin olmadigini anlatir. RB bu ayrimi yapmiyor: Hic yetki gondermedigimde de, gecersiz token gonderdigimde de 403 Forbidden donduruyor (RB-N03 - N06, G-10). Dokumanda kural olmadigi icin ilk surumde belirli bir kod beklemedim ("2xx degil" diye kontrol ettim). 7 Aralik revizyonunda bunun zayif oldugunu gordum: Sunucu yetkisiz istege 500 donse bile test gecerdi. Artik testler kesin olarak 403 ve "Forbidden" bekliyor ve kaydin degismedigini GET ile dogruluyor. Revizyonun ilk denemesinde environment yanlislikla AE sunucusunu gosteriyordu; yeni testler 404 HTML yaniti hemen yakaladi, eski testler ise gecerdi.
 
 ## 3. Environment, Collection ve Global degiskenlerin farki ve oncelik sirasi nedir?
 
@@ -100,6 +100,6 @@ Rapor her kosuda request ve assertion sayilarini, basarili/basarisiz sayisini, s
 2. **Istegin gercekte nasil gittigine bakarim** (Postman Console, Request Headers ve Body): Adres dogru mu, header'lar dogru mu, body gitti mi? RB-P07'deki 403'un nedeni `Cookie` yerine yanlislikla `token` adli bir header gondermemdi; RB-P08'deki 400'un nedeni ise `Content-Length: 0` olmasi, yani body'nin hic gitmemesiydi.
 3. **Ortami kontrol ederim:** Dogru environment secili mi? Newman komutunda degiskenler verilmis mi?
 4. **Tekrar calistiririm:** Gecici bir sorun mu (503, yavas yanit), yoksa her seferinde mi oluyor? 503 ve HTML cevaplar tekrar kosularda kayboldu (G-08, G-09); RB-N10 ise 5 calistirmada da ayni sonucu verdi.
-5. **Dokumanla karsilastiririm:** Tekrarlanan ve dokumanla celisen bir davranissa bug olarak raporlarim (BUG-001). Dokumanda kurali olmayan bir davranissa gozlem olarak kaydederim.
+5. **Dokumanla karsilastiririm:** Tekrarlanan ve dokumanla celisen bir davranissa bug olarak raporlarim (BUG-001). Sunucu hatasini (5xx) beklenen validasyon hatasi olarak kabul etmem: Eksik zorunlu alanda 500 donmesi bu yuzden BUG-002 oldu. Dokumanda kurali olmayan bir davranissa gozlem olarak kaydederim.
 
 Bu hafta en cok ogrendigim sey: Bir test fail oldugunda once **kendi istegimi** kontrol etmem gerekiyor. Fail'lerin cogu kopyalanan body ve header'lardan, yanlis environment seciminden veya kaydedilmeden gonderilen request'lerden cikti. Beklenen sonucu degistirmeden once nedeni buldum.

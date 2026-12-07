@@ -80,7 +80,7 @@ Durum kodu, server'in istegi nasil sonuclandirdigini bildiren uc haneli sayidir.
 | 2xx | Basarili | 200 OK (cogu istek), 201 Created (RB DELETE ve Ping, G-03) |
 | 3xx | Yonlendirme: istenen kaynak baska bir yerde | Bu projede gormedim |
 | 4xx | Istemci hatasi: istekte bir sorun var | 400 (PUT'a eksik body), 403 (yetkisiz istek, G-10), 404 (silinmis veya olmayan kayit) |
-| 5xx | Sunucu hatasi: server istegi isleyemedi | 500 (RB'de eksik `firstname`, G-11), 503 (gecici servis sorunu, G-08 ve G-09) |
+| 5xx | Sunucu hatasi: server istegi isleyemedi | 500 (RB'de eksik `firstname`; validasyon hatasi olmasi gerekirken sunucu hatasi donuyor, BUG-002), 503 (gecici servis sorunu, G-08 ve G-09) |
 
 **HTTP status ile body'deki responseCode farki:**
 
@@ -94,7 +94,7 @@ Yaygin kullanimda:
 - **401 Unauthorized:** Kimlik dogrulanamadi; yetki bilgisi hic yok ya da gecersiz. "Sen kimsin?"
 - **403 Forbidden:** Kimlik belli, ama bu isleme izin yok. "Seni tanidim ama bunu yapamazsin."
 
-RB bu ayrimi yapmiyor: Hic yetki gondermedigimde de (RB-N03, N05, N06), gecersiz token gonderdigimde de (RB-N04) 403 Forbidden donduruyor; 401 hic gormedim (G-10). Dokumanda bir kural olmadigi icin bunu bug olarak degil gozlem olarak kaydettim. Testlerimde de belirli bir kod beklemedim; "islem reddedildi (2xx degil) ve kayit degismedi" diye kontrol ettim.
+RB bu ayrimi yapmiyor: Hic yetki gondermedigimde de (RB-N03, N05, N06), gecersiz token gonderdigimde de (RB-N04) 403 Forbidden donduruyor; 401 hic gormedim (G-10). Dokumanda bir kural olmadigi icin bunu bug olarak degil gozlem olarak kaydettim. Ilk surumde testlerimde belirli bir kod beklememistim ("2xx degil"). 7 Aralik revizyonunda bu kontrolu, herhangi bir hata kodunu (500 dahil) basari kabul ettigi icin degistirdim: Testler artik kesin olarak 403 ve "Forbidden" bekliyor.
 
 ## 5. Request ve response yapisi
 

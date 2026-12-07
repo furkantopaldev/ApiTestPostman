@@ -26,6 +26,9 @@
                       "pm.test(\"HTTP durum kodu 200\", () => pm.response.to.have.status(200));",
                       "pm.test(\"Donen rezervasyon olusturma sirasinda gonderilenle birebir ayni\", () => {",
                       "    pm.expect(body).to.eql(gonderilen);",
+                      "});",
+                      "pm.test(\"Content-Type application/json\", () => {",
+                      "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
                       "});"
                     ]
                   }
@@ -500,8 +503,9 @@
                       "const kod = pm.response.code;",
                       "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
                       "",
-                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
-                      "    pm.expect(kod).to.be.at.least(300);",
+                      "pm.test(testAdi + \": yetkisiz istek reddedildi (HTTP 403, 'Forbidden')\", () => {",
+                      "    pm.response.to.have.status(403);",
+                      "    pm.expect(pm.response.text()).to.eql(\"Forbidden\");",
                       "});",
                       "",
                       "const baseUrl = pm.variables.get(\"baseUrl\");",
@@ -587,8 +591,9 @@
                       "const kod = pm.response.code;",
                       "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
                       "",
-                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
-                      "    pm.expect(kod).to.be.at.least(300);",
+                      "pm.test(testAdi + \": yetkisiz istek reddedildi (HTTP 403, 'Forbidden')\", () => {",
+                      "    pm.response.to.have.status(403);",
+                      "    pm.expect(pm.response.text()).to.eql(\"Forbidden\");",
                       "});",
                       "",
                       "const baseUrl = pm.variables.get(\"baseUrl\");",
@@ -663,7 +668,7 @@
               "response": []
             },
             {
-              "name": "RB-05- PATCH Without Auth",
+              "name": "RB-N05- PATCH Without Auth",
               "event": [
                 {
                   "listen": "test",
@@ -674,8 +679,9 @@
                       "const kod = pm.response.code;",
                       "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
                       "",
-                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
-                      "    pm.expect(kod).to.be.at.least(300);",
+                      "pm.test(testAdi + \": yetkisiz istek reddedildi (HTTP 403, 'Forbidden')\", () => {",
+                      "    pm.response.to.have.status(403);",
+                      "    pm.expect(pm.response.text()).to.eql(\"Forbidden\");",
                       "});",
                       "",
                       "const baseUrl = pm.variables.get(\"baseUrl\");",
@@ -757,8 +763,9 @@
                       "const kod = pm.response.code;",
                       "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
                       "",
-                      "pm.test(testAdi + \": islem reddedildi (HTTP 2xx degil)\", () => {",
-                      "    pm.expect(kod).to.be.at.least(300);",
+                      "pm.test(testAdi + \": yetkisiz istek reddedildi (HTTP 403, 'Forbidden')\", () => {",
+                      "    pm.response.to.have.status(403);",
+                      "    pm.expect(pm.response.text()).to.eql(\"Forbidden\");",
                       "});",
                       "",
                       "const baseUrl = pm.variables.get(\"baseUrl\");",
@@ -846,9 +853,9 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "console.log(\"RB-N07 gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
-                      "pm.test(\"RB-N07: silinen kendi rezervasyonum artik donmuyor (HTTP 200 degil)\", () => {",
-                      "    pm.expect(pm.response.code).to.not.eql(200);",
+                      "pm.test(\"RB-N07: silinen kayit bulunamadi (HTTP 404, 'Not Found')\", () => {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.expect(pm.response.text()).to.eql(\"Not Found\");",
                       "});"
                     ]
                   }
@@ -884,21 +891,30 @@
                     "type": "text/javascript",
                     "exec": [
                       "const testAdi = \"RB-N09\";",
-                      "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
-                      "let body = {};",
-                      "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
+                      "const kod = pm.response.code;",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
                       "",
-                      "pm.test(testAdi + \": gecersiz veriyle rezervasyon olusturulmadi (bookingid yok)\", () => {",
-                      "    pm.expect(body).to.not.have.property(\"bookingid\");",
+                      "// Gerekce: zorunlu alanin eksik olmasi istemci hatasidir (4xx). Sunucu hatasi (5xx)",
+                      "// beklenen validasyon hatasi olarak kabul edilmez.",
+                      "pm.test(testAdi + \": eksik firstname validasyon hatasi ile reddedildi (HTTP 400)\", () => {",
+                      "    pm.response.to.have.status(400);",
                       "});",
                       "",
-                      "// Beklenmedik sekilde olusturulduysa: kendi kaydimi temizle",
-                      "if (body.bookingid) {",
-                      "    pm.sendRequest({",
-                      "        url: pm.variables.get(\"baseUrl\") + \"/booking/\" + body.bookingid,",
-                      "        method: \"DELETE\",",
-                      "        header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
-                      "    }, (err, res) => console.log(testAdi, \"olusan kayit silindi, HTTP:\", err ? \"hata\" : res.code));",
+                      "// Beklenmedik sekilde kayit olustuysa (HTTP 200): yalnizca kendi kaydimi temizle",
+                      "if (kod === 200) {",
+                      "    const body = pm.response.json();",
+                      "    if (body.bookingid) {",
+                      "        pm.sendRequest({",
+                      "            url: pm.variables.get(\"baseUrl\") + \"/booking/\" + body.bookingid,",
+                      "            method: \"DELETE\",",
+                      "            header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
+                      "        }, (err, res) => {",
+                      "            pm.test(testAdi + \": temizlik - olusan kendi kaydim silindi (201)\", () => {",
+                      "                pm.expect(err).to.be.null;",
+                      "                pm.expect(res.code).to.eql(201);",
+                      "            });",
+                      "        });",
+                      "    }",
                       "}"
                     ]
                   }
@@ -942,21 +958,48 @@
                     "type": "text/javascript",
                     "exec": [
                       "const testAdi = \"RB-N10\";",
-                      "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
-                      "let body = {};",
-                      "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
+                      "const kod = pm.response.code;",
+                      "console.log(testAdi, \"gercek sonuc | HTTP:\", kod, \"| body:\", pm.response.text());",
                       "",
-                      "pm.test(testAdi + \": gecersiz veriyle rezervasyon olusturulmadi (bookingid yok)\", () => {",
-                      "    pm.expect(body).to.not.have.property(\"bookingid\");",
+                      "// Gerekce: dokumanda totalprice tipi Number; tipe uymayan veri reddedilmeli.",
+                      "pm.test(testAdi + \": gecersiz tipte totalprice validasyon hatasi ile reddedildi (HTTP 400)\", () => {",
+                      "    pm.response.to.have.status(400);",
                       "});",
                       "",
-                      "// Beklenmedik sekilde olusturulduysa: kendi kaydimi temizle",
-                      "if (body.bookingid) {",
-                      "    pm.sendRequest({",
-                      "        url: pm.variables.get(\"baseUrl\") + \"/booking/\" + body.bookingid,",
-                      "        method: \"DELETE\",",
-                      "        header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
-                      "    }, (err, res) => console.log(testAdi, \"olusan kayit silindi, HTTP:\", err ? \"hata\" : res.code));",
+                      "if (kod === 200) {",
+                      "    const body = pm.response.json();",
+                      "    pm.test(testAdi + \": rezervasyon olusturulmadi (yanitta bookingid yok)\", () => {",
+                      "        pm.expect(body).to.not.have.property(\"bookingid\");",
+                      "    });",
+                      "",
+                      "    if (body.bookingid) {",
+                      "        const baseUrl = pm.variables.get(\"baseUrl\");",
+                      "        // BUG-001: kalici durumu GET ile dogrula",
+                      "        pm.sendRequest({",
+                      "            url: baseUrl + \"/booking/\" + body.bookingid,",
+                      "            method: \"GET\",",
+                      "            header: { \"Accept\": \"application/json\" }",
+                      "        }, (err, res) => {",
+                      "            pm.test(testAdi + \": kalici kayitta (GET) totalprice Number olmali, null degil\", () => {",
+                      "                pm.expect(err).to.be.null;",
+                      "                pm.expect(res.code).to.eql(200);",
+                      "                const kalici = res.json();",
+                      "                pm.expect(kalici.totalprice, \"kalici totalprice: \" + kalici.totalprice).to.not.be.null;",
+                      "                pm.expect(kalici.totalprice).to.be.a(\"number\");",
+                      "            });",
+                      "            // Temizlik: dogrulama fail olsa da calisir; yalnizca kendi kaydim",
+                      "            pm.sendRequest({",
+                      "                url: baseUrl + \"/booking/\" + body.bookingid,",
+                      "                method: \"DELETE\",",
+                      "                header: { \"Cookie\": \"token=\" + pm.environment.get(\"accessToken\") }",
+                      "            }, (err2, res2) => {",
+                      "                pm.test(testAdi + \": temizlik - olusan kendi kaydim silindi (201)\", () => {",
+                      "                    pm.expect(err2).to.be.null;",
+                      "                    pm.expect(res2.code).to.eql(201);",
+                      "                });",
+                      "            });",
+                      "        });",
+                      "    }",
                       "}"
                     ]
                   }
@@ -1207,15 +1250,12 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const testAdi = \"RB-N01\";",
-                  "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
-                  "let body = {};",
-                  "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
+                  "console.log(\"RB-N01 gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                  "const body = pm.response.json();",
                   "",
-                  "pm.test(testAdi + \": sunucu hatasi yok (HTTP 5xx degil) - test varsayimi\", () => {",
-                  "    pm.expect(pm.response.code).to.be.below(500);",
-                  "});",
-                  "pm.test(testAdi + \": token uretilmedi\", () => pm.expect(body).to.not.have.property(\"token\"));"
+                  "pm.test(\"RB-N01: HTTP 200 (RB hatayi body'de bildirir, G-13)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"RB-N01: reason 'Bad credentials'\", () => pm.expect(body.reason).to.eql(\"Bad credentials\"));",
+                  "pm.test(\"RB-N01: token uretilmedi\", () => pm.expect(body).to.not.have.property(\"token\"));"
                 ]
               }
             }
@@ -1252,15 +1292,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const testAdi = \"RB-N02\";",
-                  "console.log(testAdi, \"gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
-                  "let body = {};",
-                  "try { body = pm.response.json(); } catch (e) { /* JSON degilse bos kalsin */ }",
-                  "",
-                  "pm.test(testAdi + \": sunucu hatasi yok (HTTP 5xx degil) - test varsayimi\", () => {",
-                  "    pm.expect(pm.response.code).to.be.below(500);",
-                  "});",
-                  "pm.test(testAdi + \": token uretilmedi\", () => pm.expect(body).to.not.have.property(\"token\"));"
+                  "console.log(\"RB-N02 gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
+                  "pm.test(\"RB-N02: yanlis metot reddedildi (HTTP 404, 'Not Found')\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.text()).to.eql(\"Not Found\");",
+                  "});"
                 ]
               }
             }
@@ -1288,9 +1324,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "console.log(\"RB-N08 gercek sonuc | HTTP:\", pm.response.code, \"| body:\", pm.response.text());",
-                  "pm.test(\"RB-N08: sayi olmayan ID ile rezervasyon donmedi (HTTP 200 degil)\", () => {",
-                  "    pm.expect(pm.response.code).to.not.eql(200);",
+                  "pm.test(\"RB-N08: silinen kayit bulunamadi (HTTP 404, 'Not Found')\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.text()).to.eql(\"Not Found\");",
                   "});"
                 ]
               }
